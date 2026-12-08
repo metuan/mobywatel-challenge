@@ -12,7 +12,7 @@ The prototype follows one week in the life of the Nowicki family across 13 chapt
 
 On every screen, a "Jak to działa" (how it works) panel explains which public systems the step relies on, and which of them already exist and which still need to be built.
 
-The app speaks Polish by default, and Ukrainian and English are one tap away: the small "PL" pill in the phone's top bar, or Profil → Język aplikacji. Only the app's own screens change language. The story around the phone, the tour and "Jak to działa" stay in Polish. A link can open the app in a language with `?lang=uk` or `?lang=en`.
+The app speaks Polish by default, and Ukrainian and English are in Profil → Język aplikacji. Only the app's own screens change language. The story around the phone, the tour and "Jak to działa" stay in Polish. A link can open the app in a language with `?lang=uk` or `?lang=en`.
 
 ![Screens: Today, Documents, moving house, RCB alert](docs/screenshots/screens.png)
 
