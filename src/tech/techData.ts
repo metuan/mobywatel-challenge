@@ -425,7 +425,13 @@ export const TECH: Record<string, TechEntry> = {
     'Profil i zaufanie',
     [LOGIN, ['Przejrzystość', 'Historia zgód, logowań i udostępnień w jednym miejscu', 'n']],
   ],
-  signin: ['Historia logowań', [['Sesje', 'Urządzenia i logowania z Węzła Krajowego', 'j']]],
+  signin: [
+    'Historia logowań',
+    [
+      ['Logowania', 'Urządzenia i logowania z Węzła Krajowego', 'j'],
+      ['Wzór', 'Jak w Singpass (Singapur): twarz i klucz dostępu zamiast kodów', 'n'],
+    ],
+  ],
   offline: [
     'Bez internetu',
     [['Zapis w telefonie', 'Dokumenty i mapy zapisane w telefonie, podpisane i zaszyfrowane', 'n']],
@@ -513,7 +519,7 @@ export const TECH: Record<string, TechEntry> = {
     ],
   ],
   devices: [
-    'Urządzenia i sesje',
+    'Gdzie jesteś zalogowana',
     [
       ['Dziś', 'Zgubiony telefon: infolinia mObywatela blokuje aplikację', 'j'],
       ['Lista urządzeń', 'Wszystkie zalogowane telefony i przeglądarki, wylogowanie jednym ruchem', 'n'],
@@ -521,7 +527,7 @@ export const TECH: Record<string, TechEntry> = {
     ],
   ],
   scam: [
-    'Tarcza antyoszustwa',
+    'Ochrona przed oszustami',
     [
       ['Lista ostrzeżeń CERT Polska', 'Niebezpieczne domeny blokowane ustawowo', 'j'],
       ['SMS 8080 i „Bezpiecznie w sieci”', 'Zgłaszanie oszustw, już dostępne', 'j'],

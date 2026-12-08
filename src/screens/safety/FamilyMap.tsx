@@ -127,7 +127,11 @@ export function FamilyMap(c: Ctx) {
           <ListRow key={n} className="items-start">
             <ListRowAvatar>{av}</ListRowAvatar>
             <ListRowContent>
-              <ListRowTitle>{n}</ListRowTitle>
+              {/* Status sits on the name line, so the place gets the full row width. */}
+              <ListRowTitle className="flex items-center gap-2.5 flex-wrap">
+                {n}
+                {ok && <Badge className="text-[13px]">{ok}</Badge>}
+              </ListRowTitle>
               <ListRowDescription>{where}</ListRowDescription>
               <span
                 className={
@@ -143,9 +147,7 @@ export function FamilyMap(c: Ctx) {
                 {bat}%
               </span>
             </ListRowContent>
-            {ok ? (
-              <Badge className="mt-0.5">{ok}</Badge>
-            ) : (
+            {!ok && (
               <Chip onClick={() => c.go('easy-call')}>
                 <Icon name="phone" size={14} /> Zadzwoń
               </Chip>

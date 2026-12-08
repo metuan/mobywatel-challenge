@@ -149,13 +149,13 @@ export function Lock(c: Ctx) {
       <div className="flex-1"></div>
       <div className="flex justify-between gap-2.5 relative">
         <button
-          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(255_255_255_/_18%)] [backdrop-filter:blur(14px)] [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
+          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(11_13_18_/_78%)] text-white rounded-[999px] p-[12px_16px] text-[14px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
           onClick={replay}
         >
           <Icon name="route" size={15} /> Odtwórz od nowa
         </button>
         <button
-          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(255_255_255_/_18%)] [backdrop-filter:blur(14px)] [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
+          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(11_13_18_/_78%)] text-white rounded-[999px] p-[12px_16px] text-[14px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
           onClick={() => c.go('alert-red')}
         >
           Otwórz aplikację

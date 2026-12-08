@@ -258,7 +258,7 @@ export function Assistant(c: Ctx) {
         )}
         {busy && (
           <div className="msg max-w-[88%] p-[12px_15px] rounded-[22px] text-[15px] [&&.ai]:self-start [&.ai]:[border:0] [&.ai]:rounded-[22px]! [&.ai]:[box-shadow:none]! [&&.ai]:bg-white ai [&.msg]:inline-flex [&.msg]:items-center [&.msg]:gap-2.5 [&.msg]:self-start [&.msg]:text-ink-2 [&.msg]:text-[13.5px]">
-            <span className="inline-flex gap-1 [&_i]:w-1.5 [&_i]:h-1.5 [&_i]:rounded-[50%] [&_i]:bg-ink-3 [&_i]:animate-[td_1s_ease-in-out_infinite] [&_i:nth-child(2)]:[animation-delay:0.15s] [&_i:nth-child(3)]:[animation-delay:0.3s] motion-reduce:[&_i]:animate-none">
+            <span className="inline-flex gap-1 [&_i]:w-1.5 [&_i]:h-1.5 [&_i]:rounded-[50%] [&_i]:bg-ink-faint [&_i]:animate-[td_1s_ease-in-out_infinite] [&_i:nth-child(2)]:[animation-delay:0.15s] [&_i:nth-child(3)]:[animation-delay:0.3s] motion-reduce:[&_i]:animate-none">
               <i></i>
               <i></i>
               <i></i>
@@ -315,7 +315,7 @@ export function Assistant(c: Ctx) {
                 <Icon
                   name="chevron"
                   size={16}
-                  className="text-ink-3 [details[open]_&]:rotate-90 motion-safe:transition-transform"
+                  className="text-ink-faint [details[open]_&]:rotate-90 motion-safe:transition-transform"
                 />
               </summary>
               <p className="text-[14px] text-ink-2 mt-1.5 mb-0">{a}</p>
@@ -323,7 +323,7 @@ export function Assistant(c: Ctx) {
           ))}
         </div>
       </LocalSheet>
-      <div className="askbar flex items-center bg-surface [&_input]:flex-1 [&_input]:[border:0] [&_input]:[outline:0] [&_input]:[background:none] [&_input]:min-w-0 [&_input]:text-[15.5px] [&_input::placeholder]:text-ink-3 h-12.5 rounded-[14px] [border:1px_solid_#d9d9d4] [box-shadow:none] p-[0_6px_0_14px] gap-2 [transition:border-color_0.15s] [&:focus-within]:border-ink mt-1.5">
+      <div className="askbar flex items-center bg-surface [&_input]:flex-1 [&_input]:[border:0] [&_input]:[outline:0] [&_input]:[background:none] [&_input]:min-w-0 [&_input]:text-[15.5px] [&_input::placeholder]:text-ink-faint h-12.5 rounded-[14px] [border:1px_solid_#d9d9d4] [box-shadow:none] p-[0_6px_0_14px] gap-2 [transition:border-color_0.15s] [&:focus-within]:border-ink mt-1.5">
         <input
           id="ask2"
           value={q}

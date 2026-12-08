@@ -146,7 +146,7 @@ export function SignList(c: Ctx) {
       </Caption>
       <Label t="Tego samego dnia w Sandomierzu" />
       <button
-        className="sg-twist flex gap-3 w-full text-left bg-white [border:0] rounded-[18px] p-[14px_16px] [font:inherit] text-ink cursor-pointer [&_>_span]:flex-1 [&_>_span]:flex [&_>_span]:flex-col [&_>_span]:gap-0.5 [&_b]:font-semibold [&_>_span_>_span]:text-[13.5px] [&_>_span_>_span]:text-ink-2 items-center [box-shadow:0_0_0_0.5px_var(--hair)] [&_>_svg]:flex-none [&_>_svg]:text-ink-3"
+        className="sg-twist flex gap-3 w-full text-left bg-white [border:0] rounded-[18px] p-[14px_16px] [font:inherit] text-ink cursor-pointer [&_>_span]:flex-1 [&_>_span]:flex [&_>_span]:flex-col [&_>_span]:gap-0.5 [&_b]:font-semibold [&_>_span_>_span]:text-[13.5px] [&_>_span_>_span]:text-ink-2 items-center [box-shadow:0_0_0_0.5px_var(--hair)] [&_>_svg]:flex-none [&_>_svg]:text-ink-faint"
         onClick={() => c.go('easy-sign', 'tata')}
       >
         <Av i="S" size={40} />

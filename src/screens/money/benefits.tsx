@@ -29,8 +29,8 @@ export function Benefits(c: Ctx) {
         <Row
           icon="card"
           t="Karta Dużej Rodziny"
-          s="Od trojga dzieci"
-          right={<Badge>Nie teraz</Badge>}
+          s="Masz dwoje dzieci"
+          right={<Badge>Od 3. dziecka</Badge>}
           onClick={() => {}}
         />
         <Row
@@ -113,23 +113,24 @@ export function P800(c: Ctx) {
 
 /* Hop 9: vaccinations as a timeline */
 export function Vacc(c: Ctx) {
+  /* The age sits in the description and later doses keep dark titles, so the list stays readable. */
   const V = [
-    ['6 lat', 'MMR, dawka 2', 'Zalecane do 31 grudnia', 'due'],
-    ['6 lat', 'DTaP, dawka 5', 'Wykonane 12 września 2026', 'ok'],
-    ['6 lat', 'Polio, dawka 4', 'Wykonane 12 września 2026', 'ok'],
-    ['14 lat', 'HPV', 'Za 8 lat, przypomnimy', 'later'],
-    ['19 lat', 'Td, przypominająca', 'Za 13 lat', 'later'],
+    ['MMR, dawka 2', 'W wieku 6 lat · zalecane do 31 grudnia', 'due'],
+    ['DTaP, dawka 5', 'Wykonane 12 września 2026', 'ok'],
+    ['Polio, dawka 4', 'Wykonane 12 września 2026', 'ok'],
+    ['HPV', 'W wieku 14 lat · przypomnimy za 8 lat', 'later'],
+    ['Td, przypominająca', 'W wieku 19 lat · za 13 lat', 'later'],
   ];
   return (
     <div>
       <Eyebrow>Zosia, 6 lat</Eyebrow>
       <Title>Szczepienia</Title>
       <div className="relative m-[14px_0_16px] pl-1.5">
-        {V.map(([age, t, s, st]) => (
+        {V.map(([t, s, st]) => (
           <div
-            key={age}
+            key={t}
             className={
-              'vt-i relative flex gap-3.5 p-[0_0_22px] [&:not(:last-child)::before]:[content:""] [&:not(:last-child)::before]:absolute [&:not(:last-child)::before]:left-2.5 [&:not(:last-child)::before]:top-6 [&:not(:last-child)::before]:bottom-0.5 [&:not(:last-child)::before]:w-[1.5px] [&:not(:last-child)::before]:bg-hair-2 [&.later]:opacity-[0.55] ' +
+              'vt-i relative flex gap-3.5 p-[0_0_22px] [&:not(:last-child)::before]:[content:""] [&:not(:last-child)::before]:absolute [&:not(:last-child)::before]:left-2.5 [&:not(:last-child)::before]:top-6 [&:not(:last-child)::before]:bottom-0.5 [&:not(:last-child)::before]:w-[1.5px] [&:not(:last-child)::before]:bg-hair-2 ' +
               st
             }
           >
@@ -145,7 +146,6 @@ export function Vacc(c: Ctx) {
                 </Pill>
               )}
             </div>
-            <span className="text-[12px] text-ink-3 whitespace-nowrap mt-0.75">{age}</span>
           </div>
         ))}
       </div>

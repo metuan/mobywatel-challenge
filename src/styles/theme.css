@@ -55,7 +55,10 @@
   /* Raw palette for the few places that need it (status tints, dark document surfaces) */
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
+  /* Text in ink-3 failed contrast (2.8:1 on --bg), so text-ink-3 now resolves to ink-2 (4.5:1+).
+     The light grey stays for icons, dots and placeholders as ink-faint. */
+  --color-ink-3: var(--ink-2);
+  --color-ink-faint: var(--ink-3);
   --color-fill: var(--fill);
   --color-fill-2: var(--fill-2);
   --color-hair: var(--hair);

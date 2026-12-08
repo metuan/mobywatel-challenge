@@ -36,8 +36,8 @@ export function Consent2(c: Ctx) {
       <Eyebrow>Paszport dla Zosi</Eyebrow>
       <Title>Potrzebna zgoda obojga rodziców</Title>
       <Lead>
-        Od czerwca 2026 drugi rodzic może zatwierdzić paszport w swoim mObywatelu. Rozszerzamy to na szkołę i
-        wyjazdy, w jednym miejscu.
+        Od czerwca 2026 drugi rodzic może zatwierdzić paszport w swoim mObywatelu. Tak samo zgodzicie się na
+        wycieczkę szkolną czy wyjazd.
       </Lead>
       <List>
         <ListRow>

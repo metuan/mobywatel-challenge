@@ -46,13 +46,13 @@ function ProfileBase(c: Ctx) {
         <Row icon="key" t="Logowanie" s="Twarz i klucz dostępu" onClick={() => c.go('signin')} />
         <Row
           icon="phone"
-          t="Urządzenia i sesje"
+          t="Gdzie jesteś zalogowana"
           s="2 telefony, 1 przeglądarka"
           onClick={() => c.go('devices')}
         />
         <Row
           icon="shield"
-          t="Tarcza antyoszustwa"
+          t="Ochrona przed oszustami"
           s="Sprawdź podejrzany SMS lub link"
           onClick={() => c.go('scam')}
         />

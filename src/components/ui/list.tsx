@@ -102,7 +102,7 @@ export const ListRowDescription = styled('list-row-description', 'div', 'text-sm
 
 export function ListRowChevron({ className, size = 18 }: { className?: string; size?: number }) {
   return (
-    <span data-slot="list-row-chevron" className={cn('block text-ink-3', className)}>
+    <span data-slot="list-row-chevron" className={cn('block text-ink-faint', className)}>
       <Icon name="chevron" size={size} />
     </span>
   );
@@ -138,7 +138,7 @@ export const ListItemDescription = styled('list-item-description', 'span', 'text
 
 export function ListItemChevron({ className, size = 16 }: { className?: string; size?: number }) {
   return (
-    <span data-slot="list-item-chevron" className={cn('grid flex-none text-ink-3', className)}>
+    <span data-slot="list-item-chevron" className={cn('grid flex-none text-ink-faint', className)}>
       <Icon name="chevron" size={size} />
     </span>
   );

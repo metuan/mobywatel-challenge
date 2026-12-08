@@ -102,7 +102,7 @@ export function TabBar({
 }) {
   return (
     <nav
-      className="tabbar flex-none grid [grid-template-columns:repeat(5,_1fr)] z-20 [&_button]:flex [&_button]:flex-col [&_button]:items-center [&_button]:[letter-spacing:0] absolute left-3 right-3 bottom-3.5 h-15 rounded-[999px] [border:0] [backdrop-filter:blur(24px)_saturate(180%)] [-webkit-backdrop-filter:blur(24px)_saturate(180%)] items-center [&_button]:text-ink-3 [&_button]:text-[10px] [&_button]:font-medium [&_button]:gap-0.75 [&_button]:h-full [&_button]:justify-center [&_button]:relative [&_button]:z-1 [&_button[aria-current='page']]:text-ink [&_button[aria-current='page']_svg]:stroke-[2.1] [&_button[aria-current='page']_svg_path]:fill-current [&_button[aria-current='page']_svg_path]:[fill-opacity:0] [@media(max-width:960px)]:bottom-[max(14px,env(safe-area-inset-bottom))] p-[0_6px] [background:rgb(255_255_255_/_72%)] [box-shadow:0_10px_30px_-10px_rgb(11_13_18_/_22%),_0_0_0_0.5px_rgb(11_13_18_/_8%),_inset_0_1px_0_rgb(255_255_255_/_80%)] [&_button[aria-current='page']_span]:font-semibold [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:bg-white [@media(prefers-contrast:more)]:[box-shadow:0_0_0_1px_var(--ink)]"
+      className="tabbar flex-none grid [grid-template-columns:repeat(5,_1fr)] z-20 [&_button]:flex [&_button]:flex-col [&_button]:items-center [&_button]:[letter-spacing:0] absolute left-3 right-3 bottom-3.5 h-15 rounded-[999px] [border:0] [backdrop-filter:blur(24px)_saturate(180%)] [-webkit-backdrop-filter:blur(24px)_saturate(180%)] items-center [&_button]:text-ink-3 [&_button]:text-[10px] [&_button]:font-medium [&_button]:gap-0.75 [&_button]:h-full [&_button]:justify-center [&_button]:relative [&_button]:z-1 [&_button[aria-current='page']]:text-ink [&_button[aria-current='page']_svg]:stroke-[2.1] [&_button[aria-current='page']_svg_path]:fill-current [&_button[aria-current='page']_svg_path]:[fill-opacity:0] [@media(max-width:960px)]:bottom-[max(14px,env(safe-area-inset-bottom))] p-[0_6px] [background:rgb(255_255_255_/_88%)] [box-shadow:0_10px_30px_-10px_rgb(11_13_18_/_22%),_0_0_0_0.5px_rgb(11_13_18_/_8%),_inset_0_1px_0_rgb(255_255_255_/_80%)] [&_button[aria-current='page']_span]:font-semibold [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:bg-white [@media(prefers-contrast:more)]:[box-shadow:0_0_0_1px_var(--ink)]"
       aria-label="Główne"
     >
       <i
@@ -141,7 +141,10 @@ export function StoryBar({
   go,
   step,
   openHow,
+  low,
 }: {
+  /** No tab bar under it (flows, Tryb prosty): sit at the bottom edge instead. */
+  low?: boolean;
   route: Route;
   chap: number;
   lastBeat: number;
@@ -153,7 +156,7 @@ export function StoryBar({
     <div
       className={
         'mstory hidden absolute left-3 right-3 bottom-21 z-19 items-center gap-1.5 p-1.5 rounded-[18px] bg-ink text-white [box-shadow:0_12px_30px_-10px_rgb(11_13_18_/_45%)] [@media(max-width:960px)_and_(min-width:641px)]:flex [@media(max-width:640px)]:flex motion-safe:animate-[rise_0.4s_var(--out)_both] [&.top]:top-1.5 [&.top]:bottom-auto [&.top]:z-40 [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]!' +
-        (FULL.has(route) ? ' top' : '')
+        (FULL.has(route) ? ' top' : low ? ' bottom-[max(14px,env(safe-area-inset-bottom))]!' : '')
       }
     >
       <button
@@ -172,7 +175,7 @@ export function StoryBar({
           <span>
             {(() => {
               const h = beatOf(chap, route);
-              if (h < 0 && route !== BEATS[chap][0][0]) return 'Poza historią. Dotknij, by wrócić';
+              if (h < 0 && route !== BEATS[chap][0][0]) return 'Wróć do historii';
               const bi = h >= 0 ? h : lastBeat,
                 n = BEATS[chap].length;
               return `Krok ${bi + 1} z ${n}`;

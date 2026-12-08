@@ -233,7 +233,7 @@ export function Tour({
                   className="[&.pill]:bg-fill [&.pill]:text-ink [.st-nav_&.pill]:w-11 [.st-nav_&.pill]:p-0"
                   onClick={onClose}
                 >
-                  Rozejrzę się sam
+                  Najpierw się rozejrzę
                 </Pill>
                 <Pill onClick={onStart}>
                   Zacznij historię <Icon name="chevron" size={16} />
