@@ -1365,3 +1365,59 @@ textarea {
     }
   }
 }
+
+/* First cue of the visit: dim the rest of the phone, ring the target, pulse three times, then rest. */
+.coach-spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 79;
+  pointer-events: none;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 3px var(--signal-blue),
+    0 0 0 9999px rgb(11 13 18 / 38%);
+}
+.coach-tip.first span {
+  font-size: 15px;
+  padding: 9px 15px;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 10px 24px -6px rgb(47 107 255 / 60%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coach-spot {
+    animation:
+      spot-in 0.28s cubic-bezier(0.23, 1, 0.32, 1) both,
+      spot-pulse 1.4s cubic-bezier(0.23, 1, 0.32, 1) 0.3s 3;
+  }
+  @keyframes spot-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes spot-pulse {
+    0% {
+      box-shadow:
+        0 0 0 3px var(--signal-blue),
+        0 0 0 3px rgb(47 107 255 / 45%),
+        0 0 0 9999px rgb(11 13 18 / 38%);
+    }
+    100% {
+      box-shadow:
+        0 0 0 3px var(--signal-blue),
+        0 0 0 18px rgb(47 107 255 / 0%),
+        0 0 0 9999px rgb(11 13 18 / 38%);
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .coach-spot {
+    box-shadow:
+      0 0 0 3px var(--signal-blue),
+      0 0 0 9999px rgb(11 13 18 / 55%);
+  }
+}
