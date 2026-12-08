@@ -23,7 +23,7 @@ import { stashBox } from '@/lib/morph';
 export function AlertRed(c: Ctx) {
   return (
     <div
-      className="absolute inset-0 z-30 flex flex-col p-[58px_14px_22px] text-white overflow-y-auto [background:#0f1012] [&.clear]:[background:#0f1012]"
+      className="on-dark absolute inset-0 z-30 flex flex-col p-[58px_14px_22px] text-white overflow-y-auto [background:#0f1012] [&.clear]:[background:#0f1012]"
       role="alertdialog"
       aria-label="Alert RCB"
     >
@@ -53,8 +53,8 @@ export function AlertRed(c: Ctx) {
         </div>
       </div>
       <div className="rcb-app bg-white text-ink p-[6px_0] mt-2.5 motion-safe:animate-[fade-up_0.5s_0.25s_var(--ease-out)_both] rounded-2xl">
-        <div className="[.rcb-app_&]:flex [.rcb-app_&]:gap-2 [.rcb-app_&]:items-center [.rcb-app_&]:text-[12px] [.rcb-app_&]:text-ink-2 [.rcb-app_&]:p-[8px_16px_2px] flex justify-between items-center [&_button]:inline-flex [&_button]:items-center [&_button]:gap-0.5 [&_button]:text-ink [&_button]:font-medium [&_button]:text-[14px] text-[13px] tracking-[-0.003em] m-[36px_4px_10px] text-ink-2 font-medium">
-          <span className="w-4 h-2.75 rounded-[3px] mr-2 [background:linear-gradient(#fff_50%,_var(--red)_50%)] [box-shadow:0_0_0_0.5px_rgb(11_13_18_/_22%)] inline-block flex-none [.d-rp_&]:w-3.5 [.d-rp_&]:h-2.5 [.d-rp_&]:mr-1.75 [.d-rp_&]:[box-shadow:none]"></span>
+        <div className="flex items-center gap-2 text-[12px] font-medium text-ink-2 p-[10px_16px_2px]">
+          <span className="w-4 h-2.75 rounded-[3px] [background:linear-gradient(#fff_50%,_var(--red)_50%)] [box-shadow:0_0_0_0.5px_rgb(11_13_18_/_22%)] inline-block flex-none [.d-rp_&]:w-3.5 [.d-rp_&]:h-2.5 [.d-rp_&]:mr-1.75 [.d-rp_&]:[box-shadow:none]"></span>
           mObywatel dodaje do tego alertu
         </div>
         <ListRow as="button" onClick={() => c.go('alert-shelter')}>
@@ -79,7 +79,7 @@ export function AlertRed(c: Ctx) {
         </ListRow>
       </div>
       <div className="flex-1 min-h-3.5"></div>
-      <Actions className="mt-3">
+      <Actions className="mt-3 gap-3.5">
         <Button
           variant="inverse"
           onClick={() => {
@@ -215,7 +215,7 @@ export function AlertGuide(c: Ctx) {
 export function AlertClear(c: Ctx) {
   return (
     <div
-      className="absolute inset-0 z-30 flex flex-col p-[58px_14px_22px] text-white overflow-y-auto [background:#0f1012] [&.clear]:[background:#0f1012] clear [&.rcb]:border-t-green [&.rcb]:bg-[#1f2a24]"
+      className="on-dark absolute inset-0 z-30 flex flex-col p-[58px_14px_22px] text-white overflow-y-auto [background:#0f1012] [&.clear]:[background:#0f1012] clear [&.rcb]:border-t-green [&.rcb]:bg-[#1f2a24]"
       role="alertdialog"
       aria-label="Odwołanie alarmu"
     >
@@ -245,8 +245,8 @@ export function AlertClear(c: Ctx) {
         </div>
       </div>
       <div className="rcb-app bg-white text-ink p-[6px_0] mt-2.5 motion-safe:animate-[fade-up_0.5s_0.25s_var(--ease-out)_both] rounded-2xl">
-        <div className="[.rcb-app_&]:flex [.rcb-app_&]:gap-2 [.rcb-app_&]:items-center [.rcb-app_&]:text-[12px] [.rcb-app_&]:text-ink-2 [.rcb-app_&]:p-[8px_16px_2px] flex justify-between items-center [&_button]:inline-flex [&_button]:items-center [&_button]:gap-0.5 [&_button]:text-ink [&_button]:font-medium [&_button]:text-[14px] text-[13px] tracking-[-0.003em] m-[36px_4px_10px] text-ink-2 font-medium">
-          <span className="w-4 h-2.75 rounded-[3px] mr-2 [background:linear-gradient(#fff_50%,_var(--red)_50%)] [box-shadow:0_0_0_0.5px_rgb(11_13_18_/_22%)] inline-block flex-none [.d-rp_&]:w-3.5 [.d-rp_&]:h-2.5 [.d-rp_&]:mr-1.75 [.d-rp_&]:[box-shadow:none]"></span>
+        <div className="flex items-center gap-2 text-[12px] font-medium text-ink-2 p-[10px_16px_2px]">
+          <span className="w-4 h-2.75 rounded-[3px] [background:linear-gradient(#fff_50%,_var(--red)_50%)] [box-shadow:0_0_0_0.5px_rgb(11_13_18_/_22%)] inline-block flex-none [.d-rp_&]:w-3.5 [.d-rp_&]:h-2.5 [.d-rp_&]:mr-1.75 [.d-rp_&]:[box-shadow:none]"></span>
           Twoja rodzina
         </div>
         <ListRow>

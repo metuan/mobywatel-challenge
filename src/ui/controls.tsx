@@ -39,23 +39,23 @@ export function TapShare({
     };
   }, [st]);
   return (
-    <div className={'mt-4.5 [.ice-h_&]:text-[14px] [.ice-h_&]:text-ink-2 [.hw-col_i&]:w-[60%]' + st}>
+    <div className={'mt-4.5 [.ice-h_&]:text-[14px] [.ice-h_&]:text-ink-2 [.hw-col_i&]:w-[60%] tap8 s' + st}>
       <div
-        className="relative h-52.5 rounded-3xl bg-ink overflow-hidden flex flex-col items-center justify-between p-0"
+        className="tap-scene relative h-52.5 rounded-3xl bg-ink overflow-hidden flex flex-col items-center justify-between p-0"
         aria-hidden="true"
       >
-        <div className="absolute left-[50%] h-37.5 rounded-[26px] [background:#1a1d24] [box-shadow:inset_0_0_0_1.5px_#2e323c] [transition:transform_0.6s_cubic-bezier(0.32,_0.72,_0,_1)] w-37.5 -ml-18.75 tp-them -top-23 transform-none [.s2_&]:transform-[translateY(43px)]">
+        <div className="absolute left-[50%] h-37.5 rounded-[26px] [background:#1a1d24] [box-shadow:inset_0_0_0_1.5px_#2e323c] [transition:transform_0.6s_cubic-bezier(0.32,_0.72,_0,_1)] w-37.5 -ml-18.75 tp-them -top-23 transform-none [:is(.s1,.s2)_&]:transform-[translateY(43px)]">
           <span className="absolute left-[50%] w-8.5 h-2.25 -ml-4.25 rounded-[6px] bg-black [.tp-them_&]:bottom-2.5 [.tp-me_&]:top-2.5"></span>
           <span className="absolute left-0 right-0 text-center text-[11.5px] font-semibold [color:rgb(255_255_255_/_72%)] [.tp-them_&]:bottom-6 [.tp-me_&]:top-6">
             {them}
           </span>
         </div>
-        <div className="absolute left-[50%] top-[50%] w-0 h-0 [&_i]:absolute [&_i]:-left-15 [&_i]:-top-15 [&_i]:w-30 [&_i]:h-30 [&_i]:rounded-[50%] [&_i]:[border:2px_solid_rgb(255_255_255_/_85%)] [&_i]:opacity-[0] [&_i]:transform-[scale(0.2)]">
+        <div className="tp-wave absolute left-[50%] top-[50%] w-0 h-0 [&_i]:absolute [&_i]:-left-15 [&_i]:-top-15 [&_i]:w-30 [&_i]:h-30 [&_i]:rounded-[50%] [&_i]:[border:2px_solid_rgb(255_255_255_/_85%)] [&_i]:opacity-[0] [&_i]:transform-[scale(0.2)]">
           <i></i>
           <i></i>
           <i></i>
         </div>
-        <div className="absolute left-[50%] h-37.5 rounded-[26px] [background:#1a1d24] [box-shadow:inset_0_0_0_1.5px_#2e323c] [transition:transform_0.6s_cubic-bezier(0.32,_0.72,_0,_1)] w-37.5 -ml-18.75 tp-me -bottom-23 transform-none [.s2_&]:transform-[translateY(-43px)]">
+        <div className="absolute left-[50%] h-37.5 rounded-[26px] [background:#1a1d24] [box-shadow:inset_0_0_0_1.5px_#2e323c] [transition:transform_0.6s_cubic-bezier(0.32,_0.72,_0,_1)] w-37.5 -ml-18.75 tp-me -bottom-23 transform-none [:is(.s1,.s2)_&]:transform-[translateY(-43px)]">
           <span className="absolute left-[50%] w-8.5 h-2.25 -ml-4.25 rounded-[6px] bg-black [.tp-them_&]:bottom-2.5 [.tp-me_&]:top-2.5"></span>
           <span className="absolute left-0 right-0 text-center text-[11.5px] font-semibold [color:rgb(255_255_255_/_72%)] [.tp-them_&]:bottom-6 [.tp-me_&]:top-6">
             Anna
