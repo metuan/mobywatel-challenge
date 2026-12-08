@@ -1,6 +1,7 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useClock } from '@/ui/hooks';
+import { Icon } from '@/ui/icons';
 import type { Ctx } from '@/types';
 
 export function QR() {
@@ -97,10 +98,16 @@ const Holo = () => (
 export function DocCard({
   tone = 'id',
   interactive = true,
+  masked = false,
+  onMask,
 }: {
   c?: Ctx;
   tone?: string;
   interactive?: boolean;
+  /** Hide the personal details printed on the card (for showing the phone across a counter). */
+  masked?: boolean;
+  /** When set, the card shows its own "Ukryj dane" pill. */
+  onMask?: () => void;
 }) {
   const [flip, setFlip] = useState(false);
   const [left, setLeft] = useState(179);
@@ -156,29 +163,46 @@ export function DocCard({
           <Photo />
           <Holo />
           <div className="d-who">
-            <div className="font-semibold leading-[1.1] text-[21px] tracking-tight">Anna Nowicka</div>
+            <div className="font-semibold leading-[1.1] text-[21px] tracking-tight">
+              {masked ? 'Anna N.' : 'Anna Nowicka'}
+            </div>
             <div className="flex gap-4.5 mt-2 [&_span]:block [&_span]:text-[11px] [&_span]:font-medium [&_span]:text-d-ink-2 [&_b]:text-[15px] [&_b]:font-medium [&_b]:[font-variant-numeric:tabular-nums] [&_b]:tracking-[0.01em]">
               <div>
                 <span>Data urodzenia</span>
-                <b>14.03.1992</b>
+                <b>{masked ? '••.••.••••' : '14.03.1992'}</b>
               </div>
               <div>
                 <span>Ważny do</span>
-                <b>12.05.2031</b>
+                <b>{masked ? '••.••.••••' : '12.05.2031'}</b>
               </div>
             </div>
           </div>
         </div>
         <div className="flex justify-between items-center [.scard_&]:mt-auto">
-          <span className="h-6 p-[0_10px] rounded-[999px] text-[12px] font-medium inline-flex items-center text-white bg-d-hair [box-shadow:inset_0_0_0_0.5px_rgb(255_255_255_/_14%)] [backdrop-filter:blur(8px)]">
-            mDowód
-          </span>
+          {onMask ? (
+            <span className="h-6" aria-hidden="true"></span>
+          ) : (
+            <span className="h-6 p-[0_10px] rounded-[999px] text-[12px] font-medium inline-flex items-center text-white bg-d-hair [box-shadow:inset_0_0_0_0.5px_rgb(255_255_255_/_14%)] [backdrop-filter:blur(8px)]">
+              mDowód
+            </span>
+          )}
           <span className="text-[11px] [font-variant-numeric:tabular-nums] text-d-ink-2 inline-flex items-center gap-1.5 [&_i]:w-1.5 [&_i]:h-1.5 [&_i]:rounded-[50%] [&_i]:[background:#34c27a]">
             <i></i>
             {clock}
           </span>
         </div>
       </button>
+      {onMask && !flip && (
+        <button
+          type="button"
+          className="mask-pill absolute z-10 left-[18px] bottom-[16px] h-7 px-3 rounded-full inline-flex items-center gap-1.5 text-[12.5px] font-medium text-white bg-d-hair [box-shadow:inset_0_0_0_0.5px_rgb(255_255_255_/_22%)] [backdrop-filter:blur(8px)] motion-safe:active:scale-[0.97] motion-safe:transition-transform"
+          aria-pressed={masked}
+          onClick={onMask}
+        >
+          <Icon name={masked ? 'eye' : 'lock'} size={14} />
+          {masked ? 'Pokaż dane' : 'Ukryj dane'}
+        </button>
+      )}
       <div
         className={`doc [.flipwrap_&]:transform-[rotateY(180deg)] [.flipwrap_&]:flex [.flipwrap_&]:flex-row [.flipwrap_&]:items-center [.flipwrap_&]:gap-4 [.flipwrap_&]:justify-start [.flipwrap_&]:invisible [.flipwrap_&]:[transition:transform_0.52s_var(--out),_visibility_0s_0.26s] [.flipwrap.flipped_&]:transform-[rotateY(0)] [.flipwrap.flipped_&]:visible [.flipwrap.flipped_&]:[transition:transform_0.52s_var(--out),_visibility_0s_0.26s] tone-${tone}`}
         role="button"

@@ -26,6 +26,12 @@ function ProfileBase(c: Ctx) {
       <Sec t="Zaufanie" />
       <List>
         <Row
+          icon="shield"
+          t="Przegląd bezpieczeństwa"
+          s={c.s.lost ? 'Wszystko w porządku' : '4 z 5 w porządku · 1 rzecz do sprawdzenia'}
+          onClick={() => c.go('checkup')}
+        />
+        <Row
           icon="eye"
           t="Kto sprawdzał moje dane"
           s="4 razy w tym miesiącu"

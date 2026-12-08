@@ -44,11 +44,11 @@ export function AccessLog(c: Ctx) {
                 </Note>
               ) : (
                 <button
-                  className="link font-medium text-ink [text-decoration:underline] underline-offset-[3px] [&&]:decoration-hair-2 text-[13px] mt-1.5"
-
+                  type="button"
+                  className="link mt-2 self-start inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-fill text-ink text-[13.5px] font-semibold motion-safe:active:scale-[0.97]"
                   onClick={() => setFlag(i)}
                 >
-                  To nie ja
+                  <Icon name="x" size={14} /> To nie ja
                 </button>
               )}
             </ListRowContent>
@@ -234,6 +234,49 @@ export function Scam(c: Ctx) {
           </ListRowContent>
         </ListRow>
       </List>
+    </div>
+  );
+}
+
+/* Security checkup: one glance at what protects the account, with the one thing left to fix. */
+export function Checkup(c: Ctx) {
+  const items: [ok: boolean, t: string, s: string, r: string][] = [
+    [true, 'Logowanie twarzą', 'Włączone na tym telefonie', 'signin'],
+    [
+      !!c.s.lost,
+      'Urządzenia',
+      c.s.lost ? 'Tylko ten telefon i jedna przeglądarka' : 'Stary iPhone 11 nie był używany od 3 tygodni',
+      'devices',
+    ],
+    [true, 'Kto ma dostęp do moich spraw', 'Tomasz i Tata. Sprawdzone w listopadzie', 'consents'],
+    [true, 'Zastrzeżenie numeru PESEL', 'Włączone. Nikt nie weźmie kredytu na Twoje dane', 'access-log'],
+    [true, 'Kontakt w nagłych wypadkach', 'Tomasz Nowicki', 'ice'],
+  ];
+  const ok = items.filter(i => i[0]).length;
+  return (
+    <div>
+      <Hero n="lock" />
+      <Title>Przegląd bezpieczeństwa</Title>
+      <Lead>
+        {ok === items.length
+          ? 'Wszystko w porządku. Zajrzymy tu znowu za 3 miesiące i przypomnimy Ci.'
+          : `${ok} z ${items.length} w porządku. Jedna rzecz czeka na Ciebie.`}
+      </Lead>
+      <List>
+        {items.map(([good, t, sub, r]) => (
+          <ListRow key={t} as="button" onClick={() => c.go(r)}>
+            <ListRowTile className={good ? 'bg-green-soft text-green' : 'bg-amber-soft text-amber'}>
+              <Icon name={good ? 'check' : 'info'} size={18} />
+            </ListRowTile>
+            <ListRowContent>
+              <ListRowTitle>{t}</ListRowTitle>
+              <ListRowDescription>{sub}</ListRowDescription>
+            </ListRowContent>
+            {!good && <span className="text-[14px] font-semibold text-ink whitespace-nowrap">Sprawdź</span>}
+          </ListRow>
+        ))}
+      </List>
+      <Caption className="mt-3">Przegląd bierze dane tylko z Twojego konta. Nic nie wysyłamy.</Caption>
     </div>
   );
 }

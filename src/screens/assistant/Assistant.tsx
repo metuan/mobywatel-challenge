@@ -1,4 +1,8 @@
-import { Title } from '@/components/ui/typography';
+import { Caption, Muted, Subtitle, Title } from '@/components/ui/typography';
+import { List, ListRow, ListRowContent, ListRowDescription, ListRowTitle } from '@/components/ui/list';
+import { LocalSheet } from '@/ui/LocalSheet';
+import { Toggle } from '@/ui/primitives';
+import type { IconName } from '@/ui/icons';
 import { Button } from '@/components/ui/button';
 import { useEffect, useRef, useState } from 'react';
 import { reducedMotion } from '@/lib/env';
@@ -16,6 +20,62 @@ interface Answer {
 
 type Message =
   { me: string; ai?: undefined; typing?: undefined } | { me?: undefined; ai: Answer; typing: boolean };
+
+/** Where an answer comes from: page, site and what the page says, in plain words. */
+const SOURCES: Record<string, [host: string, said: string]> = {
+  'gov.pl: zameldowanie': ['gov.pl', 'Jak zameldować się na pobyt stały lub czasowy, także przez internet.'],
+  'Ustawa o ewidencji ludności, art. 28': [
+    'isap.sejm.gov.pl',
+    'Masz 30 dni od przeprowadzki, żeby się zameldować w nowym miejscu.',
+  ],
+  'gov.pl: zgłoszenie urodzenia': [
+    'gov.pl',
+    'Narodziny dziecka zgłaszasz w ciągu 21 dni, także przez internet.',
+  ],
+  'ZUS: 800+': ['zus.pl', 'Wniosek o 800+ składasz w ZUS. Świadczenie przysługuje do 18. urodzin dziecka.'],
+  'pacjent.gov.pl: Centralna e-Rejestracja': [
+    'pacjent.gov.pl',
+    'Wizyty na NFZ u wybranych specjalistów zarezerwujesz przez internet, z e-skierowaniem.',
+  ],
+  'Rejestr Dowodów Osobistych': ['Twoje dane w rejestrze', 'Daty ważności dowodów Twoich i Twoich bliskich.'],
+  'podatki.gov.pl': [
+    'podatki.gov.pl',
+    'Jak czytać pisma z urzędu skarbowego i w jakim terminie odpowiedzieć.',
+  ],
+  'Gdzie się ukryć (Straż Pożarna)': [
+    'gov.pl',
+    'Mapa schronów i miejsc doraźnego schronienia, prowadzona przez Państwową Straż Pożarną.',
+  ],
+  'Poradnik bezpieczeństwa': [
+    'gov.pl',
+    'Co robić w czasie alarmu: schronienie, łączność, kontakt z bliskimi.',
+  ],
+  'gov.pl': ['gov.pl', 'Strona główna usług publicznych.'],
+};
+
+/** What the assistant may look at. Health and location stay off unless the visitor turns them on. */
+const SEE: [k: string, t: string, s: string][] = [
+  ['docs', 'Dokumenty i ich terminy', 'Dowody, paszporty, prawo jazdy'],
+  ['cases', 'Sprawy w toku', 'Wnioski i ich etapy'],
+  ['mail', 'Pisma z urzędów', 'Tylko te w Skrzynce'],
+  ['health', 'Dane o zdrowiu', 'Recepty, skierowania, wyniki'],
+  ['place', 'Lokalizacja', 'Tylko do pokazania drogi'],
+];
+const SEE0: Record<string, boolean> = { docs: true, cases: true, mail: true, health: false, place: false };
+
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+const PROMISES: [IconName, string, string][] = [
+  ['shield', 'Twoje dane zostają w państwowych systemach', 'Asystent czyta je tylko wtedy, gdy pytasz.'],
+  ['lock', 'Nie uczymy na nich modelu', 'Twoje pytania nie trafiają do firm, które tworzą AI.'],
+  ['x', 'Wyłączysz go jednym ruchem', 'W „Co widzi asystent?” albo w Moich zgodach.'],
+];
+
+const FAQ: [string, string][] = [
+  ['Czy moje pytania uczą model?', 'Nie. Rozmowy nie są używane do trenowania żadnego modelu.'],
+  ['Jak długo pamiętasz rozmowę?', '30 dni, żebyś mógł do niej wrócić. Możesz ją usunąć wcześniej.'],
+  ['Kto widzi moje pytania?', 'Tylko Ty. Urzędnik zobaczy wniosek dopiero, gdy go potwierdzisz.'],
+];
 
 const INTENTS: (Answer & { k: RegExp })[] = [
   {
@@ -60,6 +120,9 @@ export function Assistant(c: Ctx) {
   const [msgs, setMsgs] = useState<Message[]>([]);
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
+  const [srcOf, setSrcOf] = useState<Answer | null>(null);
+  const [seeOpen, setSeeOpen] = useState(false);
+  const see = c.s.aiSee || SEE0;
   const endRef = useRef<HTMLDivElement>(null);
   const ask = (text: string) => {
     const it = INTENTS.find(i => i.k.test(text));
@@ -68,6 +131,7 @@ export function Assistant(c: Ctx) {
       src: ['gov.pl'],
       act: ['Porozmawiaj z konsultantem', 'about'],
     };
+    if (!c.s.aiOk) c.set({ aiOk: true });
     setMsgs(m => [...m, { me: text }]);
     setBusy(true);
     setTimeout(
@@ -95,8 +159,36 @@ export function Assistant(c: Ctx) {
       <Title>Asystent</Title>
       <p className="text-[12.5px] text-ink-2 text-left m-0">
         Odpowiadam na podstawie stron gov.pl i Twoich danych. Mogę się mylić. Niczego nie wysyłam bez Twojego
-        „Potwierdź”.
+        „Potwierdź”.{' '}
+        <button
+          type="button"
+          className="see-link font-semibold text-ink underline underline-offset-[3px] decoration-hair-2"
+          onClick={() => setSeeOpen(true)}
+        >
+          Co widzi asystent?
+        </button>
       </p>
+      {!c.s.aiOk && msgs.length === 0 && (
+        <div className="promises rounded-[22px] bg-surface p-4 motion-safe:animate-[fade-up_0.3s_var(--ease-out)_both]">
+          <div className="font-semibold text-[16px] mb-2.5">Zanim zapytasz</div>
+          <ul className="m-0 p-0 list-none grid gap-3">
+            {PROMISES.map(([ic, t, s2]) => (
+              <li key={t} className="flex gap-3 items-start">
+                <span className="size-8 rounded-full bg-fill grid place-items-center flex-none">
+                  <Icon name={ic} size={16} />
+                </span>
+                <span>
+                  <span className="block text-[14.5px] font-medium leading-snug">{t}</span>
+                  <span className="block text-[13px] text-ink-2 leading-snug mt-0.5">{s2}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Button variant="secondary" className="mt-3.5" onClick={() => c.set({ aiOk: true })}>
+            Rozumiem
+          </Button>
+        </div>
+      )}
       {msgs.length === 0 && (
         <div className="flex flex-col gap-2">
           {[
@@ -132,11 +224,24 @@ export function Assistant(c: Ctx) {
               {m.typing ? <Typed text={m.ai.a} onDone={() => fin(i)} /> : m.ai.a}
               {!m.typing && (
                 <>
-                  <div className="[.msg_&]:flex [.msg_&]:flex-wrap [.msg_&]:gap-1.5 [.msg_&]:mt-2.5 [.msg_&_span]:text-[12px] [.msg_&_span]:bg-bg [.msg_&_span]:rounded-[999px] [.msg_&_span]:p-[4px_10px] [.msg_&_span]:text-(--ink2) [.msg_&_span]:inline-flex [.msg_&_span]:gap-1.25 [.msg_&_span]:items-center [&.in]:animate-[fadeUp_0.25s_var(--out)] in [&.v]:[animation:txtin_0.3s_cubic-bezier(0.23,_1,_0.32,_1)_both] [&.msg]:[animation:txtin_0.3s_cubic-bezier(0.23,_1,_0.32,_1)_both] motion-reduce:[&.v]:animate-none! motion-reduce:[&.v]:filter-none motion-reduce:[&.msg]:animate-none! motion-reduce:[&.msg]:filter-none">
-                    {m.ai.src.map(s => (
-                      <span key={s}>{s}</span>
-                    ))}
-                  </div>
+                  <button
+                    type="button"
+                    className="src-btn mt-2.5 inline-flex items-center gap-2 h-8 pl-1.5 pr-3 rounded-full bg-bg text-[13px] font-medium text-ink-2 motion-safe:animate-[fadeUp_0.25s_var(--out)] motion-safe:active:scale-[0.97]"
+                    onClick={() => setSrcOf(m.ai)}
+                  >
+                    <span className="flex -space-x-1.5">
+                      {m.ai.src.slice(0, 3).map(x => (
+                        <span
+                          key={x}
+                          className="size-5 rounded-full bg-surface grid place-items-center text-[9px] font-bold text-ink [box-shadow:0_0_0_1.5px_var(--bg)]"
+                          aria-hidden="true"
+                        >
+                          {(SOURCES[x]?.[0] || x).charAt(0).toUpperCase()}
+                        </span>
+                      ))}
+                    </span>
+                    Źródła · {m.ai.src.length}
+                  </button>
                   {m.ai.act && (
                     <Button
                       className="animate-[fadeUp_0.25s_var(--out)] mt-2.5 p-[11px]"
@@ -163,6 +268,61 @@ export function Assistant(c: Ctx) {
         )}
       </div>
       <div ref={endRef}></div>
+      <LocalSheet open={!!srcOf} title="Źródła" onClose={() => setSrcOf(null)}>
+        <Subtitle className="mb-1">Źródła</Subtitle>
+        <Muted as="p" className="mt-0 mb-3">
+          Odpowiedź powstała tylko z tych miejsc. Stan na 24 listopada 2026.
+        </Muted>
+        <List>
+          {(srcOf?.src || []).map(x => (
+            <ListRow key={x} className="items-start">
+              <span className="size-8 rounded-[10px] bg-fill grid place-items-center flex-none text-[12px] font-bold">
+                {(SOURCES[x]?.[0] || x).charAt(0).toUpperCase()}
+              </span>
+              <ListRowContent>
+                <Caption as="div">{SOURCES[x]?.[0] || 'gov.pl'}</Caption>
+                <ListRowTitle>{cap(x.replace(/^[^:]+: /, ''))}</ListRowTitle>
+                <ListRowDescription>{SOURCES[x]?.[1]}</ListRowDescription>
+              </ListRowContent>
+            </ListRow>
+          ))}
+        </List>
+        <Caption className="mt-3">
+          Asystent może się mylić. Przy ważnych terminach sprawdź źródło albo zapytaj urząd.
+        </Caption>
+      </LocalSheet>
+      <LocalSheet open={seeOpen} title="Co widzi asystent?" onClose={() => setSeeOpen(false)}>
+        <Subtitle className="mb-1">Co widzi asystent?</Subtitle>
+        <Muted as="p" className="mt-0 mb-3">
+          Asystent korzysta tylko z tego, co tu włączysz. Zmiana działa od razu.
+        </Muted>
+        <List>
+          {SEE.map(([k, t, s2]) => (
+            <ListRow key={k}>
+              <ListRowContent>
+                <ListRowTitle>{t}</ListRowTitle>
+                <ListRowDescription>{s2}</ListRowDescription>
+              </ListRowContent>
+              <Toggle on={!!see[k]} label={t} set={(v: boolean) => c.set({ aiSee: { ...see, [k]: v } })} />
+            </ListRow>
+          ))}
+        </List>
+        <div className="mt-4 grid gap-2">
+          {FAQ.map(([q2, a]) => (
+            <details key={q2} className="faq rounded-[18px] bg-surface px-4 py-3 [&_summary]:cursor-pointer">
+              <summary className="font-medium text-[15px] list-none flex justify-between items-center gap-3 [&::-webkit-details-marker]:hidden">
+                {q2}
+                <Icon
+                  name="chevron"
+                  size={16}
+                  className="text-ink-3 [details[open]_&]:rotate-90 motion-safe:transition-transform"
+                />
+              </summary>
+              <p className="text-[14px] text-ink-2 mt-1.5 mb-0">{a}</p>
+            </details>
+          ))}
+        </div>
+      </LocalSheet>
       <div className="askbar flex items-center bg-surface [&_input]:flex-1 [&_input]:[border:0] [&_input]:[outline:0] [&_input]:[background:none] [&_input]:min-w-0 [&_input]:text-[15.5px] [&_input::placeholder]:text-ink-3 h-12.5 rounded-[14px] [border:1px_solid_#d9d9d4] [box-shadow:none] p-[0_6px_0_14px] gap-2 [transition:border-color_0.15s] [&:focus-within]:border-ink mt-1.5">
         <input
           id="ask2"

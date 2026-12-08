@@ -13,6 +13,30 @@ import { Title } from '@/components/ui/typography';
 import { Icon } from '@/ui/icons';
 import type { Ctx } from '@/types';
 
+/** Avatar, name, where, last signal, battery %, signal is old, status badge (none: offer a call). */
+const PEOPLE: [string, string, string, string, number, boolean, string][] = [
+  ['AN', 'Ty', 'Schron, Dekerta 24 · od 15:49', 'teraz', 82, false, 'Bezpieczna'],
+  [
+    'ZN',
+    'Zosia',
+    'Z przedszkolem w schronie · 1,9 km od Ciebie',
+    '1 min temu (zegarek)',
+    64,
+    false,
+    'Bezpieczna',
+  ],
+  ['TN', 'Tomasz', 'Katowice · poza strefą alarmu', '3 min temu', 47, false, 'Bezpieczny'],
+  ['SN', 'Tata', 'Sandomierz · poza strefą alarmu · nie odpowiada', 'ostatni sygnał 15:31', 12, true, ''],
+];
+
+const Battery = ({ pct }: { pct: number }) => (
+  <svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true" className="flex-none">
+    <rect x="0.5" y="0.5" width="14.5" height="9" rx="2.2" fill="none" stroke="currentColor" opacity=".5" />
+    <rect x="15.8" y="3.2" width="1.6" height="3.6" rx=".6" fill="currentColor" opacity=".5" />
+    <rect x="2" y="2" width={Math.max(1.5, (11.5 * pct) / 100)} height="6" rx="1.2" fill="currentColor" />
+  </svg>
+);
+
 export function FamilyMap(c: Ctx) {
   return (
     <div>
@@ -99,40 +123,35 @@ export function FamilyMap(c: Ctx) {
         </svg>
       </div>
       <List className="mt-3">
-        <ListRow>
-          <ListRowAvatar>AN</ListRowAvatar>
-          <ListRowContent>
-            <ListRowTitle>Ty</ListRowTitle>
-            <ListRowDescription>Schron, Dekerta 24 · od 15:49</ListRowDescription>
-          </ListRowContent>
-          <Badge>Bezpieczna</Badge>
-        </ListRow>
-        <ListRow>
-          <ListRowAvatar>ZN</ListRowAvatar>
-          <ListRowContent>
-            <ListRowTitle>Zosia</ListRowTitle>
-            <ListRowDescription>Z przedszkolem w schronie · 1,9 km od Ciebie</ListRowDescription>
-          </ListRowContent>
-          <Badge>Bezpieczna</Badge>
-        </ListRow>
-        <ListRow>
-          <ListRowAvatar>TN</ListRowAvatar>
-          <ListRowContent>
-            <ListRowTitle>Tomasz</ListRowTitle>
-            <ListRowDescription>Katowice · poza strefą alarmu</ListRowDescription>
-          </ListRowContent>
-          <Badge>Bezpieczny</Badge>
-        </ListRow>
-        <ListRow>
-          <ListRowAvatar>SN</ListRowAvatar>
-          <ListRowContent>
-            <ListRowTitle>Tata</ListRowTitle>
-            <ListRowDescription>Sandomierz · poza strefą alarmu · nie odpowiada</ListRowDescription>
-          </ListRowContent>
-          <Chip onClick={() => c.go('easy-call')}>
-            <Icon name="phone" size={14} /> Zadzwoń
-          </Chip>
-        </ListRow>
+        {PEOPLE.map(([av, n, where, fresh, bat, stale, ok]) => (
+          <ListRow key={n} className="items-start">
+            <ListRowAvatar>{av}</ListRowAvatar>
+            <ListRowContent>
+              <ListRowTitle>{n}</ListRowTitle>
+              <ListRowDescription>{where}</ListRowDescription>
+              <span
+                className={
+                  'live mt-1 inline-flex items-center gap-1.5 text-[12.5px] tabular-nums whitespace-nowrap ' +
+                  (stale ? 'text-amber' : 'text-ink-2')
+                }
+              >
+                <i className={'size-1.5 rounded-full flex-none ' + (stale ? 'bg-amber' : 'bg-green')}></i>
+                {fresh}
+                <span aria-hidden="true">·</span>
+                <Battery pct={bat} />
+                <span className="sr-only">bateria</span>
+                {bat}%
+              </span>
+            </ListRowContent>
+            {ok ? (
+              <Badge className="mt-0.5">{ok}</Badge>
+            ) : (
+              <Chip onClick={() => c.go('easy-call')}>
+                <Icon name="phone" size={14} /> Zadzwoń
+              </Chip>
+            )}
+          </ListRow>
+        ))}
       </List>
       <Note icon="lock" className="mt-3">
         Lokalizację widzi tylko rodzina i tylko w czasie alarmu. Udostępnianie wyłącza się samo po odwołaniu.
