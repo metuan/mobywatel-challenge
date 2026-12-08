@@ -12,7 +12,7 @@ The prototype follows one week in the life of the Nowicki family across 13 chapt
 
 On every screen, a "Jak to działa" (how it works) panel explains which public systems the step relies on, and which of them already exist and which still need to be built.
 
-The app itself is in Polish, because it is a Polish public service.
+The app speaks Polish by default, and Ukrainian and English are one tap away: the small "PL" pill in the phone's top bar, or Profil → Język aplikacji. Only the app's own screens change language. The story around the phone, the tour and "Jak to działa" stay in Polish. A link can open the app in a language with `?lang=uk` or `?lang=en`.
 
 ![Screens: Today, Documents, moving house, RCB alert](docs/screenshots/screens.png)
 
@@ -72,6 +72,8 @@ src/
   tech/                content for the "how it works" panel
   ui/                  app-specific pieces: icons, illustrations, document card, controls, hooks
   lib/                 cn(), the styled() helper, browser helpers, shared-element transitions
+  i18n/                the app's JSX runtime that translates text, the language switch state,
+    strings/           Ukrainian and English for every Polish string on the app's screens
   styles/
     index.css          cascade layers: theme, base, components, utilities
     theme.css          Tailwind theme mapped onto the design tokens
@@ -90,6 +92,7 @@ tests/
 - **Routes** live in the URL hash (`#move-1`, `#alert-red`). `src/app/routes.tsx` maps 82 routes to screens, so any screen can be opened from a link.
 - **State** (`AppState`) only records what the visitor has done so far: a fine paid, a form signed, an appointment booked. Every screen receives a `Ctx` with navigation, state and confirmation sheets.
 - **The story** is plain data in `src/story/chapters.ts`: chapters (today versus the new app) and beats, each naming the element to tap. The same data drives the side panel, the phone's story bar, the coach marks and the e2e tests.
+- **Languages**: screens are written in plain Polish JSX. The project's JSX runtime (`src/i18n/jsx-runtime.ts`) sends any element with words in it through a lookup keyed by the Polish text, so a missing translation falls back to Polish instead of a key. Keys can hold numbers (`Krok {0} z {1}`), named slots (`Cofnięto: {kto}`) and inline elements (`<0>`). A `LangContext` provider sets the language around the phone's screens; the story bar and "Jak to działa" set it back to Polish. The e2e test opens every screen in Ukrainian and English and fails on any Polish text left untranslated; `STORY_LANG=uk npm run test:e2e` also plays the whole story in Ukrainian.
 - **Motion** respects `prefers-reduced-motion`, and every animation checks it first.
 
 ## Tests and CI

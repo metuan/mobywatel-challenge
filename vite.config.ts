@@ -8,7 +8,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // GitHub Pages, as a claude.ai artifact, and when opened straight from disk.
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), viteSingleFile()],
+  plugins: [react({ jsxImportSource: '@/i18n' }), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

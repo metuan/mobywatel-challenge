@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { edgeBack, leave } from '@/app/gestures';
 import { Island } from '@/app/Island';
+import { LangContext, useAppLang } from '@/i18n/lang';
 import { FULL, TABOF, TABS, Wrap, isFlow, screenFor } from '@/app/routes';
 import { SheetHost } from '@/app/SheetHost';
 import { StoryBar, TabBar, Toast, TopBar } from '@/app/chrome';
@@ -23,6 +24,7 @@ import type { Ctx, Persona, Sheet as SheetState, SheetRequest } from '@/types';
  */
 export function App() {
   const nav = useNavigation();
+  const lang = useAppLang();
   const { route, s } = nav;
   const toast = useToast();
   const [sheet, setSheet] = useState<SheetState | null>(null);
@@ -86,82 +88,84 @@ export function App() {
   const tata = s.persona === 'tata';
 
   const phone = (
-    <div ref={setPhoneEl} className="phone" role="application" aria-label="Prototyp aplikacji">
+    <div ref={setPhoneEl} className="phone" lang={lang} role="application" aria-label="Prototyp aplikacji">
       <Island c={c} route={route} full={FULL.has(route)} />
-      <div
-        className={
-          'app absolute inset-0 flex flex-col [font-family:"Inter",_system-ui,_sans-serif] [font-optical-sizing:auto] [font-feature-settings:"calt",_"ss03",_"cv11"] [-webkit-font-smoothing:antialiased] bg-bg' +
-          (compact ? ' compact' : '')
-        }
-      >
-        <div className="[@media(max-width:960px)]:hidden! h-12.5 flex-none flex justify-between items-end p-[0_30px_6px] text-[14px] font-semibold text-ink [@media(max-width:960px)_and_(min-width:641px)]:[.stage.wide_&]:flex!">
-          <span>15:40</span>
-          <span className="flex gap-1.5 items-center">
-            <Icon name="wifi" size={15} /> 82%
-          </span>
-        </div>
-        {FULL.has(route) ? (
-          <Wrap key={route} f={Screen} c={c} d="full" />
-        ) : (
-          <>
-            <TopBar
-              isTab={isTab}
-              tata={tata}
+      <LangContext value={lang}>
+        <div
+          className={
+            'app absolute inset-0 flex flex-col [font-family:"Inter",_system-ui,_sans-serif] [font-optical-sizing:auto] [font-feature-settings:"calt",_"ss03",_"cv11"] [-webkit-font-smoothing:antialiased] bg-bg' +
+            (compact ? ' compact' : '')
+          }
+        >
+          <div className="[@media(max-width:960px)]:hidden! h-12.5 flex-none flex justify-between items-end p-[0_30px_6px] text-[14px] font-semibold text-ink [@media(max-width:960px)_and_(min-width:641px)]:[.stage.wide_&]:flex!">
+            <span>15:40</span>
+            <span className="flex gap-1.5 items-center">
+              <Icon name="wifi" size={15} /> 82%
+            </span>
+          </div>
+          {FULL.has(route) ? (
+            <Wrap key={route} f={Screen} c={c} d="full" />
+          ) : (
+            <>
+              <TopBar
+                isTab={isTab}
+                tata={tata}
+                route={route}
+                go={nav.go}
+                back={nav.back}
+                clearHistory={nav.clearHistory}
+                openHow={openHow}
+              />
+              <div
+                className={
+                  'scroll flex-1 overflow-y-auto overflow-x-hidden scrollbar-none [&::-webkit-scrollbar]:hidden pr-5 pb-28 pl-5 -mt-13 pt-14 [@media(max-width:960px)]:pb-42.5 [&.notab]:[@media(max-width:960px)]:pb-26 [mask-image:linear-gradient(to_bottom,#000_calc(100%_-_100px),transparent_calc(100%_-_80px))] [&.notab]:[mask-image:none] [@media(max-width:960px)]:[mask-image:linear-gradient(to_bottom,#000_calc(100%_-_166px),transparent_calc(100%_-_146px))] [&.notab]:[@media(max-width:960px)]:[mask-image:linear-gradient(to_bottom,#000_calc(100%_-_96px),transparent_calc(100%_-_74px))] [&.edge]:overflow-hidden' +
+                  (tata || isFlow(route) ? ' notab' : '')
+                }
+                ref={scrollRef}
+                style={s.fs && s.fs !== 1 ? ({ '--fs': s.fs } as CSSProperties) : undefined}
+                onPointerDown={e => !isTab && edgeBack(e, nav.back)}
+                onScroll={e => {
+                  const el = e.currentTarget as HTMLElement;
+                  const st = el.scrollTop;
+                  el.parentElement?.classList.toggle('scrolled', st > 4);
+                  const v = st > 48;
+                  if (v !== compact) setCompact(v);
+                }}
+              >
+                <Wrap key={route} f={Screen} c={c} d={nav.dir} />
+              </div>
+              {!tata && !isFlow(route) && (
+                <TabBar route={route} curTab={TABOF(route)} go={nav.go} clearHistory={nav.clearHistory} />
+              )}
+            </>
+          )}
+          {!story.tour && (
+            <StoryBar
               route={route}
+              chap={story.chap}
+              lastBeat={story.lastBeat}
               go={nav.go}
-              back={nav.back}
-              clearHistory={nav.clearHistory}
+              step={story.step}
               openHow={openHow}
+              low={tata || isFlow(route)}
             />
-            <div
-              className={
-                'scroll flex-1 overflow-y-auto overflow-x-hidden scrollbar-none [&::-webkit-scrollbar]:hidden pr-5 pb-28 pl-5 -mt-13 pt-14 [@media(max-width:960px)]:pb-42.5 [&.notab]:[@media(max-width:960px)]:pb-26 [mask-image:linear-gradient(to_bottom,#000_calc(100%_-_100px),transparent_calc(100%_-_80px))] [&.notab]:[mask-image:none] [@media(max-width:960px)]:[mask-image:linear-gradient(to_bottom,#000_calc(100%_-_166px),transparent_calc(100%_-_146px))] [&.notab]:[@media(max-width:960px)]:[mask-image:linear-gradient(to_bottom,#000_calc(100%_-_96px),transparent_calc(100%_-_74px))] [&.edge]:overflow-hidden' +
-                (tata || isFlow(route) ? ' notab' : '')
-              }
-              ref={scrollRef}
-              style={s.fs && s.fs !== 1 ? ({ '--fs': s.fs } as CSSProperties) : undefined}
-              onPointerDown={e => !isTab && edgeBack(e, nav.back)}
-              onScroll={e => {
-                const el = e.currentTarget as HTMLElement;
-                const st = el.scrollTop;
-                el.parentElement?.classList.toggle('scrolled', st > 4);
-                const v = st > 48;
-                if (v !== compact) setCompact(v);
-              }}
-            >
-              <Wrap key={route} f={Screen} c={c} d={nav.dir} />
-            </div>
-            {!tata && !isFlow(route) && (
-              <TabBar route={route} curTab={TABOF(route)} go={nav.go} clearHistory={nav.clearHistory} />
-            )}
-          </>
-        )}
-        {!story.tour && (
-          <StoryBar
-            route={route}
-            chap={story.chap}
-            lastBeat={story.lastBeat}
-            go={nav.go}
-            step={story.step}
-            openHow={openHow}
-            low={tata || isFlow(route)}
-          />
-        )}
-        {toast.view && <Toast view={toast.view} onClose={toast.clear} />}
-        {sheet && (
-          <SheetHost
-            sheet={sheet}
-            setSheet={setSheet}
-            close={closeSheet}
-            container={phoneEl}
-            route={route}
-            chap={story.chap}
-            lastBeat={story.lastBeat}
-            go={goFresh}
-            step={story.step}
-          />
-        )}
-      </div>
+          )}
+          {toast.view && <Toast view={toast.view} onClose={toast.clear} />}
+          {sheet && (
+            <SheetHost
+              sheet={sheet}
+              setSheet={setSheet}
+              close={closeSheet}
+              container={phoneEl}
+              route={route}
+              chap={story.chap}
+              lastBeat={story.lastBeat}
+              go={goFresh}
+              step={story.step}
+            />
+          )}
+        </div>
+      </LangContext>
     </div>
   );
 

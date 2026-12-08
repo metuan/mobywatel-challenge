@@ -14,6 +14,8 @@ import {
   ListRowTitle,
 } from '@/components/ui/list';
 import { useEffect, useState } from 'react';
+import { Untranslated, useLang } from '@/i18n/lang';
+import { tr } from '@/i18n/translate';
 import { reducedMotion } from '@/lib/env';
 import { Icon } from '@/ui/icons';
 import { ILL } from '@/ui/illustrations';
@@ -268,7 +270,8 @@ export const AppIcon = ({ k }: { k: string }) =>
 
 /* Hop 19: the assistant thinks visibly, then answers word by word */
 export function Typed({ text, onDone }: { text: string; onDone?: () => void }) {
-  const W = text.split(' ');
+  /* Translate the whole answer first, then type it out word by word, left as it is. */
+  const W = tr(text, useLang()).split(' ');
   const [n, setN] = useState(() => (reducedMotion() ? W.length : 0));
   useEffect(() => {
     if (n >= W.length) {
@@ -279,16 +282,18 @@ export function Typed({ text, onDone }: { text: string; onDone?: () => void }) {
     return () => clearTimeout(a);
   }, [n]);
   return (
-    <span>
-      {W.slice(0, n).map((w, i) => (
-        <span
-          className="relative animate-[wordin_0.22s_ease-out_both] motion-reduce:animate-none! motion-reduce:filter-none"
-          key={i}
-        >
-          {w}{' '}
-        </span>
-      ))}
-    </span>
+    <Untranslated>
+      <span>
+        {W.slice(0, n).map((w, i) => (
+          <span
+            className="relative animate-[wordin_0.22s_ease-out_both] motion-reduce:animate-none! motion-reduce:filter-none"
+            key={i}
+          >
+            {w}{' '}
+          </span>
+        ))}
+      </span>
+    </Untranslated>
   );
 }
 

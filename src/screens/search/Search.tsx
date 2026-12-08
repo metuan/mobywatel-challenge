@@ -1,6 +1,8 @@
 import { ListItemChevron, ListItemContent, ListItemDescription, ListItemTitle } from '@/components/ui/list';
 import { Title } from '@/components/ui/typography';
 import { useEffect, useRef, useState } from 'react';
+import { useLang } from '@/i18n/lang';
+import { tr } from '@/i18n/translate';
 import { norm } from '@/lib/env';
 import { HOWTO, HowCard, howFor, showMe } from '@/story/howto';
 import { P, Icon } from '@/ui/icons';
@@ -47,7 +49,9 @@ export function Search({
   auto?: boolean;
   init?: string;
 }) {
-  const [q, setQ] = useState(init);
+  const lang = useLang();
+  /* The field holds what the visitor sees, so a picked question shows in the app's language. */
+  const [q, setQ] = useState(() => tr(init, lang));
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!auto) return;
@@ -56,7 +60,11 @@ export function Search({
   }, []);
   const how = howFor(q);
   const hits = q.trim()
-    ? IDX.filter(x => norm(x[0] + ' ' + x[1]).includes(norm(q.trim()))).slice(0, how ? 3 : 5)
+    ? IDX.filter(x =>
+        [x[0] + ' ' + x[1], tr(x[0], lang) + ' ' + tr(x[1], lang)].some(t =>
+          norm(t).includes(norm(q.trim())),
+        ),
+      ).slice(0, how ? 3 : 5)
     : [];
   const enter = () =>
     how ? showMe(c, how) : hits[0] ? c.go(hits[0][2]) : c.ask(q || 'Jak zameldować się w nowym mieszkaniu?');

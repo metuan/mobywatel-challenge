@@ -1,3 +1,5 @@
+import { getLang } from '@/i18n/lang';
+import { tr } from '@/i18n/translate';
 import { BEATS, beatOf } from '@/story/chapters';
 
 /* coach mark: highlight what to tap on the current beat */
@@ -149,7 +151,8 @@ export function coach(i: number, route: string, retry?: boolean): boolean {
     if (!sel) return null;
     if (sel[0] === '~')
       return [...ph.querySelectorAll<HTMLElement>('button,a,[role=button],.link')].find(
-        x => ok(x) && (x.textContent || '').includes(sel.slice(1)),
+        /* the app may be in Ukrainian or English: match the label as it is shown */
+        x => ok(x) && (x.textContent || '').includes(tr(sel.slice(1), getLang())),
       );
     return [...ph.querySelectorAll<HTMLElement>(sel)].find(ok);
   };

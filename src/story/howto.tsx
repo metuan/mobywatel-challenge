@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Button } from '@/components/ui/button';
+import { getLang } from '@/i18n/lang';
+import { tr } from '@/i18n/translate';
 import { norm, reducedMotion } from '@/lib/env';
 import { Icon } from '@/ui/icons';
 import type { Ctx } from '@/types';
@@ -111,7 +113,10 @@ export const HOWTO: HowTo[] = [
 
 export const howFor = (q: string) => {
   const n = norm(q.trim());
-  return n.length > 2 ? HOWTO.find(h => h.k.test(n) || norm(h.q).includes(n)) : null;
+  const lang = getLang();
+  return n.length > 2
+    ? HOWTO.find(h => h.k.test(n) || norm(h.q).includes(n) || norm(tr(h.q, lang)).includes(n))
+    : null;
 };
 
 let guideRaf = 0;
@@ -126,7 +131,9 @@ function guideTip(el: HTMLElement) {
   const tip = document.createElement('div');
   tip.className = 'guide-tip';
   tip.setAttribute('aria-hidden', 'true');
-  tip.innerHTML = '<span>Dotknij tutaj</span>';
+  const lab = document.createElement('span');
+  lab.textContent = tr('Dotknij tutaj', getLang());
+  tip.appendChild(lab);
   ph.appendChild(tip);
   const stop = () => {
     cancelAnimationFrame(guideRaf);
@@ -174,7 +181,7 @@ export function showMe(c: Ctx, h: HowTo) {
       el = h.sel
         ? ph.querySelector<HTMLElement>(h.sel)
         : [...ph.querySelectorAll<HTMLElement>('button, a, [role=button]')].find(b =>
-            b.innerText.replace(/\s+/g, ' ').includes(h.find || ''),
+            b.innerText.replace(/\s+/g, ' ').includes(tr(h.find || '', getLang())),
           );
     if (el) {
       el.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
