@@ -91,7 +91,7 @@ export function AlertWatch(c: Ctx) {
   };
   return (
     <div
-      className="wt8 absolute inset-0 z-30 [background:#050608] text-white flex flex-col items-center p-[64px_20px_26px]"
+      className="wt8 on-dark absolute inset-0 z-30 [background:#050608] text-white flex flex-col items-center p-[64px_20px_26px]"
       ref={rootRef}
       role="region"
       aria-label="Zegarek prowadzi do schronienia"

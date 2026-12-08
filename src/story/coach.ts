@@ -55,10 +55,22 @@ export function coachTip(ph: HTMLElement | null, el?: Element | null) {
   tip.innerHTML = '<span>Dotknij tutaj</span>';
   ph.appendChild(tip);
   const lab = tip.firstChild as HTMLElement;
-  lab.textContent = 'Dotknij';
-  const wShort = lab.offsetWidth || 70;
-  lab.textContent = 'Dotknij tutaj';
-  const wFull = lab.offsetWidth || 110;
+  lab.textContent = tr('Dotknij tutaj', getLang());
+  const w = lab.offsetWidth || 110,
+    h = lab.offsetHeight || 32;
+  /* Lowest point a label may reach: the phone's bottom, or the tab bar or story bar above it. */
+  const floor = () => {
+    const pr = ph.getBoundingClientRect(),
+      sx = pr.width / ph.offsetWidth || 1;
+    let y = ph.offsetHeight - 8;
+    ph.querySelectorAll('.tabbar, .mstory').forEach(b => {
+      const r = b.getBoundingClientRect();
+      /* Only bars that are actually on top count; a sheet covers them. */
+      const top = r.height ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+      if (top && b.contains(top)) y = Math.min(y, (r.top - pr.top) / sx - 6);
+    });
+    return y;
+  };
   const tick = () => {
     if (!el.isConnected || !el.classList.contains('coach')) {
       tip.remove();
@@ -80,14 +92,9 @@ export function coachTip(ph: HTMLElement | null, el?: Element | null) {
     const rg = document.createRange();
     rg.selectNodeContents(el);
     const free = right - ((rg.getBoundingClientRect().right || r.right) - pr.left) / sx;
-    /* Never cover text: wide buttons get the label inside their right end, narrow ones beside
-       them, and only when neither fits does it go above (or below) the target. */
-    const fitsFull = free >= wFull + 20,
-      fitsIn = bot - top <= 72 && (fitsFull || free >= wShort + 16);
-    const short = fitsIn && !fitsFull,
-      w = short ? wShort : wFull,
-      text = short ? 'Dotknij' : 'Dotknij tutaj';
-    if (lab.textContent !== text) lab.textContent = text;
+    /* Never cover text: wide buttons get the full label inside their right end when there is
+       clear room, narrow ones get it beside them, and otherwise it goes above (or below). */
+    const fitsIn = bot - top <= 72 && free >= w + 32;
     const free2 = (k: number, y: number) => !coversText(ph, el, k, y, w, sx);
     const mode = fitsIn
       ? 'in'
@@ -97,18 +104,28 @@ export function coachTip(ph: HTMLElement | null, el?: Element | null) {
           ? 'side-l'
           : top >= 56 && free2(x, top - 42)
             ? 'above'
-            : 'below';
-    for (const k of ['in', 'side-r', 'side-l', 'below']) tip.classList.toggle(k, k === mode);
+            : top >= 56 && free2(right - w / 2 - 8, top - 42)
+              ? 'above-r'
+              : top >= 56 && free2(left + w / 2 + 8, top - 42)
+                ? 'above-l'
+                : bot + 16 + h <= floor()
+                  ? 'below'
+                  : 'edge';
+    for (const k of ['in', 'side-r', 'side-l', 'below', 'edge']) tip.classList.toggle(k, k === mode);
+    /* Above-right and above-left are the plain "above" label, with its arrow near that end. */
+    const ax = mode === 'above-r' ? right - w / 2 - 8 : mode === 'above-l' ? left + w / 2 + 8 : x;
     /* Above/below: keep the label on screen and shift only the pill, so the arrow still points at x. */
-    const cx = Math.min(Math.max(x, w / 2 + m), W - w / 2 - m);
+    const cx = Math.min(Math.max(ax, w / 2 + m), W - w / 2 - m);
     const [tx, ty, dx] =
       mode === 'in'
         ? [right - w / 2 - 8, cy, 0]
-        : mode === 'side-r'
-          ? [right + 12 + w / 2, cy, 0]
-          : mode === 'side-l'
-            ? [left - 12 - w / 2, cy, 0]
-            : [x, mode === 'below' ? bot + 12 : top - 12, cx - x];
+        : mode === 'edge'
+          ? [right - w / 2 - 14, top - h / 2 + 8, 0]
+          : mode === 'side-r'
+            ? [right + 12 + w / 2, cy, 0]
+            : mode === 'side-l'
+              ? [left - 12 - w / 2, cy, 0]
+              : [ax, mode === 'below' ? bot + 12 : top - 12, cx - ax];
     tip.style.setProperty('--dx', Math.round(dx) + 'px');
     if (spot) {
       spot.style.transform = `translate(${Math.round(left - 6)}px, ${Math.round(top - 6)}px)`;
