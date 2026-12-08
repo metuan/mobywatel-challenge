@@ -128,7 +128,7 @@ function TodayBase(c: Ctx) {
         <GRow ic="doc" t="Dowód taty wygasa" s="26 sty" v="63 dni" onClick={() => c.go('member-tata')} />
       </List>
       <Label t="Ważne momenty" more="Wszystkie" go={() => c.go('matters')} />
-      <div className="motion-safe:[.screen_&_>_*]:animate-[fade-up_0.42s_var(--ease-out)_both] motion-safe:[.screen_&_>_*:nth-child(2)]:[animation-delay:0.04s] motion-safe:[.screen_&_>_*:nth-child(3)]:[animation-delay:0.08s] motion-safe:[.screen_&_>_*:nth-child(n_+_4)]:[animation-delay:0.12s] flex gap-3 overflow-x-auto m-[0_-20px] p-[0_20px_4px] [scroll-snap-type:x_mandatory] scrollbar-none [&::-webkit-scrollbar]:hidden">
+      <div className="motion-safe:[.screen_&_>_*]:animate-[fade-up_0.42s_var(--ease-out)_both] motion-safe:[.screen_&_>_*:nth-child(2)]:[animation-delay:0.04s] motion-safe:[.screen_&_>_*:nth-child(3)]:[animation-delay:0.08s] motion-safe:[.screen_&_>_*:nth-child(n_+_4)]:[animation-delay:0.12s] flex gap-3 overflow-x-auto m-[0_-20px] p-[0_20px_4px] [scroll-snap-type:x_mandatory] scroll-px-5 scrollbar-none [&::-webkit-scrollbar]:hidden">
         <Tile t="Przeprowadzka" s="4 urzędy, 1 wniosek" n="move" onClick={() => c.go('move-1')} />
         <Tile t="Nowe dziecko" s="PESEL, 800+, NFZ" n="baby" onClick={() => c.go('baby-1')} />
         <Tile t="Mój samochód" s="OC, przegląd, mandaty" n="car" onClick={() => c.go('car')} />
