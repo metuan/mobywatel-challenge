@@ -186,10 +186,12 @@ export function App() {
             onClick={() => story.goChap(story.chap)}
           >
             Powtórz rozdział
-          </button>{' '}
-          · Niezależna koncepcja na mObywatel Challenge · osoby i dane są fikcyjne
+          </button>
         </span>
       </header>
+      <footer className="fixed bottom-4 left-10 z-0 text-[12px] text-ink-2 [@media(max-width:960px)_and_(min-width:641px)]:bottom-1.5 [@media(max-width:960px)_and_(min-width:641px)]:left-6 [@media(max-width:640px)]:hidden">
+        Niezależna koncepcja na mObywatel Challenge · osoby i dane są fikcyjne
+      </footer>
       <aside className="flex flex-col min-w-0 [&_.mark]:flex [&_.mark]:items-center [&_.mark]:gap-2.5 [&_.mark]:tracking-[-0.02em] [@media(max-width:960px)]:hidden [@media(max-width:1279px)]:[.stage.wide_&]:[grid-area:rail] [@media(max-width:1279px)]:[.stage.wide_&]:[align-self:end] [&_.mark]:font-sans [&_.mark]:font-semibold [&_.mark]:text-[19px] gap-0 [@media(max-width:1279px)_and_(min-width:961px)]:[.stage.wide_&]:[grid-area:rail] [@media(max-width:960px)_and_(min-width:641px)]:[.stage.wide_&]:hidden!">
         <Progress12 i={story.chap} goChap={story.goChap} />
         <StoryPanel i={story.chap} route={route} lastBeat={story.lastBeat} go={goFresh} step={story.step} />
