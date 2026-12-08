@@ -33,7 +33,7 @@ export function Calendar(c: Ctx) {
   return (
     <div>
       <Title>Kalendarz rodziny</Title>
-      <Lead>Każdy termin ma następny krok.</Lead>
+      <Lead>Przy każdym terminie widzisz, co zrobić dalej.</Lead>
       <Segmented
         className="mb-3"
         label="Zakres"

@@ -79,7 +79,6 @@ export function Signin(c: Ctx) {
         <Button onClick={() => c.go('today')}>Kontynuuj</Button>
         <Button variant="secondary">Użyj kodu PIN</Button>
       </Actions>
-      <Caption>Wzorowane na Singpass (Singapur).</Caption>
     </div>
   );
 }
@@ -115,12 +114,12 @@ export function Offline(c: Ctx) {
   );
 }
 
-/* 8: Urządzenia i sesje */
+/* 8: Gdzie jesteś zalogowana */
 export function Devices(c: Ctx) {
   const [lost, setLost] = useState(c.s.lost || false);
   return (
     <div>
-      <Title>Urządzenia i sesje</Title>
+      <Title>Gdzie jesteś zalogowana</Title>
       <Lead>
         Tu widzisz, gdzie jesteś zalogowana. Jeśli zgubisz telefon, wyloguj go stąd albo z gov.pl na innym
         urządzeniu.
@@ -188,13 +187,13 @@ export function Devices(c: Ctx) {
   );
 }
 
-/* 9: Tarcza antyoszustwa */
+/* 9: Ochrona przed oszustami */
 export function Scam(c: Ctx) {
   const [chk, setChk] = useState(false);
   return (
     <div>
       <Hero n="lock" />
-      <Title>Tarcza antyoszustwa</Title>
+      <Title>Ochrona przed oszustami</Title>
       <Lead>Wklej podejrzaną wiadomość. Sprawdzimy link na liście ostrzeżeń CERT Polska.</Lead>
       <div className="[background:#e9e9eb] rounded-[18px_18px_18px_4px] p-[10px_14px] text-[16px] max-w-[88%]">
         <div className="text-[12px] text-ink-2 mb-1">SMS · +48 731 •••</div>Twoja paczka czeka. Dopłać 1,99

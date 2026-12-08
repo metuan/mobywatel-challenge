@@ -123,7 +123,7 @@ export function Safety(c: Ctx) {
         </div>
         <div className="leading-9 font-[650] mt-3.5 text-[34px] tracking-[-0.035em]">Kraków</div>
         <div className="text-[17px] font-semibold text-ink-2 tracking-[-0.015em] [.status.flood_&]:[color:rgb(255_255_255_/_85%)]">
-          {flood ? 'Alarm, idź do schronu' : 'Spokojnie'}
+          {flood ? 'Alarm, idź do schronu' : 'Brak alarmów'}
         </div>
         <div className="[border-top:1px_solid_var(--hair)] mt-4 pt-1 [.status.flood_&]:[border-color:rgb(255_255_255_/_20%)]">
           {[

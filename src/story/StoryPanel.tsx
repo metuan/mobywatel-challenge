@@ -28,7 +28,8 @@ export function StoryPanel({
       key={i}
     >
       <div className="font-medium text-ink-2 [font-variant-numeric:tabular-nums] flex justify-between text-[13px] [&_span:last-child]:text-ink-2 [&_span:last-child]:font-medium tracking-[0.005em]">
-        <span>{ch.when}</span>
+        {/* Skip the life area when the title already says it ("Zdrowie" above "Zdrowie Zosi"). */}
+        <span>{ch.t.toLowerCase().includes(ch.when.toLowerCase()) ? '\u00a0' : ch.when}</span>
       </div>
       <h2 className="font-[680] [.sheet_&]:text-[24px] [.sheet_&]:leading-7 text-[36px] m-[2px_0_8px] [@media(max-width:1439px)_and_(min-width:1280px)]:text-[32px] [@media(max-height:820px)_and_(min-width:961px)]:[&&]:text-[30px] tracking-tight leading-[1.08] [font-optical-sizing:auto]">
         {ch.t}
@@ -128,7 +129,7 @@ export function Progress12({ i, goChap }: { i: number; goChap: (k: number) => vo
           Rozdział {i + 1} z {CHAPTERS.length}
         </span>
       </div>
-      <div className="p12-bar grid [grid-template-columns:repeat(13,_1fr)] gap-1 [&_button]:h-1.5 [&_button]:rounded-[3px] [&_button]:bg-fill-2 [&_button]:relative [&_button]:p-0 [&_button::before]:[content:''] [&_button::before]:absolute [&_button::before]:inset-[-8px_0] [&_button.done]:bg-ink-3 [&_button_span]:absolute [&_button_span]:bottom-4 [&_button_span]:left-[50%] [&_button_span]:[transform:translate(-50%,_4px)] [&_button_span]:whitespace-nowrap [&_button_span]:bg-ink [&_button_span]:text-white [&_button_span]:text-[12px] [&_button_span]:font-medium [&_button_span]:p-[5px_9px] [&_button_span]:[border-radius:8px] [&_button_span]:opacity-[0] [&_button_span]:pointer-events-none [&_button_span]:[transition:opacity_0.15s,_transform_0.2s_var(--out)] [&_button_span]:z-5 [&_button:hover_span]:opacity-[1] [&_button:hover_span]:[transform:translate(-50%,_0)] [&_button:hover]:bg-ink-2 [@media(hover:none),_(pointer:coarse)]:[&_button:hover_span]:opacity-[0] motion-safe:[&_button]:[transition:background-color_0.3s_var(--ease-out),_transform_0.16s_var(--ease-out)] motion-safe:[&_button_span]:[transition:opacity_0.15s_ease-out,_transform_0.15s_var(--ease-out)]">
+      <div className="p12-bar grid [grid-template-columns:repeat(13,_1fr)] gap-1 [&_button]:h-1.5 [&_button]:rounded-[3px] [&_button]:bg-fill-2 [&_button]:relative [&_button]:p-0 [&_button::before]:[content:''] [&_button::before]:absolute [&_button::before]:inset-[-8px_0] [&_button.done]:bg-ink-faint [&_button_span]:absolute [&_button_span]:bottom-4 [&_button_span]:left-[50%] [&_button_span]:[transform:translate(-50%,_4px)] [&_button_span]:whitespace-nowrap [&_button_span]:bg-ink [&_button_span]:text-white [&_button_span]:text-[12px] [&_button_span]:font-medium [&_button_span]:p-[5px_9px] [&_button_span]:[border-radius:8px] [&_button_span]:opacity-[0] [&_button_span]:pointer-events-none [&_button_span]:[transition:opacity_0.15s,_transform_0.2s_var(--out)] [&_button_span]:z-5 [&_button:hover_span]:opacity-[1] [&_button:hover_span]:[transform:translate(-50%,_0)] [&_button:hover]:bg-ink-2 [@media(hover:none),_(pointer:coarse)]:[&_button:hover_span]:opacity-[0] motion-safe:[&_button]:[transition:background-color_0.3s_var(--ease-out),_transform_0.16s_var(--ease-out)] motion-safe:[&_button_span]:[transition:opacity_0.15s_ease-out,_transform_0.15s_var(--ease-out)]">
         {CHAPTERS.map((ch, j) => (
           <button
             key={j}

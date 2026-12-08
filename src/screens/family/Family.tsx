@@ -45,7 +45,7 @@ export function Family(c: Ctx) {
               <ListItemTitle className="text-[17px]/[22px] font-semibold tracking-[-0.015em]">
                 {n}
                 {k === 'key' && (
-                  <span className="text-ink-3 inline-grid" title="Masz pełnomocnictwo">
+                  <span className="text-ink-faint inline-grid" title="Masz pełnomocnictwo">
                     <Icon name="key" size={14} />
                   </span>
                 )}

@@ -73,7 +73,7 @@ export function EuWallet(_c: Ctx) {
         </div>
       </div>
       <Label t="Wypożyczalnia prosi o 3 informacje" />
-      <div className="flex flex-wrap gap-2 [&_span]:inline-flex [&_span]:items-center [&_span]:gap-1.5 [&_span]:bg-white [&_span]:rounded-[999px] [&_span]:p-[8px_12px] [&_span]:text-[13.5px] [&_span]:font-medium [&_span]:[transition:background-color_0.3s_ease,_color_0.3s_ease] [&_span_svg]:text-ink-3 [&_span.ok]:bg-ink [&_span.ok]:text-white [&_span.ok_svg]:text-white">
+      <div className="flex flex-wrap gap-2 [&_span]:inline-flex [&_span]:items-center [&_span]:gap-1.5 [&_span]:bg-white [&_span]:rounded-[999px] [&_span]:p-[8px_12px] [&_span]:text-[13.5px] [&_span]:font-medium [&_span]:[transition:background-color_0.3s_ease,_color_0.3s_ease] [&_span_svg]:text-ink-faint [&_span.ok]:bg-ink [&_span.ok]:text-white [&_span.ok_svg]:text-white">
         {['Imię i nazwisko', 'Prawo jazdy kat. B', 'Ukończone 25 lat'].map(t => (
           <span key={t} className={sent ? 'ok' : ''}>
             <Icon name="check" size={14} />

@@ -152,7 +152,7 @@ export function MedicalId(c: Ctx) {
           <span>Kontakt</span>
           <b>Tomasz · 600 123 456</b>
         </div>
-        <div className="text-[12px] [color:rgb(235_235_245_/_50%)] mt-2.5">
+        <div className="text-[13px] leading-[1.45] [color:rgb(235_235_245_/_72%)] mt-2.5">
           Dane bez PESEL i adresu. Udostępnione przez właścicielkę telefonu.
         </div>
       </div>

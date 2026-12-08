@@ -227,7 +227,7 @@ export const CHAPTERS = [
     ['access-log', 'devices', 'scam', 'signin', 'offline', 'roadmap', 'about'],
     [
       ['Urządzenia', 'devices'],
-      ['Tarcza antyoszustwa', 'scam'],
+      ['Ochrona przed oszustami', 'scam'],
       ['Działa bez internetu', 'offline'],
     ],
   ),
@@ -243,7 +243,7 @@ export const BEATS: Beat[][] = [
       'Dotknij AN w prawym górnym rogu.',
       '.avatar-btn',
     ],
-    ['profile', 'Profil zbiera wszystko o zaufaniu: logowanie twarzą, zgody i urządzenia.'],
+    ['profile', 'W profilu sprawdzisz logowanie twarzą, zgody i urządzenia.'],
   ],
   [
     [
@@ -375,7 +375,7 @@ export const BEATS: Beat[][] = [
       'Dotknij „Kalendarz rodziny”.',
       '~Kalendarz rodziny',
     ],
-    ['calendar', 'Wspólny kalendarz: przy każdym terminie jest następny krok.'],
+    ['calendar', 'Wspólny kalendarz: przy każdym terminie widać, co dalej.'],
   ],
   [
     [

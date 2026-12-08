@@ -67,7 +67,7 @@ export function Caller(c: Ctx) {
           Odbierz
         </button>
       </div>
-      <p className="m-[22px_0_0] text-[12px] leading-[1.4] [color:rgb(255_255_255_/_55%)]">
+      <p className="m-[22px_0_0] text-[13px] leading-[1.45] [color:rgb(255_255_255_/_72%)]">
         Urzędy zgłaszają swoje połączenia z wyprzedzeniem. Gdy dzwoni prawdziwy urząd, zobaczysz zielony znak
         i powód rozmowy.
       </p>

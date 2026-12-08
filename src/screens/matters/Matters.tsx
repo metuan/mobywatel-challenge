@@ -169,7 +169,7 @@ export function Matters(c: Ctx) {
           </ListItem>
         ))}
       </List>
-      <Label t="Załatw od początku do końca" />
+      <Label t="Załatwisz w całości w aplikacji" />
       <div className="mgrid [&_.moment]:h-42.5 [&_.moment]:flex-none grid grid-cols-[1fr_1fr] gap-3">
         {shown.map(([t, s2, r, n]) => (
           <Tile key={t} t={t} s={s2} n={n} onClick={() => c.go(r)} />

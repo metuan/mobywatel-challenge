@@ -150,6 +150,13 @@ export const Wrap = ({ f, c, d }: { f: Screen; c: Ctx; d?: string }) => (
   </div>
 );
 
+/**
+ * Step-by-step flows. On these the tab bar hides (as iOS does in pushed flows), so the sticky
+ * button and the story bar own the bottom of the screen.
+ */
+export const isFlow = (r: string) =>
+  /^(move|baby|visit|letter|damage|sign)-(\d|done$)|^alert-damage$/.test(r);
+
 /** Screens that take over the whole phone (no top bar, no tab bar). */
 export const FULL = new Set<string>([
   'alert-red',

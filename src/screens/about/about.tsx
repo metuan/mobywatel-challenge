@@ -19,8 +19,8 @@ export function Roadmap(c: Ctx) {
     ['Szkoła w aplikacji', 'Frekwencja, usprawiedliwienia, zgody', 'school'],
     ['Mój samochód', 'OC, przegląd, punkty, mandaty', 'car'],
     ['Podatki', 'Twój e-PIT, zwrot, opłaty lokalne', 'taxes'],
-    ['Urządzenia i sesje', 'Wyloguj zgubiony telefon', 'devices'],
-    ['Tarcza antyoszustwa', 'Sprawdź SMS, zgłoś do CERT', 'scam'],
+    ['Gdzie jesteś zalogowana', 'Wyloguj zgubiony telefon', 'devices'],
+    ['Ochrona przed oszustami', 'Sprawdź SMS, zgłoś do CERT', 'scam'],
     ['Tłumacz PJM', 'Wideo z tłumaczem na każdym ekranie', 'pjm'],
     ['Dokumenty od wystawcy', 'Dyplomy i uprawnienia bez skanów', 'issued'],
   ];

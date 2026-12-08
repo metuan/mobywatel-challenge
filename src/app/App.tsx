@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { edgeBack, leave } from '@/app/gestures';
 import { Island } from '@/app/Island';
-import { FULL, TABOF, TABS, Wrap, screenFor } from '@/app/routes';
+import { FULL, TABOF, TABS, Wrap, isFlow, screenFor } from '@/app/routes';
 import { SheetHost } from '@/app/SheetHost';
 import { StoryBar, TabBar, Toast, TopBar } from '@/app/chrome';
 import { useNavigation } from '@/app/hooks/useNavigation';
@@ -114,7 +114,10 @@ export function App() {
               openHow={openHow}
             />
             <div
-              className="scroll flex-1 overflow-y-auto overflow-x-hidden scrollbar-none [&::-webkit-scrollbar]:hidden pr-5 pb-28 pl-5 -mt-13 pt-14 [@media(max-width:960px)]:pb-42.5 [&.edge]:overflow-hidden"
+              className={
+                'scroll flex-1 overflow-y-auto overflow-x-hidden scrollbar-none [&::-webkit-scrollbar]:hidden pr-5 pb-28 pl-5 -mt-13 pt-14 [@media(max-width:960px)]:pb-42.5 [&.notab]:[@media(max-width:960px)]:pb-26 [mask-image:linear-gradient(to_bottom,#000_calc(100%_-_100px),transparent_calc(100%_-_80px))] [&.notab]:[mask-image:none] [@media(max-width:960px)]:[mask-image:linear-gradient(to_bottom,#000_calc(100%_-_166px),transparent_calc(100%_-_146px))] [&.notab]:[@media(max-width:960px)]:[mask-image:linear-gradient(to_bottom,#000_calc(100%_-_96px),transparent_calc(100%_-_74px))] [&.edge]:overflow-hidden' +
+                (tata || isFlow(route) ? ' notab' : '')
+              }
               ref={scrollRef}
               style={s.fs && s.fs !== 1 ? ({ '--fs': s.fs } as CSSProperties) : undefined}
               onPointerDown={e => !isTab && edgeBack(e, nav.back)}
@@ -128,7 +131,7 @@ export function App() {
             >
               <Wrap key={route} f={Screen} c={c} d={nav.dir} />
             </div>
-            {!tata && (
+            {!tata && !isFlow(route) && (
               <TabBar route={route} curTab={TABOF(route)} go={nav.go} clearHistory={nav.clearHistory} />
             )}
           </>
@@ -141,6 +144,7 @@ export function App() {
             go={nav.go}
             step={story.step}
             openHow={openHow}
+            low={tata || isFlow(route)}
           />
         )}
         {toast.view && <Toast view={toast.view} onClose={toast.clear} />}

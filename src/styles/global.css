@@ -1322,3 +1322,46 @@ textarea {
 }
 /* Dziś: search + inbox row under the greeting */
 /* reserve the tip's space up front so the Dalej button never jumps */
+
+/* Coach tip placed inside a wide button's right end, or beside a narrow target, so it never covers text. */
+.coach-tip:is(.in, .side-r, .side-l) span {
+  bottom: auto;
+  top: 0;
+  transform: translate(-50%, -50%);
+  margin-left: 0;
+}
+.coach-tip.in span {
+  box-shadow: 0 0 0 2px #fff;
+}
+.coach-tip.in span::after {
+  display: none;
+}
+.coach-tip:is(.side-r, .side-l) span::after {
+  top: 50%;
+  margin: -6px 0 0;
+  border-top-color: transparent;
+}
+.coach-tip.side-r span::after {
+  left: auto;
+  right: 100%;
+  border-right-color: var(--signal-blue);
+}
+.coach-tip.side-l span::after {
+  left: 100%;
+  border-left-color: var(--signal-blue);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coach-tip:is(.in, .side-r, .side-l) span {
+    animation: tip-in-c 0.22s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  @keyframes tip-in-c {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+  }
+}

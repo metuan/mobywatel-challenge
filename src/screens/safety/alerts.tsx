@@ -205,7 +205,7 @@ export function AlertGuide(c: Ctx) {
           <Icon name="heart" size={18} /> Jestem bezpieczna
         </Button>
         <Button variant="secondary" onClick={() => c.go('alert-clear')}>
-          Pokaż odwołanie alarmu (demo)
+          Zobacz odwołanie alarmu
         </Button>
       </Actions>
     </div>
@@ -304,28 +304,32 @@ export function AlertSafe(c: Ctx) {
         <ListRow>
           <ListRowAvatar>AN</ListRowAvatar>
           <ListRowContent>
-            <ListRowTitle>Ty</ListRowTitle>
-            <ListRowDescription>
-              {sent ? 'Bezpieczna, schron Dekerta 24, 15:49' : 'Nie wysłano'}
-            </ListRowDescription>
+            <ListRowTitle className="flex items-center gap-2.5 flex-wrap">
+              Ty
+              {sent && <Badge className="text-[13px]">Bezpieczna</Badge>}
+            </ListRowTitle>
+            <ListRowDescription>{sent ? 'Schron Dekerta 24, 15:49' : 'Nie wysłano'}</ListRowDescription>
           </ListRowContent>
-          {sent ? <Badge>Bezpieczna</Badge> : <Badge>—</Badge>}
         </ListRow>
         <ListRow>
           <ListRowAvatar>TN</ListRowAvatar>
           <ListRowContent>
-            <ListRowTitle>Tomasz</ListRowTitle>
-            <ListRowDescription>Bezpieczny, Katowice, 15:46</ListRowDescription>
+            <ListRowTitle className="flex items-center gap-2.5 flex-wrap">
+              Tomasz
+              <Badge className="text-[13px]">Bezpieczny</Badge>
+            </ListRowTitle>
+            <ListRowDescription>Katowice, 15:46</ListRowDescription>
           </ListRowContent>
-          <Badge>Bezpieczny</Badge>
         </ListRow>
         <ListRow>
           <ListRowAvatar>ZN</ListRowAvatar>
           <ListRowContent>
-            <ListRowTitle>Zosia</ListRowTitle>
+            <ListRowTitle className="flex items-center gap-2.5 flex-wrap">
+              Zosia
+              <Badge className="text-[13px]">Bezpieczna</Badge>
+            </ListRowTitle>
             <ListRowDescription>Przedszkole nr 12: dzieci w schronie, 15:45</ListRowDescription>
           </ListRowContent>
-          <Badge>Bezpieczna</Badge>
         </ListRow>
         <ListRow>
           <ListRowAvatar>SN</ListRowAvatar>
