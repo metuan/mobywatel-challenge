@@ -173,7 +173,7 @@ export function Tour({
       ];
   return (
     <div
-      className="tour-bg fixed inset-0 z-200 grid place-items-center p-6 [background:rgb(244_244_246_/_62%)] [-webkit-backdrop-filter:blur(18px)_saturate(140%)] motion-safe:animate-[fade_0.3s_ease-out_both] [@media(max-width:640px)]:p-0 [@media(max-width:640px)]:[place-items:end_stretch] [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[background:rgb(244_244_246_/_96%)]"
+      className="tour-bg fixed inset-0 z-200 grid place-items-center p-6 [background:rgb(244_244_246_/_62%)] [backdrop-filter:blur(18px)_saturate(140%)] [-webkit-backdrop-filter:blur(18px)_saturate(140%)] motion-safe:animate-[fade_0.3s_ease-out_both] [@media(max-width:640px)]:p-0 [@media(max-width:640px)]:[place-items:end_stretch] [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[background:rgb(244_244_246_/_96%)]"
       role="dialog"
       aria-modal="true"
       aria-label="Wprowadzenie"

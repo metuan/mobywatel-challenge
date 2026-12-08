@@ -159,12 +159,12 @@ export function MedicalId(c: Ctx) {
       <div className="flex-1"></div>
       <div className="flex justify-between gap-2.5 relative">
         <button
-          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(255_255_255_/_18%)] [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
+          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(255_255_255_/_18%)] [backdrop-filter:blur(14px)] [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
           onClick={c.back}
         >
           <Icon name="left" size={15} /> Wróć do karty
         </button>
-        <button className="lk-btn inline-flex gap-1.5 items-center [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)] bg-signal-red">
+        <button className="lk-btn inline-flex gap-1.5 items-center [backdrop-filter:blur(14px)] [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)] bg-signal-red">
           <Icon name="phone" size={15} /> 112
         </button>
       </div>

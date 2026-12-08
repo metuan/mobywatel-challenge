@@ -82,7 +82,7 @@ export function Lock(c: Ctx) {
       </div>
       {live && (
         <button
-          className="relative block w-full [background:rgb(10_12_18_/_78%)] [-webkit-backdrop-filter:blur(18px)] rounded-3xl p-[12px_14px] text-white mb-2 motion-safe:[transition:transform_0.16s_var(--ease-out),_background-color_0.2s,_color_0.2s,_box-shadow_0.2s] motion-safe:[&:active]:transform-[scale(0.985)] motion-safe:animate-[live-in_0.6s_var(--ease-drawer)_both] [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]!"
+          className="relative block w-full [background:rgb(10_12_18_/_78%)] [backdrop-filter:blur(18px)] [-webkit-backdrop-filter:blur(18px)] rounded-3xl p-[12px_14px] text-white mb-2 motion-safe:[transition:transform_0.16s_var(--ease-out),_background-color_0.2s,_color_0.2s,_box-shadow_0.2s] motion-safe:[&:active]:transform-[scale(0.985)] motion-safe:animate-[live-in_0.6s_var(--ease-drawer)_both] [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]!"
           onClick={() => c.go('family-map')}
         >
           <div className="lv-h flex items-center gap-2 text-[13px]">
@@ -111,7 +111,7 @@ export function Lock(c: Ctx) {
           <button
             key={x.tm}
             className={
-              'notif block w-full text-left [background:rgb(245_245_247_/_78%)] [-webkit-backdrop-filter:blur(20px)_saturate(1.4)] text-ink rounded-[22px] p-[11px_14px_12px] [&.big]:[background:rgb(255_255_255_/_94%)] motion-safe:[transition:transform_0.16s_var(--ease-out),_background-color_0.2s,_color_0.2s,_box-shadow_0.2s] motion-safe:[&:active]:transform-[scale(0.985)] motion-safe:animate-[notif-in_0.55s_var(--ease-spring)_both] motion-safe:[&.big]:[animation:notif-in_0.55s_var(--ease-spring)_both,_buzz_0.42s_0.5s_ease-in-out] [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]!' +
+              'notif block w-full text-left [background:rgb(245_245_247_/_78%)] [backdrop-filter:blur(20px)_saturate(1.4)] [-webkit-backdrop-filter:blur(20px)_saturate(1.4)] text-ink rounded-[22px] p-[11px_14px_12px] [&.big]:[background:rgb(255_255_255_/_94%)] motion-safe:[transition:transform_0.16s_var(--ease-out),_background-color_0.2s,_color_0.2s,_box-shadow_0.2s] motion-safe:[&:active]:transform-[scale(0.985)] motion-safe:animate-[notif-in_0.55s_var(--ease-spring)_both] motion-safe:[&.big]:[animation:notif-in_0.55s_var(--ease-spring)_both,_buzz_0.42s_0.5s_ease-in-out] [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]!' +
               (x.big
                 ? ' big [.taxhero_&]:text-[40px] [.taxhero_&]:font-bold [.taxhero_&]:tracking-[-0.03em] [.taxhero_&]:text-signal-green [.taxhero_&]:m-[4px_0_0]'
                 : '')
@@ -149,13 +149,13 @@ export function Lock(c: Ctx) {
       <div className="flex-1"></div>
       <div className="flex justify-between gap-2.5 relative">
         <button
-          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(255_255_255_/_18%)] [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
+          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(255_255_255_/_18%)] [backdrop-filter:blur(14px)] [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
           onClick={replay}
         >
           <Icon name="route" size={15} /> Odtwórz od nowa
         </button>
         <button
-          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(255_255_255_/_18%)] [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
+          className="lk-btn inline-flex gap-1.5 items-center [background:rgb(255_255_255_/_18%)] [backdrop-filter:blur(14px)] [-webkit-backdrop-filter:blur(14px)] text-white rounded-[999px] p-[10px_14px] text-[13px] font-medium motion-safe:[&:active]:transform-[scale(0.97)]"
           onClick={() => c.go('alert-red')}
         >
           Otwórz aplikację

@@ -177,7 +177,7 @@ export function App() {
             className="text-[13px] text-ink font-semibold [text-decoration:underline] underline-offset-[3px] [&&]:decoration-hair-2"
             onClick={() => story.goChap(story.chap)}
           >
-            Zacznij rozdział od nowa
+            Powtórz rozdział
           </button>{' '}
           · Niezależna koncepcja na mObywatel Challenge · osoby i dane są fikcyjne
         </span>
