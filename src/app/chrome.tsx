@@ -37,7 +37,7 @@ export function TopBar({
     return () => clearTimeout(t);
   }, [route]);
   return (
-    <div className="topbar flex-none flex items-center justify-between min-h-11 h-13 p-[0_20px] relative bg-transparent [-webkit-backdrop-filter:none] [transition:background-color_0.2s,_box-shadow_0.2s] z-16 [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:bg-bg [@media(prefers-contrast:more)]:[box-shadow:0_0_0_1px_var(--ink)] [.app.scrolled_&]:[transition:box-shadow_0.2s] [.app.scrolled_&]:[background:rgb(244_244_246_/_94%)]! [.app.scrolled_&]:[-webkit-backdrop-filter:blur(20px)_saturate(160%)]! [.app.scrolled_&]:[box-shadow:0_0.5px_0_rgb(20_20_40_/_12%)]! [.app.compact_&]:[background:rgb(244_244_246_/_94%)]! [.app.compact_&]:[-webkit-backdrop-filter:blur(20px)_saturate(160%)]! [.app.compact_&]:[box-shadow:0_0.5px_0_rgb(20_20_40_/_12%)]!">
+    <div className="topbar flex-none flex items-center justify-between min-h-11 h-13 p-[0_20px] relative bg-transparent [backdrop-filter:none] [-webkit-backdrop-filter:none] [transition:background-color_0.2s,_box-shadow_0.2s] z-16 [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:bg-bg [@media(prefers-contrast:more)]:[box-shadow:0_0_0_1px_var(--ink)] [.app.scrolled_&]:[transition:box-shadow_0.2s] [.app.scrolled_&]:[background:rgb(244_244_246_/_94%)]! [.app.scrolled_&]:[backdrop-filter:blur(20px)_saturate(160%)]! [.app.scrolled_&]:[-webkit-backdrop-filter:blur(20px)_saturate(160%)]! [.app.scrolled_&]:[box-shadow:0_0.5px_0_rgb(20_20_40_/_12%)]! [.app.compact_&]:[background:rgb(244_244_246_/_94%)]! [.app.compact_&]:[backdrop-filter:blur(20px)_saturate(160%)]! [.app.compact_&]:[-webkit-backdrop-filter:blur(20px)_saturate(160%)]! [.app.compact_&]:[box-shadow:0_0.5px_0_rgb(20_20_40_/_12%)]!">
       {isTab ? (
         <button
           className="flex items-center [&_em]:italic [&_em]:font-normal [&_em]:text-ink-2 text-[17px] font-semibold tracking-[-0.01em] gap-2 [&_em]:hidden font-[inherit] p-0"
@@ -102,7 +102,7 @@ export function TabBar({
 }) {
   return (
     <nav
-      className="tabbar flex-none grid [grid-template-columns:repeat(5,_1fr)] z-20 [&_button]:flex [&_button]:flex-col [&_button]:items-center [&_button]:[letter-spacing:0] absolute left-3 right-3 bottom-3.5 h-15 rounded-[999px] [border:0] [-webkit-backdrop-filter:blur(24px)_saturate(180%)] items-center [&_button]:text-ink-3 [&_button]:text-[10px] [&_button]:font-medium [&_button]:gap-0.75 [&_button]:h-full [&_button]:justify-center [&_button]:relative [&_button]:z-1 [&_button[aria-current='page']]:text-ink [&_button[aria-current='page']_svg]:stroke-[2.1] [&_button[aria-current='page']_svg_path]:fill-current [&_button[aria-current='page']_svg_path]:[fill-opacity:0] [@media(max-width:960px)]:bottom-[max(14px,env(safe-area-inset-bottom))] p-[0_6px] [background:rgb(255_255_255_/_72%)] [box-shadow:0_10px_30px_-10px_rgb(11_13_18_/_22%),_0_0_0_0.5px_rgb(11_13_18_/_8%),_inset_0_1px_0_rgb(255_255_255_/_80%)] [&_button[aria-current='page']_span]:font-semibold [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:bg-white [@media(prefers-contrast:more)]:[box-shadow:0_0_0_1px_var(--ink)]"
+      className="tabbar flex-none grid [grid-template-columns:repeat(5,_1fr)] z-20 [&_button]:flex [&_button]:flex-col [&_button]:items-center [&_button]:[letter-spacing:0] absolute left-3 right-3 bottom-3.5 h-15 rounded-[999px] [border:0] [backdrop-filter:blur(24px)_saturate(180%)] [-webkit-backdrop-filter:blur(24px)_saturate(180%)] items-center [&_button]:text-ink-3 [&_button]:text-[10px] [&_button]:font-medium [&_button]:gap-0.75 [&_button]:h-full [&_button]:justify-center [&_button]:relative [&_button]:z-1 [&_button[aria-current='page']]:text-ink [&_button[aria-current='page']_svg]:stroke-[2.1] [&_button[aria-current='page']_svg_path]:fill-current [&_button[aria-current='page']_svg_path]:[fill-opacity:0] [@media(max-width:960px)]:bottom-[max(14px,env(safe-area-inset-bottom))] p-[0_6px] [background:rgb(255_255_255_/_72%)] [box-shadow:0_10px_30px_-10px_rgb(11_13_18_/_22%),_0_0_0_0.5px_rgb(11_13_18_/_8%),_inset_0_1px_0_rgb(255_255_255_/_80%)] [&_button[aria-current='page']_span]:font-semibold [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:bg-white [@media(prefers-contrast:more)]:[box-shadow:0_0_0_1px_var(--ink)]"
       aria-label="Główne"
     >
       <i
@@ -152,7 +152,7 @@ export function StoryBar({
   return (
     <div
       className={
-        'mstory hidden absolute left-3 right-3 bottom-21 z-19 items-center gap-1.5 p-1.5 rounded-[18px] bg-ink text-white [box-shadow:0_12px_30px_-10px_rgb(11_13_18_/_45%)] [@media(max-width:960px)_and_(min-width:641px)]:flex [@media(max-width:640px)]:flex motion-safe:animate-[rise_0.4s_var(--out)_both] [&.top]:top-1.5 [&.top]:bottom-auto [&.top]:z-40 [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]!' +
+        'mstory hidden absolute left-3 right-3 bottom-21 z-19 items-center gap-1.5 p-1.5 rounded-[18px] bg-ink text-white [box-shadow:0_12px_30px_-10px_rgb(11_13_18_/_45%)] [@media(max-width:960px)_and_(min-width:641px)]:flex [@media(max-width:640px)]:flex motion-safe:animate-[rise_0.4s_var(--out)_both] [&.top]:top-1.5 [&.top]:bottom-auto [&.top]:z-40 [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]!' +
         (FULL.has(route) ? ' top' : '')
       }
     >
@@ -196,7 +196,7 @@ export function Toast({ view, onClose }: { view: { t: string; undo?: () => void 
   return (
     <div
       className={
-        'toast absolute left-4 right-4 text-white z-50 [box-shadow:var(--shadow)] motion-safe:animate-[toast-in_0.34s_var(--ease-out)_both] [backdrop-filter:blur(10px)] bottom-23 bg-ink rounded-[999px] p-[12px_18px] text-[14px] [@media(max-width:960px)]:bottom-37.5 [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [&.has-undo]:flex [&.has-undo]:items-center [&.has-undo]:gap-3.5 [&.has-undo]:p-[8px_8px_8px_18px]' +
+        'toast absolute left-4 right-4 text-white z-50 [box-shadow:var(--shadow)] motion-safe:animate-[toast-in_0.34s_var(--ease-out)_both] [backdrop-filter:blur(10px)] bottom-23 bg-ink rounded-[999px] p-[12px_18px] text-[14px] [@media(max-width:960px)]:bottom-37.5 [@media(prefers-reduced-transparency:reduce)]:[backdrop-filter:none]! [@media(prefers-reduced-transparency:reduce)]:[-webkit-backdrop-filter:none]! [&.has-undo]:flex [&.has-undo]:items-center [&.has-undo]:gap-3.5 [&.has-undo]:p-[8px_8px_8px_18px]' +
         (view.undo ? ' has-undo' : '')
       }
       role="status"
