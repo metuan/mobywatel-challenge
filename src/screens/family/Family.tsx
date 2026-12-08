@@ -6,12 +6,23 @@ import {
   ListItemDescription,
   ListItemTitle,
 } from '@/components/ui/list';
-import { Display } from '@/components/ui/typography';
+import { Display, Muted, Subtitle } from '@/components/ui/typography';
+import { useState } from 'react';
+import { LocalSheet } from '@/ui/LocalSheet';
 import { Icon } from '@/ui/icons';
 import { Av, AvStack, GRow, Label, LeadIcon } from '@/ui/primitives';
-import type { Ctx } from '@/types';
+import type { AppState, Ctx } from '@/types';
+
+/** Who you can add, by the legal relationship that decides what you may see and do. */
+const ROLES: [role: NonNullable<AppState['inviteRole']>, t: string, s: string][] = [
+  ['adult', 'Dorosły', 'Partner, dorosłe dziecko. Sam decyduje, co Ci pokaże.'],
+  ['child', 'Dziecko do 13 lat', 'Widzisz jego dokumenty i sprawy. Dodamy je z rejestru PESEL.'],
+  ['teen', 'Nastolatek 13–17 lat', 'Widzisz terminy i dokumenty. Dane o zdrowiu tylko za jego zgodą.'],
+  ['senior', 'Rodzic lub senior', 'Pomagasz na podstawie pełnomocnictwa, które on sam podpisze.'],
+];
 
 export function Family(c: Ctx) {
+  const [add, setAdd] = useState(false);
   const fam = [
     ['A', 'Anna', 'Ty', 'Dowód do 2031', '', 'profile', 'ok'],
     ['Z', 'Zosia', 'Córka, 6 lat', 'Paszport · 41 dni', 'red', 'member-zosia', ''],
@@ -52,13 +63,38 @@ export function Family(c: Ctx) {
             <ListItemChevron size={16} />
           </ListItem>
         ))}
-        <ListItem as="button" onClick={() => c.go('invite')}>
+        <ListItem as="button" className="add-person" onClick={() => setAdd(true)}>
           <LeadIcon ic="plus" />
           <ListItemContent>
             <ListItemTitle>Dodaj osobę</ListItemTitle>
           </ListItemContent>
         </ListItem>
       </List>
+      <LocalSheet open={add} title="Kogo dodajesz?" onClose={() => setAdd(false)}>
+        <Subtitle className="mb-1">Kogo dodajesz?</Subtitle>
+        <Muted as="p" className="mt-0 mb-3">
+          Od tego zależy, co zobaczysz i co możesz załatwić w imieniu tej osoby.
+        </Muted>
+        <List>
+          {ROLES.map(([k, t, s2]) => (
+            <ListItem
+              key={k}
+              as="button"
+              onClick={() => {
+                setAdd(false);
+                c.set({ inviteRole: k });
+                c.go('invite');
+              }}
+            >
+              <ListItemContent>
+                <ListItemTitle>{t}</ListItemTitle>
+                <ListItemDescription>{s2}</ListItemDescription>
+              </ListItemContent>
+              <ListItemChevron size={16} />
+            </ListItem>
+          ))}
+        </List>
+      </LocalSheet>
       <Label t="Wspólne" />
       <List>
         <GRow ic="list" t="Kalendarz rodziny" v="7 terminów" onClick={() => c.go('calendar')} />

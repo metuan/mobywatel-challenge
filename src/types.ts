@@ -75,6 +75,12 @@ export interface AppState {
   easyApproved?: boolean;
   medLock?: boolean;
   pjm?: boolean;
+  /** Who is being added in Bliscy: adult, teen, child or senior. */
+  inviteRole?: 'adult' | 'teen' | 'child' | 'senior';
+  /** The visitor has read the assistant's three promises. */
+  aiOk?: boolean;
+  /** What the assistant may use, by category. */
+  aiSee?: Record<string, boolean>;
 }
 
 /** A confirm or payment sheet raised from a screen. */

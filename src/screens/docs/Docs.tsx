@@ -18,6 +18,7 @@ import { reducedMotion } from '@/lib/env';
 import { DRAWER } from '@/ui/controls';
 import { DocCard, QR, ROSETTE } from '@/ui/documentCard';
 import { Icon } from '@/ui/icons';
+import type { IconName } from '@/ui/icons';
 import { GRow, Label, LeadIcon, Row, Sec } from '@/ui/primitives';
 import type { Ctx } from '@/types';
 import type { Persona } from '@/types';
@@ -25,14 +26,17 @@ import { stashBox, takeBox } from '@/lib/morph';
 
 function DocIdBase(c: Ctx) {
   const [show, setShow] = useState(false);
+  const [masked, setMasked] = useState(false);
   return (
     <div>
-      <DocCard c={c} />
+      <DocCard c={c} masked={masked} onMask={() => setMasked(!masked)} />
       <List className="mt-3">
         <ListItem>
           <ListItemContent>
             <ListItemDescription>PESEL</ListItemDescription>
-            <ListItemTitle className="tabular-nums">{show ? '92031412345' : '92031•••••'}</ListItemTitle>
+            <ListItemTitle className="tabular-nums">
+              {masked ? '•••••••••••' : show ? '92031412345' : '92031•••••'}
+            </ListItemTitle>
           </ListItemContent>
         </ListItem>
       </List>
@@ -51,8 +55,28 @@ function DocIdBase(c: Ctx) {
   );
 }
 
+/** What the checking person gets and what stays on the phone, for each disclosure level. */
+const DISCLOSE: Record<string, { give: string[]; keep: string[]; note: string }> = {
+  age: {
+    give: ['Osoba ma ukończone 18 lat'],
+    keep: ['Imię i nazwisko', 'PESEL', 'Data urodzenia', 'Zdjęcie', 'Adres'],
+    note: 'Wystarczy w sklepie, w kinie i przy wejściu na koncert.',
+  },
+  city: {
+    give: ['Miejsce zamieszkania: Kraków'],
+    keep: ['Imię i nazwisko', 'PESEL', 'Ulica i numer domu', 'Zdjęcie'],
+    note: 'Wystarczy przy zniżce dla mieszkańców, na przykład w muzeum.',
+  },
+  full: {
+    give: ['Imię i nazwisko', 'PESEL', 'Data urodzenia', 'Zdjęcie', 'Data ważności'],
+    keep: ['Adres', 'Dane rodziców'],
+    note: 'Użyj tylko w urzędzie, banku lub na poczcie.',
+  },
+};
+
 export function ShareMin(c: Ctx) {
   const [what, setWhat] = useState('age');
+  const d = DISCLOSE[what];
   return (
     <div>
       <Title>Pokaż tylko to, co trzeba</Title>
@@ -68,25 +92,66 @@ export function ShareMin(c: Ctx) {
         ]}
       />
       <div className="qr">{QR()}</div>
-      <Card className="py-3.5 px-4">
-        <Muted>Osoba, która sprawdza, zobaczy:</Muted>
-        <div className="font-semibold text-[18px]">
-          {what === 'age'
-            ? 'Osoba pełnoletnia: TAK'
-            : what === 'city'
-              ? 'Miejsce zamieszkania: Kraków'
-              : 'Imię, nazwisko, PESEL, zdjęcie, data ważności'}
-        </div>
-        <Caption as="div">
-          {what === 'full' ? 'Użyj tylko w urzędzie, banku lub na poczcie.' : 'Bez imienia, PESEL i zdjęcia.'}
-        </Caption>
-      </Card>
-      <Caption className="mt-2.5">Każde sprawdzenie trafia do historii „Kto sprawdzał moje dane”.</Caption>
+      <div className="disclose grid grid-cols-2 gap-2">
+        <Card className="py-3.5 px-4">
+          <Muted>Udostępnisz</Muted>
+          <ul className="m-0 mt-1.5 p-0 list-none grid gap-1.5">
+            {d.give.map(t => (
+              <li key={t} className="flex gap-2 items-start text-[14.5px] font-medium leading-snug">
+                <span className="text-green mt-0.5 flex-none">
+                  <Icon name="check" size={16} />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </Card>
+        <Card className="py-3.5 px-4">
+          <Muted>Nie udostępnisz</Muted>
+          <ul className="m-0 mt-1.5 p-0 list-none grid gap-1.5">
+            {d.keep.map(t => (
+              <li key={t} className="flex gap-2 items-start text-[14.5px] text-ink-2 leading-snug">
+                <span className="text-ink-3 mt-0.5 flex-none">
+                  <Icon name="x" size={16} />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+      <Caption className="mt-2.5">
+        {d.note} Każde sprawdzenie trafia do historii „Kto sprawdzał moje dane”.
+      </Caption>
       <Actions>
         <Button variant="secondary" onClick={() => c.go('eu')}>
           <Icon name="card" size={18} /> Za granicą: portfel UE
         </Button>
       </Actions>
+    </div>
+  );
+}
+
+/* Documents that are no longer valid stay in an archive, out of the way of the wallet. */
+export function DocsExpired(c: Ctx) {
+  return (
+    <div>
+      <Title>Dokumenty archiwalne</Title>
+      <Lead>Nie są już ważne, ale możesz do nich wrócić. Nie da się ich pokazać do sprawdzenia.</Lead>
+      <List>
+        <Row
+          icon="card"
+          t="Dowód osobisty"
+          s="Wydany 2011 · stracił ważność 12.05.2021"
+          onClick={() => c.toast('Dokument archiwalny')}
+        />
+        <Row
+          icon="card"
+          t="Legitymacja studencka"
+          s="Uniwersytet Jagielloński · do 2016"
+          onClick={() => c.toast('Dokument archiwalny')}
+        />
+      </List>
     </div>
   );
 }
@@ -196,13 +261,69 @@ function DocsBase(c: Ctx) {
     ['Prawo jazdy', 'Kat. B · do 2033', 'doc-id', 'drive', '0 pkt'],
     ['Dowód osobisty', 'Anna Nowicka', 'doc-id', 'id', 'Ważny'],
   ];
-  const PEEK = 52,
+  const PEEK = 44,
     FRONT = 196,
     n = cards.length;
   const [sel, setSel] = useState(-1);
+  const [menu, setMenu] = useState(false);
+  const menuItems: [IconName, string, string, string][] = [
+    ['archive', 'Dokumenty archiwalne', '2', 'docs-expired'],
+    ['people', 'Udostępnione rodzinie', 'Tomasz, Tata', 'consents'],
+    ['eye', 'Kto sprawdzał moje dane', '4 w listopadzie', 'access-log'],
+    ['shield', 'Przegląd bezpieczeństwa', c.s.lost ? '5 z 5' : '4 z 5', 'checkup'],
+  ];
   return (
     <div>
-      <Display>Dokumenty</Display>
+      <div className="relative flex items-center justify-between">
+        <Display>Dokumenty</Display>
+        <button
+          type="button"
+          className="docs-more size-10 rounded-full bg-surface grid place-items-center text-ink shadow-[0_0_0_0.5px_var(--hair)] motion-safe:active:scale-[0.97] motion-safe:transition-transform"
+          aria-label="Więcej"
+          aria-expanded={menu}
+          onClick={() => setMenu(!menu)}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="19" cy="12" r="1.8" />
+          </svg>
+        </button>
+        {menu && (
+          <>
+            <button
+              type="button"
+              aria-label="Zamknij menu"
+              className="fixed inset-0 z-[60] cursor-default"
+              onClick={() => setMenu(false)}
+            ></button>
+            <div
+              role="menu"
+              className="docs-menu absolute right-0 top-12 z-[61] w-[min(304px,calc(100%-8px))] rounded-[18px] bg-surface/95 [backdrop-filter:blur(20px)] shadow-[0_18px_40px_-12px_rgb(11_13_18/35%),0_0_0_0.5px_var(--hair)] py-1.5 origin-top-right motion-safe:animate-[menu-in_0.2s_var(--ease-out)_both]"
+            >
+              {menuItems.map(([ic, t, v, r], i) => (
+                <button
+                  key={t}
+                  role="menuitem"
+                  type="button"
+                  className={
+                    'w-full flex items-center gap-3 px-4 py-2.5 text-left text-[15px] active:bg-fill' +
+                    (i ? ' [border-top:0.5px_solid_var(--hair)]' : '')
+                  }
+                  onClick={() => {
+                    setMenu(false);
+                    c.go(r);
+                  }}
+                >
+                  <Icon name={ic} size={18} />
+                  <span className="flex-1">{t}</span>
+                  <span className="text-[13px] text-ink-2 whitespace-nowrap">{v}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
       <div
         className={
           'stack relative [transition:height_0.32s_var(--out)] [&.has-sel]:h-0 w2' +
@@ -282,7 +403,6 @@ function DocsBase(c: Ctx) {
       <List>
         <GRow ic="eye" t="Pokaż tylko 18+" s="Bez imienia i numeru PESEL" onClick={() => c.go('share-min')} />
         <GRow ic="pin" t="Pokaż tylko miasto" s="Bez dokładnego adresu" onClick={() => c.go('share-min')} />
-        <GRow ic="list" t="Kto sprawdzał moje dane" v="4 w listopadzie" onClick={() => c.go('access-log')} />
       </List>
       <List className="mt-3">
         <ListItem as="button" onClick={() => c.go('lost')}>
