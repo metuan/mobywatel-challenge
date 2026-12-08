@@ -21,6 +21,8 @@ const setReady = (v: boolean) => {
 };
 
 let tipRaf = 0;
+/* The very first cue of a visit gets a spotlight, so people new to the prototype see where to tap. */
+let firstEl: Element | null = null;
 
 /** Does a label of width w, centred on x with its top at y (phone px), sit on someone's text? */
 function coversText(ph: HTMLElement, target: Element, x: number, y: number, w: number, sx: number) {
@@ -37,10 +39,18 @@ function coversText(ph: HTMLElement, target: Element, x: number, y: number, w: n
 /** Floating "Dotknij tutaj" label that follows the highlighted element. Pass nulls to remove it. */
 export function coachTip(ph: HTMLElement | null, el?: Element | null) {
   cancelAnimationFrame(tipRaf);
-  document.querySelectorAll('.coach-tip').forEach(t => t.remove());
+  document.querySelectorAll('.coach-tip, .coach-spot').forEach(t => t.remove());
   if (!ph || !el) return;
+  if (!firstEl) firstEl = el;
+  const first = el === firstEl;
+  const spot = first ? document.createElement('div') : null;
+  if (spot) {
+    spot.className = 'coach-spot';
+    spot.setAttribute('aria-hidden', 'true');
+    ph.appendChild(spot);
+  }
   const tip = document.createElement('div');
-  tip.className = 'coach-tip';
+  tip.className = first ? 'coach-tip first' : 'coach-tip';
   tip.setAttribute('aria-hidden', 'true');
   tip.innerHTML = '<span>Dotknij tutaj</span>';
   ph.appendChild(tip);
@@ -52,6 +62,7 @@ export function coachTip(ph: HTMLElement | null, el?: Element | null) {
   const tick = () => {
     if (!el.isConnected || !el.classList.contains('coach')) {
       tip.remove();
+      spot?.remove();
       return;
     }
     const pr = ph.getBoundingClientRect(),
@@ -99,6 +110,11 @@ export function coachTip(ph: HTMLElement | null, el?: Element | null) {
             ? [left - 12 - w / 2, cy, 0]
             : [x, mode === 'below' ? bot + 12 : top - 12, cx - x];
     tip.style.setProperty('--dx', Math.round(dx) + 'px');
+    if (spot) {
+      spot.style.transform = `translate(${Math.round(left - 6)}px, ${Math.round(top - 6)}px)`;
+      spot.style.width = Math.round(right - left + 12) + 'px';
+      spot.style.height = Math.round(bot - top + 12) + 'px';
+    }
     tip.style.transform = `translate(${Math.round(tx)}px, ${Math.round(ty)}px)`;
     const vis = bot > 40 && top < ph.offsetHeight - 40;
     tip.style.opacity = vis ? '' : '0';
