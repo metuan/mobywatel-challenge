@@ -17,7 +17,8 @@
       "@/*": ["src/*"]
     },
     "allowImportingTsExtensions": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "jsxImportSource": "@/i18n"
   },
   "include": ["src", "tests", "vite.config.ts", "playwright.config.ts", "vitest.config.ts"]
 }

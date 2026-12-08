@@ -77,39 +77,40 @@ const FAQ: [string, string][] = [
   ['Kto widzi moje pytania?', 'Tylko Ty. Urzędnik zobaczy wniosek dopiero, gdy go potwierdzisz.'],
 ];
 
+/* Each intent also knows a few English and Ukrainian words, so a typed question works in any app language. */
 const INTENTS: (Answer & { k: RegExp })[] = [
   {
-    k: /(przeprowadz|melduj|zamelduj|adres)/i,
+    k: /(przeprowadz|melduj|zamelduj|adres|mov|address|переїзд|переїж|адрес|прописк)/i,
     a: 'Przy przeprowadzce w Krakowie musisz się zameldować w ciągu 30 dni. Mogę od razu przygotować zameldowanie, zmianę lekarza rodzinnego, miejsca głosowania i adresu w dowodzie rejestracyjnym. Nic nie wyślę bez Twojego potwierdzenia.',
     src: ['gov.pl: zameldowanie', 'Ustawa o ewidencji ludności, art. 28'],
     act: ['Przygotuj przeprowadzkę', 'move-1'],
   },
   {
-    k: /(dziec|urodz|800|narodz)/i,
+    k: /(dziec|urodz|800|narodz|baby|birth|child|дитин|народи|пологи)/i,
     a: 'Gratulacje! Masz 21 dni na zgłoszenie narodzin. Razem z tym mogę przygotować 800+ i zgłoszenie do NFZ.',
     src: ['gov.pl: zgłoszenie urodzenia', 'ZUS: 800+'],
     act: ['Zacznij pakiet „Nowe dziecko”', 'baby-1'],
   },
   {
-    k: /(lekarz|kardiolog|wizyt|skierow)/i,
+    k: /(lekarz|kardiolog|wizyt|skierow|doctor|cardio|appointment|referral|лікар|кардіолог|візит|направлен)/i,
     a: 'Masz e-skierowanie do kardiologa dla Zosi. Najbliższy wolny termin to 15 grudnia.',
     src: ['pacjent.gov.pl: Centralna e-Rejestracja'],
     act: ['Zarezerwuj wizytę', 'visit-1'],
   },
   {
-    k: /(dow[oó]d|ważn|wazn)/i,
+    k: /(dow[oó]d|ważn|wazn|\bid\b|expir|valid|посвідч|документ|спливає)/i,
     a: 'Twój dowód osobisty jest ważny do 12 maja 2031. Tata ma dowód ważny do 26 stycznia 2027, więc warto złożyć wniosek w grudniu.',
     src: ['Rejestr Dowodów Osobistych'],
     act: ['Zobacz terminy taty', 'member-tata'],
   },
   {
-    k: /(pismo|list|urz[aą]d skarb|wezwan)/i,
+    k: /(pismo|list|urz[aą]d skarb|wezwan|letter|tax|лист|податков)/i,
     a: 'Zrób zdjęcie pisma, a wyjaśnię je prostym językiem i podam termin.',
     src: ['podatki.gov.pl'],
     act: ['Zrób zdjęcie', 'letter-1'],
   },
   {
-    k: /(alarm|syren|schron|bezpiecz)/i,
+    k: /(alarm|syren|schron|bezpiecz|alert|siren|shelter|safe|тривог|сирен|укрит|безпек)/i,
     a: 'Najbliższe schronienie to ul. Dekerta 24, 240 m od domu, czynne całą dobę. Trasa działa bez internetu.',
     src: ['Gdzie się ukryć (Straż Pożarna)', 'Poradnik bezpieczeństwa'],
     act: ['Pokaż schronienie', 'alert-shelter'],

@@ -8,6 +8,8 @@ import {
   ListRowTitle,
 } from '@/components/ui/list';
 import { Card } from '@/components/ui/card';
+import { Segmented } from '@/components/ui/segmented';
+import { LANGS, setLang, useLang } from '@/i18n/lang';
 import { Caption, Muted, Subtitle } from '@/components/ui/typography';
 import { Icon } from '@/ui/icons';
 import { Label, Row, Sec, Toggle } from '@/ui/primitives';
@@ -130,10 +132,40 @@ function TextSize(c: Ctx) {
   );
 }
 
+/** Polski, Українська, English: each name written in its own language, so anyone can find theirs. */
+function AppLanguage() {
+  const lang = useLang();
+  return (
+    <>
+      <Label t="Język aplikacji" />
+      <Card className="py-4 px-4.5">
+        <Segmented
+          label="Język aplikacji"
+          options={LANGS.map(
+            l =>
+              [
+                l.id,
+                <span key={l.id} lang={l.id} translate="no">
+                  {l.name}
+                </span>,
+              ] as const,
+          )}
+          value={lang}
+          onValueChange={v => setLang(v as typeof lang)}
+        />
+        <Caption className="mt-2.5 mr-0 mb-0 ml-0">
+          Zmienia tylko aplikację. Opis historii obok telefonu zostaje po polsku.
+        </Caption>
+      </Card>
+    </>
+  );
+}
+
 export function Profile(c: Ctx) {
   return (
     <div>
       {ProfileBase(c)}
+      <AppLanguage />
       <Label t="Wielkość tekstu" />
       <Card className="py-4 px-4.5">
         <TextSize {...c} />
