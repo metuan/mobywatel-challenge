@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { FULL, TABS } from '@/app/routes';
 import type { Route } from '@/app/routes';
 import { BEATS, CHAPTERS, beatOf } from '@/story/chapters';
-import { LangSwitch } from '@/app/LangSwitch';
 import { LangContext, Untranslated, useLang } from '@/i18n/lang';
 import { tr } from '@/i18n/translate';
 import { Icon } from '@/ui/icons';
@@ -72,7 +71,6 @@ export function TopBar({
         >
           <Icon name="info" size={18} />
         </button>
-        <LangSwitch />
         {tata ? (
           <button
             className="rounded-[999px] [box-shadow:none] motion-safe:[&:active]:transform-[scale(0.97)] [border:0] [background:none] p-[8px_4px] text-ink font-normal text-[17px]"
