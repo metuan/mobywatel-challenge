@@ -197,6 +197,7 @@ export function StoryBar({
           aria-label={chap === CHAPTERS.length - 1 ? 'Zakończ historię' : 'Następny rozdział'}
           onClick={() => step(1)}
         >
+          <span>{chap === CHAPTERS.length - 1 ? 'Koniec' : 'Dalej'}</span>
           <Icon name="chevron" size={19} />
         </button>
       </div>

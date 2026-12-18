@@ -12,7 +12,7 @@ export interface Chapter {
   /** How this works today. */
   today: string;
   /** How it works in the new app. */
-  razem: string;
+  proposal: string;
   /** What to try on the phone. */
   tr: string;
   /** Whose phone we are looking at. */
@@ -34,12 +34,12 @@ const CH = (
   when: string,
   hook: string,
   today: string,
-  razem: string,
+  proposal: string,
   tr: string,
   p: Persona,
   r: string[],
   x: [string, string][] = [],
-): Chapter => ({ t, when, hook, today, razem, tr, p, r, x });
+): Chapter => ({ t, when, hook, today, proposal, tr, p, r, x });
 
 export const CHAPTERS = [
   CH(
@@ -193,7 +193,7 @@ export const CHAPTERS = [
     ],
   ),
   CH(
-    'Rodzina razem',
+    'Kalendarz rodziny',
     'Rodzina',
     'Niedziela. Anna planuje kolejny tydzień.',
     'Każdy w rodzinie ma osobne konta, terminy i hasła, a pomoc wymaga pełnomocnictwa na papierze.',
@@ -373,7 +373,7 @@ export const BEATS: Beat[][] = [
       'easy',
       'Tak widzi aplikację Stanisław: duże przyciski i jedna decyzja na ekranie.',
       'Dotknij „Moje recepty”.',
-      '~Moje recepty',
+      '[data-prescriptions]',
     ],
     ['easy-rx', 'E-recepta z kodem, który wystarczy pokazać w aptece.'],
   ],

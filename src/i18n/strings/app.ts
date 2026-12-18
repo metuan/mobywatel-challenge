@@ -18,6 +18,9 @@ export const app: Strings = {
   'Źródło:': ['Джерело:', 'Source:'],
   'Źródło: {src}': ['Джерело: {src}', 'Source: {src}'],
   'Dotknij tutaj': ['Торкніться тут', 'Tap here'],
+  'Kliknij tutaj': ['Натисніть тут', 'Click here'],
+  'Przewiń w dół': ['Прокрутіть вниз', 'Scroll down'],
+  'Przewiń w górę': ['Прокрутіть вгору', 'Scroll up'],
 
   /* Dynamic Island */
   'Zosia, kardiolog': ['Зося, кардіолог', 'Zosia, cardiologist'],

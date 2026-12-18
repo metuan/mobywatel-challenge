@@ -30,7 +30,6 @@ export const STRINGS: Strings = {
 export const KEEP = new Set([
   'mObywatel',
   'Obywatel',
-  'Razem',
   'Polski',
   'Українська',
   'English',

@@ -1,4 +1,4 @@
-# mObywatel Razem
+# mObywatel
 
 A clickable prototype of a new mObywatel, Poland's government app, made for the [mObywatel Challenge](https://mobywatel.ai/). This is an independent concept and not the official mObywatel app. Every person and record in it is made up.
 
@@ -8,7 +8,9 @@ A clickable prototype of a new mObywatel, Poland's government app, made for the 
 
 ## Try the wallet
 
-The prototype opens directly on **Dziś**. Open **Demo** inside the phone or **Rozdziały** on desktop to start the optional 13-chapter story. During the story a blue outline marks the next action. Use **Zakończ przewodnik** to leave the guide and keep exploring. Refreshing the page clears the simulated actions.
+The prototype opens directly on **Dziś**. Select **Zacznij historię Anny** on desktop or **Demo → Zacznij historię** on mobile to start the 13-chapter story. Follow the blue **Kliknij tutaj** or **Dotknij tutaj** pointer. You can press the label itself or the highlighted control. Use **Zakończ przewodnik** to leave the guide and keep exploring. Refreshing the page clears the simulated actions.
+
+![The guide pointing to Anna’s profile](docs/screenshots/story.png)
 
 - **Pomóż tacie** opens two phones on desktop. On smaller screens switch between **Telefon Anny** and **Telefon taty**. Request, decline, grant or withdraw access to appointment dates. Open the family calendar to see the result. Both phones keep a record of each decision.
 - **Zgłoś przeprowadzkę** lets Anna choose which offices receive the application. Include the vehicle registration office to try correcting a single submission. The wallet and **Sprawy** show the same progress.

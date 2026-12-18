@@ -32,7 +32,52 @@ test('the chapter picker keeps focus and free exploration has no story shortcuts
   await menu.getByRole('button', { name: 'Zakończ przewodnik' }).click();
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => currentRoute(page)).toBe('today');
-  await expect(page.locator('.coach,.mstory,.story')).toHaveCount(0);
+  await expect(page.locator('.coach,.coach-tip,.mstory,.story')).toHaveCount(0);
+});
+
+test('the mObywatel guide can be followed by pressing the pointer itself', async ({ page }) => {
+  await expect(page.locator('.top8 .wm')).toHaveText('mObywatel');
+  const cue = page.locator('.coach-tip');
+  await expect(cue).toHaveCount(0);
+  const start = button(page, 'Zacznij historię Anny');
+  if (await start.isVisible()) await start.click();
+  else {
+    await button(page, 'Demo').click();
+    await button(page, 'Zacznij historię').click();
+  }
+  await expect(cue).toHaveText('Kliknij tutaj');
+  await expect(cue).toHaveAccessibleName(/Profil/);
+  await cue.focus();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => currentRoute(page)).toBe('profile');
+  await expect(cue).toHaveCount(0);
+  await expect(page.locator('.st-next.ready:visible,.ms-next.ready:visible')).toHaveCount(1);
+});
+
+test.describe('touch guidance', () => {
+  test.use({ hasTouch: true });
+  test('an offscreen confirmation is revealed before it can be activated', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await button(page, 'Demo').tap();
+    await page.locator('.chapter-list button').nth(2).tap();
+    const cue = page.locator('.coach-tip');
+    await expect(cue).toHaveText('Dotknij tutaj');
+    await cue.tap();
+    await expect(cue).toHaveText('Przewiń w dół');
+    await cue.tap();
+    await expect(cue).toHaveText('Dotknij tutaj');
+    await cue.tap();
+    await expect(cue).toHaveText('Przewiń w dół');
+    await cue.tap();
+    await expect(cue).toHaveText('Dotknij tutaj');
+    await expect(button(page, 'Potwierdź')).toBeInViewport();
+    await expect(page.locator('.sheet')).toHaveCount(0);
+    await cue.tap();
+    await expect(page.locator('.sheet .coach-tip')).toHaveText('Dotknij tutaj');
+    await button(page, 'Nie, popraw').tap();
+    await expect(page.locator('.sheet')).toHaveCount(0);
+    await expect.poll(() => currentRoute(page)).toBe('move-3');
+  });
 });
 
 test('the move receipt follows consent and only the vehicle correction is sent again', async ({ page }) => {

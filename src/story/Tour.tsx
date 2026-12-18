@@ -54,6 +54,11 @@ export function Tour({ story, open }: { story: Story; open: (r: string) => void 
             <Icon name="x" size={21} />
           </button>
         </div>
+        {!end && !story.guided && (
+          <p className="tour-intro">
+            Przejdź z Anną przez 13 rozdziałów. Niebieska wskazówka pokaże Ci każdy kolejny krok.
+          </p>
+        )}
         <div className="tour-options">
           <button onClick={() => story.goChap(0)}>{end ? 'Zobacz od początku' : 'Zacznij historię'}</button>
           <button onClick={story.explore}>{story.guided ? 'Zakończ przewodnik' : 'Rozejrzyj się'}</button>

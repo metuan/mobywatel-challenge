@@ -138,11 +138,10 @@ export const Ring = ({
   );
 };
 
-export const Wm = ({ rz = false }: { rz?: boolean }) => (
+export const Wm = () => (
   <span className="wm font-[650] text-[17px] leading-none tracking-[-0.02em] text-ink inline-flex items-center whitespace-nowrap [.app.compact_.topbar_&]:opacity-[0] [.top8_&]:text-[16px] [.topbar_&]:[transition:opacity_0.12s_var(--out)]">
     <i className="w-4 h-2.75 rounded-[3px] mr-2 [background:linear-gradient(#fff_50%,_var(--red)_50%)] [box-shadow:0_0_0_0.5px_rgb(11_13_18_/_22%)] inline-block flex-none [.d-rp_&]:w-3.5 [.d-rp_&]:h-2.5 [.d-rp_&]:mr-1.75 [.d-rp_&]:[box-shadow:none]"></i>
     <span className="[.wm_&]:font-normal [.wm_&]:text-ink-2">m</span>Obywatel
-    {rz && <span className="[.wm_&]:font-normal [.wm_&]:text-ink-3 [.wm_&]:ml-1.5">Razem</span>}
   </span>
 );
 

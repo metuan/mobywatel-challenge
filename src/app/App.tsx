@@ -196,7 +196,7 @@ export function App() {
     <div className={`stage wide ${story.guided ? 'guided' : 'free'} ${pair ? 'paired' : ''}`}>
       <header className="top8">
         <button onClick={() => openScene('today')}>
-          <Wm rz />
+          <Wm />
         </button>
         <div>
           <button onClick={openHow}>
@@ -237,12 +237,12 @@ export function App() {
                 <br />
                 <span>Twoi bliscy.</span>
               </h1>
-              <p>Wypróbuj mObywatela w roli Anny. Wybierz sprawę lub rozejrzyj się w aplikacji.</p>
-              <Scenes open={openScene} />
+              <p>Poznaj mObywatela krok po kroku. Pokażemy Ci, gdzie kliknąć.</p>
               <button className="begin" onClick={() => story.goChap(0)}>
                 <Icon name="route" size={20} />
                 Zacznij historię Anny
               </button>
+              <Scenes open={openScene} />
             </div>
           )}
         </aside>

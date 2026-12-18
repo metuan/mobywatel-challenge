@@ -1,6 +1,7 @@
 import { getLang } from '@/i18n/lang';
 import { tr } from '@/i18n/translate';
 import { BEATS, beatOf } from '@/story/chapters';
+import { showCue } from '@/story/cue';
 
 /* coach mark: highlight what to tap on the current beat */
 let COACHED = new WeakSet<Element>();
@@ -60,6 +61,7 @@ export function coach(i: number, route: string, retrying = false): boolean {
   ].find(x => x.offsetParent !== null && !COACHED.has(x));
   if (sheetBtn) {
     sheetBtn.classList.add('coach');
+    showCue(sheetBtn, listener.signal);
     return true;
   }
   if (ph.querySelector('.sheet-bg'))
@@ -85,13 +87,18 @@ export function coach(i: number, route: string, retrying = false): boolean {
   el.classList.add('coach');
   // Keep the heading in view while the visitor reviews the proposed data.
   if (!['move-2', 'move-3', 'baby-3', 'sign-2', 'letter-3', 'damage-3'].includes(route)) {
-    const scroll = el.closest('.scroll');
-    if (scroll && el.getBoundingClientRect().bottom > scroll.getBoundingClientRect().bottom) {
+    const scroll = el.closest('.scroll')?.getBoundingClientRect();
+    const control = el.getBoundingClientRect();
+    if (scroll && (control.bottom > scroll.bottom || control.top < scroll.top)) {
       el.scrollIntoView({ block: 'nearest' });
     }
   }
   const target = el;
+  showCue(target, listener.signal);
   const off = (ev: Event) => {
+    // Pressing a cue either scrolls to the action or forwards a single click to it.
+    if ((ev.target as Element).closest('.coach-tip')) return;
+    listener?.abort();
     target.classList.remove('coach');
 
     if (target.contains(ev.target as Node | null)) {
@@ -107,6 +114,6 @@ export function coach(i: number, route: string, retrying = false): boolean {
       }, ms),
     );
   };
-  ph.addEventListener('click', off, { capture: true, once: true, signal: listener.signal });
+  ph.addEventListener('click', off, { capture: true, signal: listener.signal });
   return true;
 }

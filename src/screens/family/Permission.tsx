@@ -177,7 +177,7 @@ export function DadDecision(c: Ctx) {
           </Actions>
         ))}
       {!pending && (
-        <Button data-simple className="mt-3 w-full" onClick={() => c.go('easy', 'tata')}>
+        <Button data-simple className="w-full" onClick={() => c.go('easy', 'tata')}>
           Tryb prosty taty
         </Button>
       )}

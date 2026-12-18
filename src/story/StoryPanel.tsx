@@ -26,7 +26,7 @@ export function StoryPanel({
       </div>
       <h2>{ch.t}</h2>
       <p>{ch.hook}</p>
-      <p>{ch.razem}</p>
+      <p>{ch.proposal}</p>
       <ol className="beats">
         {beats.map(([r, t], j) => (
           <li key={r}>

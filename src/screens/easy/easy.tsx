@@ -36,6 +36,7 @@ export function Easy(c: Ctx) {
         </button>
         <button
           className="tile p-[22px_20px] flex items-center gap-4 font-semibold tracking-[-0.02em] [border:0] text-[22px] rounded-[22px]! [box-shadow:none]! bg-white [transition:background-color_0.12s,_transform_0.16s_var(--out)] [&:active]:transform-[scale(0.97)]"
+          data-prescriptions
           onClick={() => c.go('easy-rx')}
         >
           <span className="[.tile_&]:w-14 [.tile_&]:h-14 [.tile_&]:rounded-[50%] [.tile_&]:bg-bg [.tile_&]:text-ink [.tile_&]:grid [.tile_&]:place-items-center [.tile_&]:flex-none bg-fill! text-ink! rounded-[50%]!">
