@@ -13,12 +13,12 @@ import { styled } from '@/lib/styled';
  */
 export const Field = styled('field', 'div', 'px-4 py-[11px]');
 
-export const FieldLabel = styled('field-label', 'div', 'text-[12.5px]/[1.45] text-ink-2');
+export const FieldLabel = styled('field-label', 'div', 'text-[14px]/[1.45] text-ink-2');
 
 export const FieldValue = styled('field-value', 'div', 'text-[17px]/[1.45] tracking-[-0.01em]');
 
 export const FieldSource = styled(
   'field-source',
   'div',
-  'mt-[3px] flex items-center gap-[5px] text-xs/[1.45] text-ink-3',
+  'mt-[3px] flex items-center gap-[5px] text-[13px]/[1.45] text-ink-3',
 );

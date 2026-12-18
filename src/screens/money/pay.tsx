@@ -2,7 +2,6 @@ import { ListItemContent, ListItemDescription, ListItemTitle } from '@/component
 import { Caption } from '@/components/ui/typography';
 import { Actions, Button } from '@/components/ui/button';
 import { useEffect } from 'react';
-import { coachTip } from '@/story/coach';
 import { Icon } from '@/ui/icons';
 import type { IconName } from '@/ui/icons';
 import type { Ctx, Sheet, SheetRequest } from '@/types';
@@ -65,12 +64,9 @@ export function PaySheet({
 
 export function PayDone({ sheet, close }: { sheet: Sheet; close: () => void }) {
   useEffect(() => {
-    coachTip(null);
     const a = setTimeout(close, 2200);
-    const k = setInterval(() => coachTip(null), 120);
     return () => {
       clearTimeout(a);
-      clearInterval(k);
     };
   }, []);
   return (

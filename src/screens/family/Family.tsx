@@ -1,3 +1,4 @@
+import { dadStates, dadStatus } from '@/data/demo';
 import {
   List,
   ListItem,
@@ -9,8 +10,7 @@ import {
 import { Display, Muted, Subtitle } from '@/components/ui/typography';
 import { useState } from 'react';
 import { LocalSheet } from '@/ui/LocalSheet';
-import { Icon } from '@/ui/icons';
-import { Av, AvStack, GRow, Label, LeadIcon } from '@/ui/primitives';
+import { Av, GRow, Label, LeadIcon } from '@/ui/primitives';
 import type { AppState, Ctx } from '@/types';
 
 /** Who you can add, by the legal relationship that decides what you may see and do. */
@@ -24,42 +24,27 @@ const ROLES: [role: NonNullable<AppState['inviteRole']>, t: string, s: string][]
 export function Family(c: Ctx) {
   const [add, setAdd] = useState(false);
   const fam = [
-    ['A', 'Anna', 'Ty', 'Dowód do 2031', '', 'profile', 'ok'],
-    ['Z', 'Zosia', 'Córka, 6 lat', 'Paszport · 41 dni', 'red', 'member-zosia', ''],
-    ...(c.s.babyDone ? [['J', 'Julia', 'Córka, 9 dni', '800+ w drodze', '', 'baby-done', '']] : []),
-    ['T', 'Tomasz', 'Partner', 'Wspólne sprawy', '', 'member-tomasz', ''],
-    ['S', 'Stanisław', 'Tata', 'Dostęp do 2027', '', 'member-tata', 'key'],
+    ['A', 'Anna', 'Ty', 'Dowód do 2031', '', 'profile'],
+    ['Z', 'Zosia', 'Córka, 6 lat', 'Paszport · 41 dni', 'red', 'member-zosia'],
+    ...(c.s.babyDone ? [['J', 'Julia', 'Córka, 9 dni', '800+ w drodze', '', 'baby-done']] : []),
+    ['T', 'Tomasz', 'Partner', 'Wspólne sprawy', '', 'member-tomasz'],
+    ['S', 'Stanisław', 'Tata', dadStates[dadStatus(c.s)], '', 'member-tata'],
   ];
   return (
     <div>
       <Display>Bliscy</Display>
-      <div className="fhead flex items-center gap-3 mr-1 mb-4 ml-1 text-[14px] text-ink-2 -mt-1.5">
-        <AvStack size={32} />
-        <span>{fam.length} osoby · 1 sprawa wymaga uwagi</span>
-      </div>
       <List>
-        {fam.map(([i, n, r, f, red, go, k]) => (
-          <ListItem key={n} as="button" className="min-h-[72px]" onClick={() => c.go(go)}>
-            <Av i={i} size={44} />
-            <ListItemContent>
-              <ListItemTitle className="text-[17px]/[22px] font-semibold tracking-[-0.015em]">
-                {n}
-                {k === 'key' && (
-                  <span className="text-ink-faint inline-grid" title="Masz pełnomocnictwo">
-                    <Icon name="key" size={14} />
-                  </span>
-                )}
-              </ListItemTitle>
-              <ListItemDescription>{r}</ListItemDescription>
-            </ListItemContent>
-            <span
-              className={
-                'text-[14px] text-ink-2 [font-variant-numeric:tabular-nums] whitespace-nowrap [&.red]:text-red!' +
-                (red ? ' red' : '')
-              }
-            >
-              {f}
+        {fam.map(([i, n, r, f, red, go]) => (
+          <ListItem key={n} as="button" className="min-h-[76px]" onClick={() => c.go(go)}>
+            <span aria-hidden="true" data-family-avatar={i}>
+              <Av i={i} size={44} />
             </span>
+            <ListItemContent>
+              <ListItemTitle className="text-[17px]">
+                {n} <span className="font-normal text-sm text-ink-2">{r}</span>
+              </ListItemTitle>
+              <ListItemDescription className={red ? 'text-red' : 'text-ink-2'}>{f}</ListItemDescription>
+            </ListItemContent>
             <ListItemChevron size={16} />
           </ListItem>
         ))}
@@ -97,7 +82,7 @@ export function Family(c: Ctx) {
       </LocalSheet>
       <Label t="Wspólne" />
       <List>
-        <GRow ic="list" t="Kalendarz rodziny" v="7 terminów" onClick={() => c.go('calendar')} />
+        <GRow ic="list" t="Kalendarz rodziny" onClick={() => c.go('calendar')} />
         <GRow ic="pin" t="Gdzie jest rodzina" s="Tylko podczas alarmu" onClick={() => c.go('family-map')} />
         <GRow ic="shield" t="Plan kryzysowy" v="2 miejsca" onClick={() => c.go('plan')} />
         <GRow ic="lock" t="Uprawnienia" s="Kto co widzi i do kiedy" onClick={() => c.go('consents')} />

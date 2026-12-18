@@ -79,6 +79,8 @@ const rubber = (x: number, d = 300, c = 0.55) => (x * d * c) / (d + c * Math.abs
 export function sheetDrag(e: ReactPointerEvent<HTMLElement>, close: () => void) {
   const s = e.currentTarget as HTMLElement;
   if (e.button > 0 || (e.target as Element).closest('button,input,a,label,.doc') || s.scrollTop > 0) return;
+  // Leave the contents of a tall sheet to native touch scrolling.
+  if (s.scrollHeight > s.clientHeight && e.clientY - s.getBoundingClientRect().top > 32) return;
   const y0 = e.clientY;
   let dy = 0,
     on = false;

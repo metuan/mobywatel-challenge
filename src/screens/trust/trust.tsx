@@ -1,3 +1,4 @@
+import { receipts, decisions } from '@/data/demo';
 import {
   List,
   ListRow,
@@ -26,6 +27,20 @@ export function AccessLog(c: Ctx) {
       <Title>Kto sprawdzał moje dane</Title>
       <Lead>Listopad 2026. Każde sprawdzenie Twoich dokumentów lub rejestrów.</Lead>
       <List>
+        {c.s.activity?.map((e, i) => (
+          <ListRow key={i} className="items-start received">
+            <ListRowIcon>
+              <Icon name={e.kind === 'share' ? 'shield' : 'people'} size={18} />
+            </ListRowIcon>
+            <ListRowContent>
+              <ListRowTitle>{e.kind === 'share' ? receipts[e.scope][0] : 'Stanisław Nowicki'}</ListRowTitle>
+              <ListRowDescription>
+                {e.kind === 'share' ? receipts[e.scope][1] : decisions[e.decision]}
+              </ListRowDescription>
+              <Caption as="div">Dziś · 15:40 · Demo</Caption>
+            </ListRowContent>
+          </ListRow>
+        ))}
         {LOG.map((l, i) => (
           <ListRow key={i} className="items-start">
             <ListRowIcon>
@@ -247,7 +262,7 @@ export function Checkup(c: Ctx) {
       c.s.lost ? 'Tylko ten telefon i jedna przeglądarka' : 'Stary iPhone 11 nie był używany od 3 tygodni',
       'devices',
     ],
-    [true, 'Kto ma dostęp do moich spraw', 'Tomasz i Tata. Sprawdzone w listopadzie', 'consents'],
+    [true, 'Kto ma dostęp do moich spraw', 'Moje zgody', 'consents'],
     [true, 'Zastrzeżenie numeru PESEL', 'Włączone. Nikt nie weźmie kredytu na Twoje dane', 'access-log'],
     [true, 'Kontakt w nagłych wypadkach', 'Tomasz Nowicki', 'ice'],
   ];

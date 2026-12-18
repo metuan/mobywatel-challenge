@@ -14,7 +14,8 @@ CHAPTERS.forEach((chapter, i) => {
     const errors = collectErrors(page);
     await freezeClock(page);
     await page.goto(LANG ? `./?lang=${LANG}` : './');
-    await page.getByRole('button', { name: 'Pomiń' }).click();
+    await page.getByRole('button', { name: LANG === 'uk' ? 'Демо' : 'Demo', exact: true }).click();
+    await page.getByRole('button', { name: 'Zacznij historię', exact: true }).click();
     await expect(page.locator('.tour')).toHaveCount(0);
     // Skip ahead with the "next chapter" button (in the story rail on desktop, the story bar on phones).
     for (let k = 1; k <= i; k++) {

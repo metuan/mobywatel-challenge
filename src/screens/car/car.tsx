@@ -1,3 +1,5 @@
+import { MAIL0 } from '@/screens/inbox/Inbox';
+import { POINTS } from '@/data/demo';
 import { Chip } from '@/components/ui/pill';
 import { Fragment } from 'react';
 import { List, ListRow, ListRowContent, ListRowDescription, ListRowTitle } from '@/components/ui/list';
@@ -49,7 +51,7 @@ function CarFullBase(c: Ctx) {
       <div className="stats grid [grid-template-columns:repeat(3,_1fr)] gap-2 m-[4px_0_14px] [&_>_div]:bg-white [&_>_div]:rounded-[12px] [&_>_div]:p-3 [&_.l]:text-[13px] [&_.l]:text-ink-2">
         <div>
           <div className="l">OC</div>
-          <div className="v [.ice-g_&]:text-[17px] [.ice-g_&]:font-semibold [.stats_&]:text-[20px] [.stats_&]:font-bold [.stats_&]:tracking-[-0.02em] [.stats_&.red]:text-signal-red red">
+          <div className="v [.ice-g_&]:text-[17px] [.ice-g_&]:font-semibold [.stats_&]:text-[20px] [.stats_&]:font-bold [.stats_&]:tracking-[-0.02em] [.stats_&.red]:text-red">
             12 dni
           </div>
         </div>
@@ -62,32 +64,19 @@ function CarFullBase(c: Ctx) {
         <div>
           <div className="l">Punkty</div>
           <div className="v [.ice-g_&]:text-[17px] [.ice-g_&]:font-semibold [.stats_&]:text-[20px] [.stats_&]:font-bold [.stats_&]:tracking-[-0.02em] [.stats_&.red]:text-signal-red">
-            3 / 24
+            {POINTS} / 24
           </div>
         </div>
       </div>
-      <List>
-        <Row
-          icon="shield"
-          t="OC: Warta, do 6 grudnia"
-          s="Porównaj oferty i przedłuż"
-          onClick={() => c.toast('Pokażemy oferty OC. Wybór i zakup po Twojej stronie.')}
-        />
-        <Row icon="car" t="Przegląd techniczny" s="Do 14 lutego 2027 · 98 412 km" onClick={() => {}} />
-        <Row
-          icon="doc"
-          t="Punkty karne: 3"
-          s="Przekroczenie prędkości, 12 września. Wygasną 12 września 2027"
-          onClick={() => {}}
-        />
-      </List>
       <Sec t="Mandaty" />
       <List>
         <ListRow>
           <ListRowContent>
-            <ListRowTitle>Mandat 200 zł</ListRowTitle>
+            <ListRowTitle className={c.s.paid ? '' : 'text-red font-semibold'}>Mandat 200 zł</ListRowTitle>
             <ListRowDescription>
-              Parkowanie, ul. Długa, 18 listopada · do zapłaty do 25 listopada
+              {c.s.paid
+                ? 'Parkowanie, ul. Długa, 18 listopada'
+                : 'Parkowanie, ul. Długa, 18 listopada · do zapłaty do 25 listopada'}
             </ListRowDescription>
           </ListRowContent>
           {c.s.paid ? (
@@ -100,7 +89,19 @@ function CarFullBase(c: Ctx) {
                   items: ['Mandat nr KR 0021934', 'Odbiorca: Straż Miejska Kraków', 'Płatność BLIK'],
                   ok: 'Zapłać',
                   done: () => {
-                    c.set({ paid: true });
+                    const mail = [
+                      {
+                        k: 'fine',
+                        from: 'Straż Miejska Kraków',
+                        t: 'Potwierdzenie płatności · 200 zł',
+                        s: 'Mandat nr KR 0021934',
+                        d: '24 lis',
+                        unread: true,
+                        r: 'car',
+                      },
+                      ...(c.s.mail ?? MAIL0),
+                    ];
+                    c.set({ paid: true, mail, inboxNew: mail.filter(m => m.unread).length });
                     c.toast('Opłacono. Potwierdzenie w Skrzynce.');
                   },
                 })
@@ -111,6 +112,22 @@ function CarFullBase(c: Ctx) {
           )}
         </ListRow>
       </List>
+      <List className="mt-4">
+        <Row
+          icon="shield"
+          t="OC: Warta, do 6 grudnia"
+          s="Porównaj oferty i przedłuż"
+          onClick={() => c.toast('Pokażemy oferty OC. Wybór i zakup po Twojej stronie.')}
+        />
+        <Row icon="car" t="Przegląd techniczny" s="Do 14 lutego 2027 · 98 412 km" onClick={() => {}} />
+        <Row
+          icon="doc"
+          t={`Punkty karne: ${POINTS}`}
+          s="Przekroczenie prędkości, 12 września. Wygasną 12 września 2027"
+          onClick={() => {}}
+        />
+      </List>
+
       <Actions>
         <Button variant="secondary" onClick={() => c.go('car-sell')}>
           Sprzedaję ten samochód

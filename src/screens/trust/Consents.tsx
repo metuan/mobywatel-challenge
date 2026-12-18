@@ -1,3 +1,5 @@
+import { dadStates, dadStatus } from '@/data/demo';
+import { GRow } from '@/ui/primitives';
 import { Chip } from '@/components/ui/pill';
 import { List, ListItemDescription, ListItemTitle } from '@/components/ui/list';
 import { Title } from '@/components/ui/typography';
@@ -16,15 +18,6 @@ export const CONS0: ConsentItem[] = [
     what: 'Terminy rodziny, sprawy dzieci',
     until: 'Bezterminowo',
     left: null,
-    group: 'Rodzina',
-  },
-  {
-    k: 'tata',
-    who: 'Ty pomagasz tacie',
-    av: 'S',
-    what: 'Terminy, pisma, przygotowanie wniosków',
-    until: 'Do 24.11.2027',
-    left: 365,
     group: 'Rodzina',
   },
   {
@@ -73,6 +66,15 @@ export function Consents(c: Ctx) {
         </div>
         <p>Każdą zgodę cofniesz jednym ruchem. Działa od razu, a przez chwilę możesz to odwołać.</p>
       </div>
+      <Label t="Zgody bliskich" />
+      <List>
+        <GRow
+          ic="people"
+          t="Stanisław Nowicki"
+          s={dadStates[dadStatus(c.s)]}
+          onClick={() => c.go('member-tata')}
+        />
+      </List>
       {groups.map(g => (
         <Fragment key={g}>
           <Label t={g} />

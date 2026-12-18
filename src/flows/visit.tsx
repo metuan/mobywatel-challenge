@@ -1,3 +1,4 @@
+import { visitSlots } from '@/data/demo';
 import { Segmented } from '@/components/ui/segmented';
 import { cn } from '@/lib/utils';
 import { Field, FieldLabel, FieldValue } from '@/components/ui/field';
@@ -49,11 +50,6 @@ export function Visit1(c: Ctx) {
 export function Visit2(c: Ctx) {
   const [pick, setPick] = useState(0);
   const [wait, setWait] = useState(true);
-  const slots = [
-    ['15 grudnia, 10:30', 'Szpital Dziecięcy, Prokocim', '6,1 km'],
-    ['19 grudnia, 08:00', 'Poradnia Kardiologiczna, Nowa Huta', '9,4 km'],
-    ['8 stycznia, 12:15', 'Centrum Medyczne Ujastek', '11 km'],
-  ];
   return (
     <div>
       <Eyebrow>Wybierz termin</Eyebrow>
@@ -72,7 +68,7 @@ export function Visit2(c: Ctx) {
         ]}
       />
       <List>
-        {slots.map(([d, p, km], i) => (
+        {visitSlots.map(({ when: d, place: p, distance: km }, i) => (
           <ListRow key={d} as="button" onClick={() => setPick(i)} aria-pressed={pick === i}>
             <ListRowIcon className={cn(pick === i && 'bg-ink text-white')}>
               {pick === i ? <Icon name="check" size={18} /> : ''}
@@ -98,7 +94,7 @@ export function Visit2(c: Ctx) {
       <Actions>
         <Button
           onClick={() => {
-            c.set({ visitPick: slots[pick] });
+            c.set({ visitPick: pick });
             c.go('visit-3');
           }}
         >
@@ -110,7 +106,7 @@ export function Visit2(c: Ctx) {
 }
 
 export function Visit3(c: Ctx) {
-  const s = c.s.visitPick || ['15 grudnia, 10:30', 'Szpital Dziecięcy, Prokocim'];
+  const slot = visitSlots[c.s.visitPick ?? 0];
   return (
     <div>
       <Eyebrow>Podgląd</Eyebrow>
@@ -122,11 +118,11 @@ export function Visit3(c: Ctx) {
         </Field>
         <Field>
           <FieldLabel>Termin</FieldLabel>
-          <FieldValue>{s[0]}</FieldValue>
+          <FieldValue>{slot.when}</FieldValue>
         </Field>
         <Field>
           <FieldLabel>Miejsce</FieldLabel>
-          <FieldValue>{s[1]}</FieldValue>
+          <FieldValue>{slot.place}</FieldValue>
         </Field>
         <Field>
           <FieldLabel>Zabierz</FieldLabel>
@@ -138,10 +134,10 @@ export function Visit3(c: Ctx) {
           onClick={() =>
             c.confirm({
               t: 'Zarezerwować wizytę?',
-              items: [`Kardiolog dziecięcy, ${s[0]}`],
+              items: [`Kardiolog dziecięcy, ${slot.when}`],
               ok: 'Potwierdź',
               done: () => {
-                c.set({ visit: s[0] });
+                c.set({ visit: slot.when });
                 c.go('visit-4');
               },
             })
@@ -161,7 +157,7 @@ export function Visit4(c: Ctx) {
       <div className="w-15 h-15 rounded-[50%] text-white grid place-items-center m-[26px_0_4px] [box-shadow:var(--shadow-s)] border-bg! motion-safe:animate-[pop_0.5s_0.15s_var(--ease-spring)_both] bg-ink mt-[-34px] ml-4 relative [border:4px_solid_#fff]">
         <Icon name="check" size={28} />
       </div>
-      <Title>Wizyta Zosi: {c.s.visit || '15 grudnia, 10:30'}</Title>
+      <Title>Wizyta Zosi: {c.s.visit || visitSlots[0].when}</Title>
       <List>
         <ListRow>
           <ListRowContent>

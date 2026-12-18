@@ -60,6 +60,10 @@ export const Row = ({
 export const Progress = ({ n, of }: { n: number; of: number }) => (
   <div
     className="progress flex gap-1 m-[8px_0_2px] [&_i]:flex-1 [&_i]:h-0.75 [&_i]:rounded-xs [&_i]:[background:var(--track)] [&_i]:relative [&_i]:overflow-hidden"
+    role="progressbar"
+    aria-valuenow={n}
+    aria-valuemin={1}
+    aria-valuemax={of}
     aria-label={`Krok ${n} z ${of}`}
   >
     {Array.from({ length: of }, (_, i) => (
@@ -151,7 +155,7 @@ const AV: [string, string][] = [
 
 export const Av = ({ i, size = 40, dot }: { i: string; size?: number; dot?: string }) => (
   <span
-    className="av [.lfam_&]:w-9 [.lfam_&]:h-9 [.lfam_&]:rounded-[50%] [.lfam_&]:grid [.lfam_&]:place-items-center [.lfam_&]:text-[11.5px] [.lfam_&]:font-bold [.lfam_&]:relative rounded-[50%] text-ink grid place-items-center flex-none relative [letter-spacing:0] [.avstack_&]:[box-shadow:0_0_0_2px_var(--surface)] [.avstack_&]:-ml-2 [.avstack_&:first-child]:ml-0 [.avstack_&]:[background:#dcdee3] [.fhead_&]:[background:#dcdee3] [background:#e6e7eb] font-semibold [.tv-person_&]:bg-white [.tv-person_&]:[box-shadow:0_0_0_0.5px_var(--hair-2),_0_8px_20px_-10px_rgb(11_13_18_/_25%)] [.tv-person:first-child_&]:bg-ink [.tv-person:first-child_&]:text-white [.sg-twist_&]:flex-none [.call-av_&]:relative [.call-av_&]:z-1 [.call-av_&]:[background:#2a3140]! [.call-av_&]:text-white! [.call-av_&]:text-[40px]! [.sg-twist_>_span&]:flex-none [.sg-twist_>_span&]:grid [.sg-twist_>_span&]:flex-row [.sg-twist_>_span&]:gap-0 [.sg-twist_>_span&]:self-center"
+    className="av [.lfam_&]:w-9 [.lfam_&]:h-9 [.lfam_&]:rounded-[50%] [.lfam_&]:grid [.lfam_&]:place-items-center [.lfam_&]:text-[11.5px] [.lfam_&]:font-bold [.lfam_&]:relative rounded-[50%] text-ink grid place-items-center flex-none relative [letter-spacing:0] [.avstack_&]:[box-shadow:0_0_0_2px_var(--surface)] [.avstack_&]:-ml-2 [.avstack_&:first-child]:ml-0 [.avstack_&]:[background:#dcdee3] [.fhead_&]:[background:#dcdee3] [background:var(--avatar-bg,#e6e7eb)] [color:var(--avatar-fg,var(--ink))] font-semibold [.tv-person_&]:bg-white [.tv-person_&]:[box-shadow:0_0_0_0.5px_var(--hair-2),_0_8px_20px_-10px_rgb(11_13_18_/_25%)] [.tv-person:first-child_&]:bg-ink [.tv-person:first-child_&]:text-white [.sg-twist_&]:flex-none [.call-av_&]:relative [.call-av_&]:z-1 [.call-av_&]:[background:#2a3140]! [.call-av_&]:text-white! [.call-av_&]:text-[40px]! [.sg-twist_>_span&]:flex-none [.sg-twist_>_span&]:grid [.sg-twist_>_span&]:flex-row [.sg-twist_>_span&]:gap-0 [.sg-twist_>_span&]:self-center"
     style={{ width: size, height: size, fontSize: Math.round(size * 0.34) }}
   >
     {i}
@@ -217,7 +221,7 @@ export const GRow = ({
 );
 
 export const Label = ({ t, more, go }: { t: Child; more?: Child; go?: () => void }) => (
-  <div className="[.rcb-app_&]:flex [.rcb-app_&]:gap-2 [.rcb-app_&]:items-center [.rcb-app_&]:text-[12px] [.rcb-app_&]:text-ink-2 [.rcb-app_&]:p-[8px_16px_2px] flex justify-between items-center [&_button]:inline-flex [&_button]:items-center [&_button]:gap-0.5 [&_button]:text-ink [&_button]:font-medium [&_button]:text-[14px] text-[13px] tracking-[-0.003em] m-[36px_4px_10px] text-ink-2 font-medium">
+  <div className="[.rcb-app_&]:flex [.rcb-app_&]:gap-2 [.rcb-app_&]:items-center [.rcb-app_&]:text-[12px] [.rcb-app_&]:text-ink-2 [.rcb-app_&]:p-[8px_16px_2px] flex justify-between items-center [&_button]:inline-flex [&_button]:items-center [&_button]:gap-0.5 [&_button]:text-ink [&_button]:font-medium [&_button]:text-[14px] [&_button]:min-h-11 [&_button]:-my-2.5 text-[16px] tracking-[-0.02em] m-[25px_4px_10px] text-ink font-semibold">
     <span>{t}</span>
     {more && (
       <button onClick={go}>
@@ -244,10 +248,10 @@ export const Tile = ({
     onClick={onClick}
   >
     <span className="mt-ill flex-1 grid place-items-center">{ILL(n, 76)}</span>
-    <span className="text-[15px] font-semibold tracking-[-0.015em] [.mtile_&]:block [.mtile_&]:max-w-full [.mtile_&]:whitespace-nowrap [.mtile_&]:overflow-hidden [.mtile_&]:text-ellipsis">
+    <span className="text-[15px] font-semibold tracking-[-0.015em] [.mtile_&]:block [.mtile_&]:max-w-full text-pretty">
       {t}
     </span>
-    <span className="text-[12px] text-ink-2 leading-4 mt-px [.mtile_&]:block [.mtile_&]:max-w-full [.mtile_&]:whitespace-nowrap [.mtile_&]:overflow-hidden [.mtile_&]:text-ellipsis">
+    <span className="text-[14px] text-ink-2 leading-4.5 mt-px [.mtile_&]:block [.mtile_&]:max-w-full text-pretty">
       {s}
     </span>
   </button>

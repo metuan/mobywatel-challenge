@@ -10,7 +10,7 @@ import { About, Roadmap } from '@/screens/about/about';
 import { Assistant } from '@/screens/assistant/Assistant';
 import { Caller } from '@/screens/caller/Caller';
 import { CarFull, CarSell } from '@/screens/car/car';
-import { DocId, Docs, DocsExpired, Issued, RenewPass, ShareMin } from '@/screens/docs/Docs';
+import { DocId, Docs, DocsExpired, Issued, RenewPass, ShareCity, ShareMin } from '@/screens/docs/Docs';
 import { EuWallet } from '@/screens/docs/EuWallet';
 import { Lost } from '@/screens/docs/Lost';
 import { Easy, EasyApprove, EasyCall, EasyDoc, EasyRx, EasyVoice } from '@/screens/easy/easy';
@@ -70,6 +70,7 @@ export const R = {
   'alert-damage': Damage1,
   'doc-id': DocId,
   'share-min': ShareMin,
+  'share-city': ShareCity,
   lost: Lost,
   'access-log': AccessLog,
   checkup: Checkup,
@@ -198,7 +199,17 @@ export const TABOF = (r: string): string =>
             r.startsWith('damage') ||
             ['places', 'lock', 'family-map', 'scam', 'caller'].includes(r)
           ? 'safety'
-          : ['doc-id', 'share-min', 'lost', 'car', 'ice', 'medical-id', 'issued', 'docs-expired'].includes(r)
+          : [
+                'doc-id',
+                'share-min',
+                'share-city',
+                'lost',
+                'car',
+                'ice',
+                'medical-id',
+                'issued',
+                'docs-expired',
+              ].includes(r)
             ? 'docs'
             : ['taxes'].includes(r)
               ? 'matters'

@@ -4,13 +4,13 @@
   color-scheme: light;
 
   /* Surfaces and ink */
-  --bg: #f4f4f6;
+  --bg: #f2f3f6;
   --surface: #fff;
   --fill: #edeef1;
   --fill-2: #e4e5e9;
   --ink: #0b0d12;
-  --ink-2: #6b7079;
-  --ink-3: #8e939b;
+  --ink-2: #565f70;
+  --ink-3: #626d7e;
   --hair: rgb(11 13 18 / 8%);
   --hair-2: rgb(11 13 18 / 14%);
   --app: var(--bg);
@@ -19,7 +19,7 @@
   /* Status colours */
   --red: #c8102e;
   --red-soft: #fbecee;
-  --ok: #1a7f4b;
+  --ok: #126f46;
   --warn: #b25e09;
   --green: var(--ok);
   --green-soft: #e8f3ec;
@@ -27,7 +27,7 @@
   --amber-soft: #fbf1e4;
 
   /* Signal colours: coach marks and live highlights, urgent alerts, success ticks, the assistant */
-  --signal-blue: #2f6bff;
+  --signal-blue: #114bda;
   --signal-red: #ff3b30;
   --signal-green: #34c759;
   --signal-violet: #7a4dff;

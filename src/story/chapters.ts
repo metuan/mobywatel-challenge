@@ -48,7 +48,7 @@ export const CHAPTERS = [
     'Rano, zanim Anna wyjdzie do pracy.',
     'Terminy rodziny są rozrzucone po e-mailach, listach, SMS-ach i kilku państwowych serwisach.',
     'Jeden ekran pokazuje, co jest pilne dziś, dla całej rodziny. Najpilniejsze jest na górze.',
-    'Przewiń ekran Dziś i dotknij sprawy OC.',
+    'Otwórz profil Anny.',
     'anna',
     ['today', 'profile'],
   ),
@@ -60,7 +60,7 @@ export const CHAPTERS = [
     'Anna pokazuje tylko to, co trzeba. Karta żyje, tyka na niej zegar, więc zrzut ekranu jej nie podrobi.',
     'Dotknij karty, aby odwrócić ją na kod QR.',
     'anna',
-    ['doc-id', 'docs', 'share-min', 'eu', 'lost', 'issued'],
+    ['doc-id', 'docs', 'share-min', 'share-city', 'eu', 'lost', 'issued'],
     [
       ['Pokaż tylko 18+', 'share-min'],
       ['Dokumenty od wystawcy', 'issued'],
@@ -71,7 +71,7 @@ export const CHAPTERS = [
     'Przeprowadzka',
     'Dom',
     'Nowiccy odbierają klucze do mieszkania na Długiej.',
-    'Gmina, NFZ, szkoła i CEPiK to cztery miejsca, cztery formularze i cztery razy ten sam adres.',
+    'Gmina, NFZ, biuro wyborcze i wydział komunikacji to cztery miejsca, cztery formularze i cztery razy ten sam adres.',
     'Anna podaje nowy adres raz. Aplikacja przygotowuje wszystkie zgłoszenia i wysyła je dopiero, gdy Anna je zatwierdzi.',
     'Przejdź cztery kroki i potwierdź na końcu.',
     'anna',
@@ -184,12 +184,12 @@ export const CHAPTERS = [
     'Stanisław ma 71 lat i rzadko korzysta z aplikacji.',
     'Każda sprawa to wizyta w urzędzie albo telefon do córki w Krakowie.',
     'Ma wersję prostą: duże przyciski, jedną decyzję na ekranie i odczyt na głos. Anna pomaga mu z daleka, ale widzi tylko to, na co tata się zgodził.',
-    'Odbierz e-receptę taty albo zadzwoń do Anny.',
-    'tata',
-    ['easy', 'easy-approve', 'easy-doc', 'easy-rx', 'easy-call', 'easy-voice', 'member-tata', 'pjm'],
+    'Poproś o dostęp do terminów i odpowiedz jako tata.',
+    'anna',
+    ['member-tata', 'easy', 'easy-approve', 'easy-doc', 'easy-rx', 'easy-call', 'easy-voice', 'pjm'],
     [
       ['Tłumacz PJM', 'pjm'],
-      ['Widok Anny: tata', 'member-tata'],
+      ['Tryb prosty taty', 'easy'],
     ],
   ),
   CH(
@@ -239,8 +239,8 @@ export const BEATS: Beat[][] = [
   [
     [
       'today',
-      'Anna otwiera aplikację. Na górze jest jej dowód, a pod nim jedyna pilna sprawa: OC za 12 dni.',
-      'Dotknij AN w prawym górnym rogu.',
+      'Pod dowodem Anna widzi mandat płatny jutro. Inicjały AN otwierają jej profil.',
+      'Dotknij AN obok powitania.',
       '.avatar-btn',
     ],
     ['profile', 'W profilu sprawdzisz logowanie twarzą, zgody i urządzenia.'],
@@ -255,8 +255,8 @@ export const BEATS: Beat[][] = [
     [
       'share-min',
       'Wystarczy potwierdzić pełnoletność, więc Anna pokazuje tylko to: bez imienia, adresu i PESEL.',
-      'Dotknij „Za granicą: portfel UE”.',
-      '~Za granicą',
+      'Potwierdź wiek i wybierz portfel UE.',
+      ['[data-share]', '[data-eu]'],
     ],
     [
       'eu',
@@ -277,7 +277,10 @@ export const BEATS: Beat[][] = [
       'Przed wysłaniem Anna widzi każde zgłoszenie. Nic nie wyjdzie bez jej zgody.',
       'Dotknij „Potwierdź” i zatwierdź.',
     ],
-    ['move-done', 'Gotowe. Sprawa nie znika: widać, który urząd już potwierdził.'],
+    [
+      'move-done',
+      'Każdy urząd ma własny status. Jeśli wybrano auto, uzupełnij numer lokalu tylko dla tego zgłoszenia.',
+    ],
   ],
   [
     [
@@ -360,6 +363,12 @@ export const BEATS: Beat[][] = [
     ['damage-3', 'Zgłoszenie trafiło do urzędu miasta. Postęp widać na osi czasu.'],
   ],
   [
+    [
+      'member-tata',
+      'Anna prosi o terminy wizyt w urzędach. Odpowiedz jako tata, a potem otwórz jego tryb prosty.',
+      'Poproś o dostęp i odpowiedz na telefonie taty.',
+      ['[data-request]', '[data-switch-dad]', '[data-grant]', '[data-simple]'],
+    ],
     [
       'easy',
       'Tak widzi aplikację Stanisław: duże przyciski i jedna decyzja na ekranie.',

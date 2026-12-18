@@ -1,3 +1,4 @@
+import { bookedVisit, dadStatus } from '@/data/demo';
 import { cn } from '@/lib/utils';
 import {
   List,
@@ -21,14 +22,18 @@ export function Calendar(c: Ctx) {
   const items: [string, string, string, string, number, string, number?][] = [
     ['28', 'lis', 'Wypłata 800+', 'Zosia', 4, 'p800'],
     ['6', 'gru', 'OC Toyota Yaris', 'Ty i Tomasz', 12, 'car', 1],
-    ['15', 'gru', 'Kardiolog', 'Zosia', 21, 'visit-1'],
     ['31', 'gru', 'Szczepienie MMR', 'Zosia', 37, 'vacc'],
     ['4', 'sty', 'Paszport traci ważność', 'Zosia', 41, 'renew-pass'],
-    ['26', 'sty', 'Dowód osobisty', 'Tata', 63, 'member-tata'],
     ['14', 'lut', 'Przegląd techniczny', 'Toyota Yaris', 82, 'car'],
   ];
+  if (!c.s.paid) items.push(['25', 'lis', 'Mandat za parkowanie', '200 zł', 1, 'car', 1]);
+  if (dadStatus(c.s) === 'granted')
+    items.push(['19', 'gru', 'Wizyta w urzędzie', 'Tata · 11:00', 25, 'member-tata']);
+  const visit = bookedVisit(c.s);
+  if (visit) items.push([visit.day, visit.month, 'Kardiolog', 'Zosia', visit.days, 'visit-4']);
+  items.sort((a, b) => a[4] - b[4]);
   const shown = items.filter(x => x[4] <= RANGE[range]);
-  /* the only thing this week is a payout that needs nothing from anyone */
+
   const calm = shown.every(x => x[5] === 'p800');
   return (
     <div>
@@ -68,7 +73,7 @@ export function Calendar(c: Ctx) {
               <ListItemDescription>{w}</ListItemDescription>
             </ListItemContent>
             <span className="text-[13px] text-ink-2 whitespace-nowrap [font-variant-numeric:tabular-nums]">
-              {left === 4 ? 'za 4 dni' : `za ${left} dni`}
+              {left === 1 ? 'Jutro' : `za ${left} dni`}
             </span>
             <ListItemChevron size={16} />
           </ListItem>

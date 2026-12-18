@@ -1,173 +1,186 @@
-import { Pill } from '@/components/ui/pill';
-import { List, ListItemDescription, ListItemTitle } from '@/components/ui/list';
-import { Display } from '@/components/ui/typography';
-import { DocCard } from '@/ui/documentCard';
+import { List } from '@/components/ui/list';
 import { Icon } from '@/ui/icons';
-import { AvStack, GRow, Label, Num, Ring, Tile } from '@/ui/primitives';
+import { GRow, Label, Tile } from '@/ui/primitives';
+import { dadStates, dadStatus, moveProgress } from '@/data/demo';
 import type { Ctx } from '@/types';
 import type { IconName } from '@/ui/icons';
 
-function TodayBase(c: Ctx) {
-  const s = c.s;
+/** Engraved lines are decorative. The card contains no identity numbers, even when enlarged. */
+const weave = (
+  <svg className="engraving" viewBox="0 0 360 185" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <g stroke="#bfd3fe" strokeWidth=".58" opacity=".23">
+      {Array.from({ length: 51 }, (_, i) => (
+        <path key={i} d={`M${-170 + i * 5} 220 Q${265 + i * 4} ${-125 + i * 6} 395 ${-30 + i * 3.9}`} />
+      ))}
+    </g>
+    <g stroke="#c7ddff" strokeWidth=".55" opacity=".24">
+      {Array.from({ length: 40 }, (_, i) => (
+        <ellipse
+          key={i}
+          cx={310 + Math.sin(i / 9) * 24}
+          cy="66"
+          rx={30 + i * 2.7}
+          ry={43 + i * 2.6}
+          transform={`rotate(${i * 3} 310 66)`}
+        />
+      ))}
+    </g>
+  </svg>
+);
+
+function WalletPass({ go }: Ctx) {
   return (
-    <div className="today8">
-      <div className="hi">
-        <div className="text-ink-2 m-[8px_4px_0] text-[13px] tracking-[-0.003em]">Wtorek, 24 listopada</div>
-        <Display className="mx-1 mt-0.5 mb-5">Dzień dobry, Anno</Display>
-      </div>
-      {c.bar || ''}
-      <DocCard c={c} />
-      <div className="grid [grid-template-columns:repeat(4,_1fr)] mt-6 [&_button]:flex [&_button]:flex-col [&_button]:items-center [&_button]:font-medium [&_button]:text-[12px] [&_button]:text-ink-2 [&_button]:gap-2.25">
-        {(
-          [
-            ['qr', 'Pokaż', 'share-min'],
-            ['camera', 'Skanuj', 'letter-1'],
-            ['mic', 'Zapytaj', 'assistant'],
-            ['coin', 'Zapłać', 'taxes'],
-          ] as [IconName, string, string][]
-        ).map(([ic, t, r]) => (
-          <button key={t} onClick={() => c.go(r)}>
-            <span className="rounded-[50%] grid place-items-center w-14 h-14 bg-white [box-shadow:0_0_0_0.5px_var(--hair)]">
-              <Icon name={ic} size={22} />
-            </span>
-            <span>{t}</span>
-          </button>
-        ))}
-      </div>
-      <Label t="Wymaga uwagi" />
-      <div className="flex gap-3.5 items-center bg-white rounded-[22px_22px_0_0] p-[18px_18px_6px]">
-        <Ring v={12} max={30} color="var(--red)" size={48}>
-          <b className="text-red!">12</b>
-          <small>dni</small>
-        </Ring>
-        <div className="attn-tx">
-          <ListItemTitle as="div" className="text-[17px]/[22px] font-semibold tracking-[-0.015em]">
-            OC Toyoty kończy się za 12 dni
-          </ListItemTitle>
-          <ListItemDescription as="div">KR 4F21 · polisa do 6 grudnia</ListItemDescription>
-        </div>
-      </div>
-      <div className="attn-act flex gap-2 bg-white rounded-[0_0_22px_22px] p-[12px_18px_18px]">
-        <Pill onClick={() => c.go('car')}>Przedłuż OC</Pill>
-        <Pill
-          className="[&.pill]:bg-fill [&.pill]:text-ink [.st-nav_&.pill]:w-11 [.st-nav_&.pill]:p-0"
-          onClick={() => c.go('car')}
+    <button className="wallet-pass" onClick={() => go('share-min')}>
+      {weave}
+      <span className="flex items-center justify-between">
+        <span className="inline-flex items-center gap-2">
+          <i className="flag" />
+          mDowód
+        </span>
+        <span className="text-[13px] text-blue-100">DEMO</span>
+      </span>
+      <strong>Anna Nowicka</strong>
+      <span className="flex items-center gap-2 text-blue-100 font-normal">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          aria-hidden="true"
         >
-          Szczegóły
-        </Pill>
-      </div>
-      <div className="grid grid-cols-[1fr_1fr] mt-3 gap-2.5">
-        <button
-          className="motion-safe:[&:active]:duration-[0.12s] relative bg-white rounded-[22px] flex flex-col text-left text-ink p-[16px_16px_15px] min-h-34.5 [transition:background-color_0.12s,_transform_0.16s_var(--out)] [&:active]:transform-[scale(0.97)]"
-          onClick={() => c.go('p800')}
+          <path d="M3 3l18 18M10 5q6-2 12 7l-3 4M6 6l-4 6q6 10 15 5M9 10a3 3 0 0 0 4 5" />
+        </svg>
+        Dane dokumentu ukryte
+      </span>
+      <span className="mt-auto flex items-center justify-between">
+        <span>Wybierz, co pokazać</span>
+        <svg
+          width="21"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          aria-hidden="true"
         >
-          <span className="text-[12px] font-medium pr-6.5 leading-4 text-ink-2">800+ na Zosię</span>
-          <span className="absolute top-3.5 right-3.5 grid text-ink-3">
-            <Icon name="coin" size={20} />
-          </span>
-          <span className="font-semibold [font-variant-numeric:tabular-nums] mt-auto text-[30px] leading-8 tracking-[-0.035em] [&_small]:text-[14px] [&_small]:font-medium [&_small]:text-ink-2 [&_small]:tracking-[-0.01em]">
-            800 zł
-          </span>
-          <span className="text-[13px] text-ink-2 mt-0.75 leading-4.25">Wypłata 28 listopada</span>
-        </button>
-        <button
-          className="motion-safe:[&:active]:duration-[0.12s] relative bg-white rounded-[22px] flex flex-col text-left text-ink p-[16px_16px_15px] min-h-34.5 [transition:background-color_0.12s,_transform_0.16s_var(--out)] [&:active]:transform-[scale(0.97)]"
-          onClick={() => c.go(s.moved ? 'move-done' : 'case-meld')}
-        >
-          <span className="text-[12px] font-medium pr-6.5 leading-4 text-ink-2">
-            {s.moved ? 'Przeprowadzka' : 'Rejestracja auta'}
-          </span>
-          <span className="absolute top-3.5 right-3.5 grid text-ink-3">
-            <Icon name="folder" size={20} />
-          </span>
-          <span className="font-semibold [font-variant-numeric:tabular-nums] mt-auto text-[30px] leading-8 tracking-[-0.035em] [&_small]:text-[14px] [&_small]:font-medium [&_small]:text-ink-2 [&_small]:tracking-[-0.01em]">
-            {s.moved ? 2 : 3}
-            <small> z 4</small>
-          </span>
-          <span className="h-0.75 rounded-xs bg-fill-2 mt-2 overflow-hidden [&_i]:block [&_i]:h-full [&_i]:bg-ink [&_i]:rounded-xs">
-            <i style={{ width: `${(s.moved ? 2 : 3) * 25}%` }}></i>
-          </span>
-          <span className="text-[13px] text-ink-2 mt-0.75 leading-4.25">
-            {s.moved ? 'Urząd potwierdzi do 27.11' : 'Odbiór od 2 grudnia'}
-          </span>
-        </button>
-        <button
-          className="motion-safe:[&:active]:duration-[0.12s] relative bg-white rounded-[22px] flex flex-col text-left text-ink p-[16px_16px_15px] min-h-34.5 [transition:background-color_0.12s,_transform_0.16s_var(--out)] [&:active]:transform-[scale(0.97)]"
-          onClick={() => c.go('family')}
-        >
-          <span className="text-[12px] font-medium pr-6.5 leading-4 text-ink-2">Bliscy</span>
-          <span className="absolute top-3.5 right-3.5 grid text-ink-3">
-            <Icon name="people" size={20} />
-          </span>
-          <span className="mt-auto">
-            <AvStack size={28} />
-          </span>
-          <span className="text-[13px] text-ink-2 mt-0.75 leading-4.25">Tata: nowa e-recepta</span>
-        </button>
-        <button
-          className="motion-safe:[&:active]:duration-[0.12s] relative bg-white rounded-[22px] flex flex-col text-left text-ink p-[16px_16px_15px] min-h-34.5 [transition:background-color_0.12s,_transform_0.16s_var(--out)] [&:active]:transform-[scale(0.97)]"
-          onClick={() => c.go(s.visit ? 'visit-4' : 'visit-1')}
-        >
-          <span className="text-[12px] font-medium pr-6.5 leading-4 text-ink-2">Zosia, kardiolog</span>
-          <span className="absolute top-3.5 right-3.5 grid text-ink-3">
-            <Icon name="steth" size={20} />
-          </span>
-          <span className="font-semibold [font-variant-numeric:tabular-nums] mt-auto leading-8 tracking-[-0.035em] [&_small]:font-medium [&_small]:text-ink-2 [&_small]:tracking-[-0.01em] text-[22px]">
-            {s.visit ? '15 gru' : 'Skierowanie'}
-          </span>
-          <span className="text-[13px] text-ink-2 mt-0.75 leading-4.25">
-            {s.visit ? '10:30 · Prokocim' : 'Wybierz termin'}
-          </span>
-        </button>
-      </div>
-      <Label t="Terminy" more="Wszystkie" go={() => c.go('calendar')} />
-      <List>
-        <GRow ic="car" t="OC Toyoty" s="6 gru" v="12 dni" red onClick={() => c.go('car')} />
-        <GRow ic="steth" t="Szczepienie Zosi (MMR)" s="31 gru" v="37 dni" onClick={() => c.go('vacc')} />
-        <GRow ic="card" t="Paszport Zosi wygasa" s="4 sty" v="41 dni" onClick={() => c.go('renew-pass')} />
-        <GRow ic="doc" t="Dowód taty wygasa" s="26 sty" v="63 dni" onClick={() => c.go('member-tata')} />
-      </List>
-      <Label t="Ważne momenty" more="Wszystkie" go={() => c.go('matters')} />
-      <div className="motion-safe:[.screen_&_>_*]:animate-[fade-up_0.42s_var(--ease-out)_both] motion-safe:[.screen_&_>_*:nth-child(2)]:[animation-delay:0.04s] motion-safe:[.screen_&_>_*:nth-child(3)]:[animation-delay:0.08s] motion-safe:[.screen_&_>_*:nth-child(n_+_4)]:[animation-delay:0.12s] flex gap-3 overflow-x-auto m-[0_-20px] p-[0_20px_4px] [scroll-snap-type:x_mandatory] scroll-px-5 scrollbar-none [&::-webkit-scrollbar]:hidden">
-        <Tile t="Przeprowadzka" s="4 urzędy, 1 wniosek" n="move" onClick={() => c.go('move-1')} />
-        <Tile t="Nowe dziecko" s="PESEL, 800+, NFZ" n="baby" onClick={() => c.go('baby-1')} />
-        <Tile t="Mój samochód" s="OC, przegląd, mandaty" n="car" onClick={() => c.go('car')} />
-        <Tile t="Podatki" s="Zwrot 1 284 zł" n="coin" onClick={() => c.go('taxes')} />
-      </div>
-      <p className="text-[12px] text-ink-3 text-center mt-7">Niezależna koncepcja. Dane są fikcyjne.</p>
-    </div>
+          <path d="M2 10h15m-6-6 6 6-6 6" />
+        </svg>
+      </span>
+    </button>
   );
 }
 
 export function Today(c: Ctx) {
-  const n = c.s.mail ? c.s.mail.filter(x => x.unread).length : 2;
-  /* search + inbox sit in their own row under the greeting, so nothing crowds the title (Karl, 26 Nov) */
-  const bar = (
-    <div className="flex gap-2.5 items-center m-[14px_0_16px]">
-      <button
-        className="flex-1 min-w-0 flex items-center gap-2 h-11 p-[0_14px] rounded-[14px] bg-surface [box-shadow:inset_0_0_0_0.5px_var(--hair)] [color:var(--label2,_#8a8f99)] text-[15px] text-left [transition:transform_0.16s_var(--out)] [&_span]:overflow-hidden [&_span]:whitespace-nowrap [&_span]:text-ellipsis [&:active]:transform-[scale(0.97)]"
-        onClick={() => c.go('search')}
-      >
-        <Icon name="search" size={18} />
-        <span>Szukaj albo zapytaj</span>
-      </button>
-      <button
-        className="relative flex-none w-11 h-11 rounded-[14px] bg-surface grid place-items-center [box-shadow:inset_0_0_0_0.5px_var(--hair)] [transition:transform_0.16s_var(--out)] [&:active]:transform-[scale(0.97)] [&_b]:absolute [&_b]:-top-1 [&_b]:-right-1 [&_b]:min-w-4.5 [&_b]:h-4.5 [&_b]:p-[0_5px] [&_b]:rounded-[9px] [&_b]:bg-red [&_b]:text-white [&_b]:text-[11px] [&_b]:font-bold [&_b]:grid [&_b]:place-items-center [&_b]:[box-shadow:0_0_0_2px_var(--bg)]"
-        aria-label={'Skrzynka, nowe: ' + n}
-        onClick={() => c.go('inbox')}
-      >
-        <Icon name="inbox" size={20} />
-        {n > 0 && (
-          <b>
-            <Num v={n} />
-          </b>
-        )}
-      </button>
-    </div>
-  );
+  const { s, go } = c;
+  const n = s.mail ? s.mail.filter(x => x.unread).length : s.inboxNew;
+  const move = moveProgress(s);
+  const rows: [IconName, string, string, string, boolean?][] = [
+    s.paid
+      ? ['car', 'OC Toyoty', '6 grudnia · za 12 dni', 'car']
+      : ['doc', 'Mandat za parkowanie', 'Do jutra · 200 zł', 'car', true],
+    [
+      'heart',
+      'Zosia · kardiolog',
+      s.visit || 'Skierowanie · wybierz termin',
+      s.visit ? 'visit-4' : 'visit-1',
+    ],
+    [
+      'home',
+      'Przeprowadzka',
+      move.total ? move.label : 'Wybierz urzędy',
+      move.total ? 'move-done' : 'move-1',
+    ],
+    ['people', 'Tata · Stanisław', dadStates[dadStatus(s)], 'member-tata'],
+  ];
   return (
-    <div className="relative animate-[wordin_0.22s_ease-out_both] motion-reduce:animate-none! motion-reduce:filter-none">
-      {TodayBase({ ...c, bar })}
+    <div className="wallet">
+      <div className="wallet-greeting">
+        <div>
+          <div className="text-ink-2 text-[14px]">Wtorek, 24 listopada</div>
+          <h1>Dzień dobry, Anno</h1>
+        </div>
+        <button className="avatar-btn" aria-label="AN · Profil i ustawienia" onClick={() => go('profile')}>
+          AN
+        </button>
+      </div>
+      <WalletPass {...c} />
+      <div className="wallet-quick">
+        <button onClick={() => go('share-min')}>
+          <span className="age-mark" aria-hidden="true">
+            18+
+          </span>
+          <span>Tylko 18+</span>
+        </button>
+        <button onClick={() => go('share-city')}>
+          <Icon name="pin" size={22} />
+          <span>Miasto</span>
+        </button>
+        <button onClick={() => go('access-log')}>
+          <Icon name="shield" size={22} />
+          <span>Historia</span>
+        </button>
+      </div>
+      <h2>Sprawy i terminy</h2>
+      <div className="wallet-list">
+        {rows.map(([ic, title, detail, route, urgent]) => (
+          <button key={title} onClick={() => go(route)} data-urgent={urgent}>
+            <span className="row-symbol">
+              <Icon name={ic} size={19} />
+            </span>
+            <span className="flex-1">
+              <b>{title}</b>
+              <small>
+                {move.total > 0 && ic === 'home' && (
+                  <span>
+                    {move.completed}/{move.total} ·{' '}
+                  </span>
+                )}
+                {detail}
+              </small>
+            </span>
+            <Icon name="chevron" size={16} />
+          </button>
+        ))}
+      </div>
+      <Label t="Terminy" more="Wszystkie" go={() => go('calendar')} />
+      <List>
+        <GRow ic="coin" t="800+ na Zosię" s="Wypłata 28 listopada" v="800 zł" onClick={() => go('p800')} />
+        <GRow
+          ic="folder"
+          t="Rejestracja auta"
+          s="Odbiór od 2 grudnia"
+          v="3 z 4"
+          onClick={() => go('case-meld')}
+        />
+        {!s.paid && <GRow ic="car" t="OC Toyoty" s="6 gru" v="12 dni" onClick={() => go('car')} />}
+        <GRow ic="steth" t="Szczepienie Zosi (MMR)" s="31 gru" v="37 dni" onClick={() => go('vacc')} />
+        <GRow ic="card" t="Paszport Zosi wygasa" s="4 sty" v="41 dni" onClick={() => go('renew-pass')} />
+      </List>
+      <Label t="Skróty" />
+      <List>
+        <GRow ic="inbox" t="Skrzynka" v={String(n)} onClick={() => go('inbox')} />
+        <GRow ic="search" t="Szukaj albo zapytaj" onClick={() => go('search')} />
+        <GRow ic="mic" t="Zapytaj" onClick={() => go('assistant')} />
+        <GRow ic="camera" t="Skanuj" onClick={() => go('letter-1')} />
+        <GRow ic="coin" t="Zapłać" onClick={() => go('taxes')} />
+      </List>
+      <Label t="Ważne momenty" more="Wszystkie" go={() => go('matters')} />
+      <div className="mgrid grid grid-cols-2 gap-3">
+        <Tile
+          t="Przeprowadzka"
+          s={move.total ? move.label : '4 urzędy, 1 wniosek'}
+          n="move"
+          onClick={() => go(move.total ? 'move-done' : 'move-1')}
+        />
+        <Tile t="Nowe dziecko" s="PESEL, 800+, NFZ" n="baby" onClick={() => go('baby-1')} />
+        <Tile t="Mój samochód" s="OC, przegląd, mandaty" n="car" onClick={() => go('car')} />
+        <Tile t="Podatki" s="Zwrot 1 284 zł" n="coin" onClick={() => go('taxes')} />
+      </div>
+      <p className="text-sm text-ink-2 text-center mt-7">Niezależna koncepcja. Dane są fikcyjne.</p>
     </div>
   );
 }

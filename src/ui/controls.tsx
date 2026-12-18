@@ -4,7 +4,6 @@ import { cn } from '@/lib/utils';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { buzz, fire, reducedMotion } from '@/lib/env';
-import { coachTip } from '@/story/coach';
 import { Icon } from '@/ui/icons';
 
 /* Zbliż telefony: two phones meet top to top, a ripple of light passes, one haptic click */
@@ -79,7 +78,6 @@ export function Confirming({ steps }: { steps?: string[] }) {
   const S = steps || ['Potwierdzam, że to Ty', 'Podpisuję', 'Wysyłam'];
   const [k, setK] = useState(() => (reducedMotion() ? S.length : 0));
   useEffect(() => {
-    coachTip(null);
     document.querySelectorAll('.coach').forEach(e => e.classList.remove('coach'));
     if (k >= S.length) return;
     const a = setTimeout(() => setK(k + 1), k ? 420 : 520);

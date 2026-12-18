@@ -23,11 +23,7 @@ export const HOWTO: HowTo[] = [
     q: 'Jak pokazać, że mam 18 lat?',
     r: 'docs',
     find: 'Pokaż tylko 18+',
-    s: [
-      'Otwórz Dokumenty.',
-      'Dotknij „Pokaż tylko 18+”.',
-      'Pokaż kod QR przy kasie. Sprzedawca zobaczy tylko, że masz 18 lat.',
-    ],
+    s: ['Otwórz Dokumenty.', 'Dotknij „Pokaż tylko 18+”.', 'Sprawdź widok odbiorcy i potwierdź tylko 18+.'],
   },
   {
     k: /sprzeda|sprzedac|kupuj|zbyc/,
@@ -94,13 +90,9 @@ export const HOWTO: HowTo[] = [
   {
     k: /\boc\b|ubezpiecz|polis/,
     q: 'Jak przedłużyć OC?',
-    r: 'today',
-    find: 'Przedłuż OC',
-    s: [
-      'Na ekranie Dziś znajdź sprawę OC.',
-      'Dotknij „Przedłuż OC”.',
-      'Porównaj oferty i zapłać w aplikacji.',
-    ],
+    r: 'car',
+    find: 'Porównaj oferty i przedłuż',
+    s: ['Otwórz Mój samochód.', 'Wybierz polisę OC, aby porównać oferty.'],
   },
   {
     k: /800|swiadczen|zasilek/,
@@ -119,55 +111,12 @@ export const howFor = (q: string) => {
     : null;
 };
 
-let guideRaf = 0;
-
 function guideTip(el: HTMLElement) {
-  cancelAnimationFrame(guideRaf);
-  document.querySelectorAll('.guide-tip').forEach(t => t.remove());
+  if (!el.isConnected) return;
   document.querySelectorAll('.guide8').forEach(e => e.classList.remove('guide8'));
-  const ph = document.querySelector<HTMLElement>('.phone');
-  if (!ph || !el) return;
   el.classList.add('guide8');
-  const tip = document.createElement('div');
-  tip.className = 'guide-tip';
-  tip.setAttribute('aria-hidden', 'true');
-  const lab = document.createElement('span');
-  lab.textContent = tr('Dotknij tutaj', getLang());
-  tip.appendChild(lab);
-  ph.appendChild(tip);
-  const stop = () => {
-    cancelAnimationFrame(guideRaf);
-    tip.remove();
-    el.classList.remove('guide8');
-    ph.removeEventListener('pointerdown', stop, true);
-    window.removeEventListener('hashchange', stop);
-  };
-  setTimeout(() => {
-    ph.addEventListener('pointerdown', stop, true);
-    window.addEventListener('hashchange', stop);
-  }, 50);
-  const tick = () => {
-    if (!el.isConnected) {
-      stop();
-      return;
-    }
-    const pr = ph.getBoundingClientRect(),
-      r = el.getBoundingClientRect(),
-      sx = pr.width / ph.offsetWidth || 1;
-    const x = (r.left + r.width / 2 - pr.left) / sx,
-      top = (r.top - pr.top) / sx,
-      bot = (r.bottom - pr.top) / sx;
-    const below = top < 56;
-    tip.classList.toggle('below', below);
-    const w = (tip.firstChild as HTMLElement | null)?.offsetWidth || 110,
-      W = ph.offsetWidth,
-      cx = Math.min(Math.max(x, w / 2 + 10), W - w / 2 - 10);
-    tip.style.setProperty('--dx', Math.round(cx - x) + 'px');
-    tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(below ? bot + 12 : top - 12)}px)`;
-    tip.style.opacity = bot > 40 && top < ph.offsetHeight - 40 ? '' : '0';
-    guideRaf = requestAnimationFrame(tick);
-  };
-  tick();
+  el.focus({ preventScroll: true });
+  el.addEventListener('blur', () => el.classList.remove('guide8'), { once: true });
 }
 
 /** Go to the screen for a how-to answer and point at the button it talks about. */

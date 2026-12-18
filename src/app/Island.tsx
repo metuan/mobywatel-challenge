@@ -1,3 +1,4 @@
+import { bookedVisit } from '@/data/demo';
 import { useState } from 'react';
 import { Icon } from '@/ui/icons';
 import { Ring } from '@/ui/primitives';
@@ -14,15 +15,16 @@ export function Island({ c, route, full }: { c: Ctx; route: string; full: boolea
     setOpen(false);
   }
   const s = c.s;
+  const visit = bookedVisit(s);
   if (full || s.persona === 'tata')
     return (
       <div className="notch [.phone_&]:absolute [.phone_&]:top-2.5 [.phone_&]:left-[50%] [.phone_&]:transform-[translateX(-50%)] [.phone_&]:w-28 [.phone_&]:h-8 [.phone_&]:[background:#101318] [.phone_&]:rounded-[20px] [.phone_&]:z-60 [@media(max-width:960px)]:[.phone_&]:hidden! [@media(max-width:960px)_and_(min-width:641px)]:[.stage.wide_.phone_&]:block!"></div>
     );
-  const a: { t: string; s: string; n: string; v: number; r: string; ic: IconName } = s.visit
+  const a: { t: string; s: string; n: string; v: number; r: string; ic: IconName } = visit
     ? {
         t: 'Zosia, kardiolog',
-        s: '15 grudnia, 10:30 · Prokocim',
-        n: 'za 19 dni',
+        s: visit.when,
+        n: `za ${visit.days} dni`,
         v: 0.2,
         r: 'visit-4',
         ic: 'steth',

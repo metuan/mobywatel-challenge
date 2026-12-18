@@ -1,3 +1,5 @@
+import { POINTS, receipts, record } from '@/data/demo';
+import type { Disclosure } from '@/data/demo';
 import { Pill } from '@/components/ui/pill';
 import { Segmented } from '@/components/ui/segmented';
 import { Field, FieldLabel, FieldValue } from '@/components/ui/field';
@@ -74,58 +76,109 @@ const DISCLOSE: Record<string, { give: string[]; keep: string[]; note: string }>
   },
 };
 
+export function ShareCity(c: Ctx) {
+  return <Share c={c} initial="city" />;
+}
 export function ShareMin(c: Ctx) {
-  const [what, setWhat] = useState('age');
+  return <Share c={c} initial="age" />;
+}
+
+function Share({ c, initial }: { c: Ctx; initial: Disclosure }) {
+  const [what, setWhat] = useState<Disclosure>(initial);
+  const [shared, setShared] = useState(false);
   const d = DISCLOSE[what];
+  const [recipient, receipt] = receipts[what];
   return (
     <div>
-      <Title>Pokaż tylko to, co trzeba</Title>
-      <Segmented
-        className="mb-2"
-        label="Co pokazać"
-        value={what}
-        onValueChange={setWhat}
-        options={[
-          ['age', 'Pełnoletność'],
-          ['city', 'Miasto'],
-          ['full', 'Pełne dane'],
-        ]}
-      />
-      <div className="qr">{QR()}</div>
-      <div className="disclose grid grid-cols-2 gap-2">
-        <Card className="py-3.5 px-4">
-          <Muted>Udostępnisz</Muted>
-          <ul className="m-0 mt-1.5 p-0 list-none grid gap-1.5">
-            {d.give.map(t => (
-              <li key={t} className="flex gap-2 items-start text-[14.5px] font-medium leading-snug">
-                <span className="text-green mt-0.5 flex-none">
-                  <Icon name="check" size={16} />
-                </span>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </Card>
-        <Card className="py-3.5 px-4">
-          <Muted>Nie udostępnisz</Muted>
-          <ul className="m-0 mt-1.5 p-0 list-none grid gap-1.5">
-            {d.keep.map(t => (
-              <li key={t} className="flex gap-2 items-start text-[14.5px] text-ink-2 leading-snug">
-                <span className="text-ink-3 mt-0.5 flex-none">
-                  <Icon name="x" size={16} />
-                </span>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </Card>
+      <Title>{shared ? 'Dane udostępnione' : 'Pokaż tylko to, co trzeba'}</Title>
+      {!shared && (
+        <Segmented
+          className="mb-4"
+          label="Co pokazać"
+          value={what}
+          onValueChange={v => setWhat(v as Disclosure)}
+          options={[
+            ['age', 'Tylko 18+'],
+            ['city', 'Miasto'],
+            ['full', 'Pełne dane'],
+          ]}
+        />
+      )}
+      <div className="receiver" key={what + shared} role="status">
+        <div className="text-sm text-ink-2">{shared ? 'Odbiorca zobaczył' : 'Tak zobaczy to odbiorca'}</div>
+        <b className="text-[17px]">{recipient}</b>
+        <div className="receipt-mark" data-preview={!shared || undefined} aria-hidden="true">
+          {shared ? (
+            <Icon name="check" size={26} />
+          ) : what === 'age' ? (
+            '18+'
+          ) : (
+            <Icon name={what === 'city' ? 'pin' : 'card'} size={25} />
+          )}
+        </div>
+        {d.give.map(t => (
+          <div key={t} className={what === 'full' ? 'text-base' : 'text-[22px] font-semibold tracking-tight'}>
+            {t}
+          </div>
+        ))}
       </div>
-      <Caption className="mt-2.5">
-        {d.note} Każde sprawdzenie trafia do historii „Kto sprawdzał moje dane”.
-      </Caption>
+      {shared ? (
+        <>
+          <div className="received text-[15px] mt-4">{receipt}</div>
+          <div className="text-sm text-ink-2 mt-1">Potwierdzenie zapisano w historii.</div>
+          <Actions>
+            <Button onClick={() => c.go('access-log')}>Zobacz potwierdzenie</Button>
+          </Actions>
+          <details className="mt-4">
+            <summary className="min-h-11 text-center cursor-pointer font-semibold">
+              Kod QR do okazania
+            </summary>
+            <div className="qr" aria-hidden="true">
+              {QR()}
+            </div>
+          </details>
+        </>
+      ) : (
+        <>
+          <Card className="mt-3 p-4">
+            <b className="flex items-center gap-2">
+              <Icon name="lock" size={17} />
+              Nie udostępnisz
+            </b>
+            <div className="mt-1 flex flex-wrap gap-x-1 text-[15px] text-ink-2">
+              {d.keep.map((t, i) => (
+                <span key={t}>
+                  <span>{t}</span>
+                  {i < d.keep.length - 1 ? ',' : ''}
+                </span>
+              ))}
+            </div>
+          </Card>
+          <Actions>
+            <Button
+              data-share
+              onClick={() => {
+                record(c, { kind: 'share', scope: what });
+                setShared(true);
+              }}
+            >
+              {what === 'age'
+                ? 'Potwierdź tylko 18+'
+                : what === 'city'
+                  ? 'Potwierdź tylko miasto'
+                  : 'Udostępnij pełne dane'}
+            </Button>
+          </Actions>
+          <Caption className="mt-2.5">{d.note}</Caption>
+        </>
+      )}
       <Actions>
-        <Button variant="secondary" onClick={() => c.go('eu')}>
-          <Icon name="card" size={18} /> Za granicą: portfel UE
+        <Button data-eu variant="secondary" onClick={() => c.go('eu')}>
+          <Icon name="card" size={18} />
+          Za granicą: portfel UE
+        </Button>
+        <Button variant="secondary" onClick={() => c.go('doc-id')}>
+          Otwórz mDowód
         </Button>
       </Actions>
     </div>
@@ -258,7 +311,7 @@ function DocsBase(c: Ctx) {
     ['Dyplom magistra', 'Uniwersytet Jagielloński', 'issued', 'other', 'Nowy'],
     ['Paszport', 'Zofia Nowicka', 'renew-pass', 'pass', '41 dni'],
     ['Dowód rejestracyjny', 'Toyota Yaris · KR 4F21', 'car', 'car', 'OC 12 dni'],
-    ['Prawo jazdy', 'Kat. B · do 2033', 'doc-id', 'drive', '0 pkt'],
+    ['Prawo jazdy', 'Kat. B · do 2033', 'doc-id', 'drive', `${POINTS} pkt`],
     ['Dowód osobisty', 'Anna Nowicka', 'doc-id', 'id', 'Ważny'],
   ];
   const PEEK = 44,
@@ -268,7 +321,7 @@ function DocsBase(c: Ctx) {
   const [menu, setMenu] = useState(false);
   const menuItems: [IconName, string, string, string][] = [
     ['archive', 'Dokumenty archiwalne', '2', 'docs-expired'],
-    ['people', 'Udostępnione rodzinie', 'Tomasz, Tata', 'consents'],
+    ['people', 'Udostępnione rodzinie', 'Tomasz', 'consents'],
     ['eye', 'Kto sprawdzał moje dane', '4 w listopadzie', 'access-log'],
     ['shield', 'Przegląd bezpieczeństwa', c.s.lost ? '5 z 5' : '4 z 5', 'checkup'],
   ];
@@ -402,7 +455,7 @@ function DocsBase(c: Ctx) {
       <Label t="Pokaż tylko to, co trzeba" />
       <List>
         <GRow ic="eye" t="Pokaż tylko 18+" s="Bez imienia i numeru PESEL" onClick={() => c.go('share-min')} />
-        <GRow ic="pin" t="Pokaż tylko miasto" s="Bez dokładnego adresu" onClick={() => c.go('share-min')} />
+        <GRow ic="pin" t="Pokaż tylko miasto" s="Bez dokładnego adresu" onClick={() => c.go('share-city')} />
       </List>
       <List className="mt-3">
         <ListItem as="button" onClick={() => c.go('lost')}>

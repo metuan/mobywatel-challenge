@@ -1,31 +1,33 @@
 import { useEffect } from 'react';
 import type { RefObject } from 'react';
 
-/** Arrow keys move between chapters (an open sheet handles Escape itself). */
+/** Leave vertical scrolling and all widget shortcuts to the browser. */
 export function useStoryKeys({
-  chap,
+  enabled,
   step,
   kbdRef,
 }: {
-  chap: number;
+  enabled: boolean;
   step: (d: number) => void;
   kbdRef: RefObject<boolean>;
 }) {
   useEffect(() => {
-    const f = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).tagName === 'INPUT') return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        kbdRef.current = true;
-        step(1);
-      }
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        kbdRef.current = true;
-        step(-1);
-      }
+    if (!enabled) return;
+    const move = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.repeat) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (
+        document.querySelector('dialog[open],[role="dialog"]') ||
+        (e.target as HTMLElement).closest(
+          'input,textarea,select,[contenteditable=true],[role=group],[role=tablist],[role=slider]',
+        )
+      )
+        return;
+      e.preventDefault();
+      kbdRef.current = true;
+      step(e.key === 'ArrowRight' ? 1 : -1);
     };
-    window.addEventListener('keydown', f);
-    return () => window.removeEventListener('keydown', f);
-  }, [chap]);
+    window.addEventListener('keydown', move);
+    return () => window.removeEventListener('keydown', move);
+  }, [enabled, kbdRef, step]);
 }

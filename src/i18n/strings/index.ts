@@ -1,3 +1,4 @@
+import { wallet } from '@/i18n/strings/wallet';
 import { app } from '@/i18n/strings/app';
 import { docs } from '@/i18n/strings/docs';
 import { family } from '@/i18n/strings/family';
@@ -14,7 +15,16 @@ import { trust } from '@/i18n/strings/trust';
  */
 export type Strings = Record<string, readonly [uk: string, en: string]>;
 
-export const STRINGS: Strings = { ...app, ...today, ...docs, ...family, ...safety, ...flows, ...trust };
+export const STRINGS: Strings = {
+  ...app,
+  ...today,
+  ...docs,
+  ...family,
+  ...safety,
+  ...flows,
+  ...trust,
+  ...wallet,
+};
 
 /** Text that reads the same in every language: names, brands, codes. */
 export const KEEP = new Set([

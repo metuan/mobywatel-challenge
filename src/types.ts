@@ -1,3 +1,4 @@
+import type { Activity, Office } from '@/data/demo';
 import type { ReactElement, ReactNode } from 'react';
 import type { IconName } from '@/ui/icons';
 
@@ -7,12 +8,7 @@ export type View = ReactElement | ReactElement[] | string | null;
 
 export type Persona = 'anna' | 'tata';
 /** Offices notified about a change of address. */
-export type MoveSelection = Record<string, boolean> & {
-  meld: boolean;
-  gp: boolean;
-  vote: boolean;
-  car: boolean;
-};
+export type MoveSelection = Readonly<Record<Office, boolean>>;
 /** A letter in the unified inbox. */
 export interface MailItem {
   k: string;
@@ -56,9 +52,10 @@ export interface AppState {
   mail?: MailItem[];
   cons?: ConsentItem[];
   moveSel?: MoveSelection;
-  moved?: boolean;
+  moveSubmitted?: MoveSelection;
+  carCorrected?: boolean;
   visit?: string | null;
-  visitPick?: string[];
+  visitPick?: number;
   babyDone?: boolean;
   askedTom?: boolean;
   tomOk?: boolean;
@@ -72,7 +69,7 @@ export interface AppState {
   signed?: boolean;
   diploma?: boolean;
   excused?: boolean;
-  easyApproved?: boolean;
+  activity?: Activity[];
   medLock?: boolean;
   pjm?: boolean;
   /** Who is being added in Bliscy: adult, teen, child or senior. */

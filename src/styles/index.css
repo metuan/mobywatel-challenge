@@ -8,9 +8,12 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 @import 'tw-animate-css';
+@import './fonts.css';
 @import './00-tokens.css';
 @import './theme.css';
 @import '../components/ui/list.css' layer(components);
 
-/* Element defaults, coach marks and keyframes: everything else lives in the components. */
+/* Shared defaults, wallet surfaces and the responsive demo frame. */
 @import './global.css' layer(base);
+@import './wallet.css' layer(components);
+@import './stage.css' layer(components);

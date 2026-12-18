@@ -1,4 +1,3 @@
-import { cn } from '@/lib/utils';
 import {
   List,
   ListRow,
@@ -8,9 +7,7 @@ import {
   ListRowTitle,
 } from '@/components/ui/list';
 import { Badge } from '@/components/ui/badge';
-import { Note } from '@/components/ui/note';
 import { Caption, Muted, Subtitle } from '@/components/ui/typography';
-import { Actions, Button } from '@/components/ui/button';
 import { Icon } from '@/ui/icons';
 import { Row, Sec } from '@/ui/primitives';
 import type { Ctx } from '@/types';
@@ -76,64 +73,7 @@ export function MemberZosia(c: Ctx) {
   );
 }
 
-export function MemberTata(c: Ctx) {
-  return (
-    <div>
-      <div className="flex gap-3 items-center mt-2">
-        <ListRowAvatar className="size-[52px]">SN</ListRowAvatar>
-        <div>
-          <Subtitle as="h1">Stanisław Nowicki</Subtitle>
-          <Muted>Tata, 71 lat, Sandomierz</Muted>
-        </div>
-      </div>
-      <Note icon="check" tone="green" className="mt-4">
-        Tata zatwierdził Twój dostęp 24 listopada 2026, w trybie prostym na swoim telefonie. Może go cofnąć w
-        każdej chwili.
-      </Note>
-      <Sec t="Możesz" />
-      <List>
-        {[
-          ['Widzieć jego terminy', true],
-          ['Czytać pisma z urzędów', true],
-          ['Przygotowywać wnioski do jego zatwierdzenia', true],
-          ['Widzieć dane o zdrowiu', false],
-          ['Wysyłać wnioski bez jego zgody', false],
-        ].map(([t, on]) => (
-          <ListRow key={String(t)}>
-            <ListRowIcon className={cn(on && 'bg-green-soft text-green')}>
-              <Icon name={on ? 'check' : 'x'} size={18} />
-            </ListRowIcon>
-            <ListRowContent>
-              <ListRowTitle>{t}</ListRowTitle>
-            </ListRowContent>
-          </ListRow>
-        ))}
-      </List>
-      <Sec t="Terminy taty" />
-      <List>
-        <Row
-          icon="card"
-          t="Dowód osobisty"
-          s="Ważny do 26 stycznia 2027"
-          right={<Badge>63 dni</Badge>}
-          onClick={() => c.toast('Przygotowałaś wniosek o nowy dowód. Tata zatwierdzi go u siebie.')}
-        />
-        <Row
-          icon="doc"
-          t="Legitymacja emeryta"
-          s="Bezterminowa"
-          right={<Badge>Ważna</Badge>}
-          onClick={() => {}}
-        />
-      </List>
-      <Actions>
-        <Button variant="secondary" onClick={() => c.go('easy-approve')}>
-          Zobacz, jak tata to zatwierdził
-        </Button>
-      </Actions>
-    </div>
-  );
-}
+export { MemberTata } from '@/screens/family/Permission';
 
 export function MemberTomasz(_c: Ctx) {
   return (

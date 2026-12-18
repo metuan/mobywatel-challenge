@@ -5,12 +5,12 @@ import { Card } from '@/components/ui/card';
 import { Note } from '@/components/ui/note';
 import { Eyebrow, Lead, Muted, Title } from '@/components/ui/typography';
 import { Actions, Button } from '@/components/ui/button';
-import { useState } from 'react';
+import { allOffices, selected, moveProgress } from '@/data/demo';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/ui/icons';
 import { Hero } from '@/ui/illustrations';
-import { Progress, Row, Src } from '@/ui/primitives';
+import { Progress, Src } from '@/ui/primitives';
 import type { Ctx } from '@/types';
-import type { MoveSelection } from '@/types';
 
 export function Move1(c: Ctx) {
   return (
@@ -44,23 +44,20 @@ export function Move1(c: Ctx) {
 }
 
 export function Move2(c: Ctx) {
-  const [on, setOn] = useState<MoveSelection>({ meld: true, gp: true, vote: true, car: true });
+  const on = c.s.moveSel ?? allOffices;
   const items = [
     ['meld', 'Urząd Miasta Krakowa', 'Zameldowanie na pobyt stały, 3 osoby', 'UM', '#3b5bab'],
     ['gp', 'Narodowy Fundusz Zdrowia', 'Lekarz rodzinny: Przychodnia Długa, 300 m', 'NFZ', '#1c7a4c'],
     ['vote', 'Krajowe Biuro Wyborcze', 'Miejsce głosowania: obwód nr 87', 'KBW', '#8a5a14'],
     ['car', 'Wydział Komunikacji', 'Adres w dowodzie rejestracyjnym, do 30 dni', 'WK', '#6b3fa0'],
-  ];
-  const n = Object.values(on).filter(Boolean).length;
+  ] as const;
+  const n = selected(on).length;
   return (
     <div>
       <Eyebrow>Przeprowadzka · krok 2 z 4</Eyebrow>
       <Progress n={2} of={4} />
-      <Title>Zaktualizuj adres we wszystkich urzędach</Title>
-      <Lead>
-        Asystent znalazł 4 miejsca, gdzie Twój adres musi się zmienić. Odznacz to, czego nie chcesz teraz
-        załatwiać.
-      </Lead>
+      <Title>Wybierz urzędy</Title>
+      <Lead>Zgłoszenia otrzymają tylko wybrane urzędy.</Lead>
       <Card className="py-1.5 px-0">
         <div className="flex justify-between items-center pt-3 pr-4.5 pb-1.5 pl-4.5">
           <Muted as="span">ul. Długa 12/4, Kraków</Muted>
@@ -72,7 +69,7 @@ export function Move2(c: Ctx) {
             as="button"
             role="checkbox"
             aria-checked={on[k]}
-            onClick={() => setOn({ ...on, [k]: !on[k] })}
+            onClick={() => c.set({ moveSel: { ...on, [k]: !on[k] } })}
           >
             <span className="org grid place-items-center flex-none font-semibold tracking-[0.02em] [box-shadow:none] w-9 h-9 text-[10.5px] bg-fill! text-ink! rounded-[50%]!">
               {ini}
@@ -81,7 +78,7 @@ export function Move2(c: Ctx) {
               <ListRowTitle>{t}</ListRowTitle>
               <ListRowDescription>{sub}</ListRowDescription>
             </ListRowContent>
-            <span className="check" aria-checked={on[k]}>
+            <span className="check" aria-hidden="true" aria-checked={on[k]}>
               {on[k] ? <Icon name="check" size={15} /> : ''}
             </span>
           </ListRow>
@@ -92,8 +89,8 @@ export function Move2(c: Ctx) {
       </Note>
       <Actions>
         <Button
+          disabled={!n}
           onClick={() => {
-            c.set({ moveSel: on });
             c.go('move-3');
           }}
         >
@@ -105,8 +102,8 @@ export function Move2(c: Ctx) {
 }
 
 export function Move3(c: Ctx) {
-  const sel = c.s.moveSel || { meld: true, gp: true, vote: true, car: true };
-  const n = Object.values(sel).filter(Boolean).length;
+  const sel = c.s.moveSel ?? allOffices;
+  const n = selected(sel).length;
   return (
     <div>
       <Eyebrow>Przeprowadzka · krok 3 z 4</Eyebrow>
@@ -179,15 +176,14 @@ export function Move3(c: Ctx) {
       )}
       <Actions>
         <Button
+          disabled={!n}
           onClick={() =>
             c.confirm({
               t: `Wysłać ${n} ${n === 1 ? 'wniosek' : 'wnioski'}?`,
-              items: ['Zameldowanie', 'Lekarz rodzinny', 'Miejsce głosowania', 'Dowód rejestracyjny'].filter(
-                (_, i) => Object.values(sel)[i],
-              ),
+              items: selected(sel).map(([, name]) => name),
               ok: 'Potwierdź i wyślij',
               done: () => {
-                c.set({ moved: true });
+                c.set({ moveSubmitted: sel, carCorrected: false });
                 c.go('move-done');
               },
             })
@@ -204,36 +200,101 @@ export function Move3(c: Ctx) {
 }
 
 export function MoveDone(c: Ctx) {
+  const { rows, correction, total, completed } = moveProgress(c.s);
+  const [editing, setEditing] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const flatRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (editing && correction) {
+      flatRef.current?.focus({ preventScroll: true });
+      flatRef.current?.closest('[data-slot=card]')?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [editing, correction]);
+  if (!total)
+    return (
+      <div>
+        <Title>Przeprowadzka</Title>
+        <Lead>Nie wysłano jeszcze żadnego zgłoszenia.</Lead>
+        <Actions>
+          <Button onClick={() => c.go('move-1')}>Rozpocznij</Button>
+        </Actions>
+      </div>
+    );
   return (
     <div>
-      <Hero n="move" />
-      <div className="w-15 h-15 rounded-[50%] text-white grid place-items-center m-[26px_0_4px] [box-shadow:var(--shadow-s)] border-bg! motion-safe:animate-[pop_0.5s_0.15s_var(--ease-spring)_both] bg-ink mt-[-34px] ml-4 relative [border:4px_solid_#fff]">
-        <Icon name="check" size={28} />
+      <Eyebrow>Przeprowadzka · krok 4 z 4</Eyebrow>
+      <Progress n={4} of={4} />
+      <div
+        key={completed}
+        className={correction ? 'receipt-mark bg-amber-100 text-amber-900' : 'receipt-mark'}
+      >
+        <Icon name={correction ? 'info' : 'check'} size={26} />
       </div>
-      <Title>Wysłane. Resztą zajmiemy się razem.</Title>
+      <Title aria-live="polite">
+        {correction ? 'Wysłano. Uzupełnij dane auta.' : 'Wszystkie zgłoszenia przyjęte'}
+      </Title>
+      <Lead>
+        Przyjęte zgłoszenia · {completed} z {total}
+      </Lead>
       <List>
-        <Row
-          t="Zameldowanie"
-          s="Przyjęte. Właściciel potwierdził o 15:12."
-          right={<Badge>Przyjęte</Badge>}
-          onClick={() => {}}
-        />
-        <Row
-          t="Lekarz rodzinny"
-          s="Deklaracja aktywna od 1 grudnia"
-          right={<Badge>Gotowe</Badge>}
-          onClick={() => {}}
-        />
-        <Row t="Miejsce głosowania" s="Zmienione" right={<Badge>Gotowe</Badge>} onClick={() => {}} />
-        <Row
-          t="Dowód rejestracyjny"
-          s="Urząd odpowie do 8 grudnia"
-          right={<Badge>W toku</Badge>}
-          onClick={() => c.go('case-meld')}
-        />
+        {rows.map(([key, name, detail]) => {
+          const problem = key === 'car' && correction;
+          return (
+            <ListRow key={key}>
+              <ListRowContent>
+                <ListRowTitle>{name}</ListRowTitle>
+                <ListRowDescription>
+                  {problem ? 'Wydział Komunikacji prosi o numer lokalu.' : detail}
+                </ListRowDescription>
+              </ListRowContent>
+              <Badge className={problem ? 'text-amber-900 bg-amber-100 px-2.5 py-1' : 'text-green'}>
+                {problem ? 'Do poprawy' : 'Przyjęte'}
+              </Badge>
+            </ListRow>
+          );
+        })}
       </List>
+      {correction &&
+        (editing ? (
+          <Card className="mt-4 p-5">
+            <h3 className="mt-0">Korekta dla Wydziału Komunikacji</h3>
+            <p>Toyota Yaris · KR 4F21</p>
+            {total > 1 && <p className="text-sm text-ink-2">Pozostałe zgłoszenia pozostaną bez zmian.</p>}
+            <label className="flex items-center gap-3 text-base">
+              <input
+                ref={flatRef}
+                type="checkbox"
+                className="size-6 shrink-0 accent-signal-blue"
+                checked={checked}
+                onChange={e => setChecked(e.currentTarget.checked)}
+              />
+              <span>Użyj numeru lokalu z umowy najmu (Długa 12/4, Kraków).</span>
+            </label>
+            <Actions>
+              <Button
+                disabled={!checked}
+                onClick={() =>
+                  c.confirm({
+                    t: 'Wysłać tylko korektę?',
+                    items: ['Wydział Komunikacji', 'Toyota Yaris, KR 4F21', 'ul. Długa 12/4, 31-147 Kraków'],
+                    ok: 'Wyślij korektę',
+                    done: () => c.set({ carCorrected: true }),
+                  })
+                }
+              >
+                Sprawdź korektę
+              </Button>
+            </Actions>
+          </Card>
+        ) : (
+          <Actions>
+            <Button onClick={() => setEditing(true)}>Uzupełnij dane auta</Button>
+          </Actions>
+        ))}
       <Actions>
-        <Button onClick={() => c.go('today')}>Wróć do ekranu Dziś</Button>
+        <Button variant={correction ? 'secondary' : 'default'} onClick={() => c.go('today')}>
+          Wróć do ekranu Dziś
+        </Button>
       </Actions>
     </div>
   );

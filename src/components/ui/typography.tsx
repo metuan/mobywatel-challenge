@@ -32,11 +32,11 @@ export const Lead = styled('lead', 'p', 'mt-0 mb-[18px] text-base/[1.45] text-in
 export const Eyebrow = styled(
   '[.tech_&]:normal-case! [.tech_&]:[letter-spacing:0]! normal-case! [letter-spacing:0]! [.tech_&]:text-[13px] [.tech_&]:font-medium [.tech_&]:text-ink-2 [.how-card_.tech_&]:hidden',
   'p',
-  'mt-2.5 mb-0 text-[13px] font-semibold tracking-normal text-ink-2 normal-case',
+  'mt-2.5 mb-0 text-[14px] font-semibold tracking-normal text-ink-2 normal-case',
 );
 
 /** Secondary text. */
-export const Muted = styled('muted', 'div', 'text-[13.5px] text-ink-2');
+export const Muted = styled('muted', 'div', 'text-[14px] text-ink-2');
 
 /** Fine print. */
-export const Caption = styled('caption', 'p', 'text-xs/[1.45] text-ink-3');
+export const Caption = styled('caption', 'p', 'text-[14px]/[1.45] text-ink-2');

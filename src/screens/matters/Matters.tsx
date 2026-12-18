@@ -1,3 +1,4 @@
+import { moveProgress } from '@/data/demo';
 import { cn } from '@/lib/utils';
 import {
   List,
@@ -128,8 +129,15 @@ export function Matters(c: Ctx) {
     ['zdrowie', 'Zdrowie'],
     ['pieniadze', 'Pieniądze'],
   ];
+  const move = moveProgress(c.s);
   const items: [string, string, string, IllustrationName, string][] = [
-    ['Przeprowadzka', '4 urzędy, ok. 10 minut', 'move-1', 'move', 'dom'],
+    [
+      'Przeprowadzka',
+      move.total ? move.label : '4 urzędy, ok. 10 minut',
+      move.total ? 'move-done' : 'move-1',
+      'move',
+      'dom',
+    ],
     ['Nowe dziecko', 'Akt, PESEL, 800+, NFZ', 'baby-1', 'baby', 'rodzina'],
     ['Wizyta u specjalisty', 'e-Skierowanie i terminy', 'visit-1', 'doctor', 'zdrowie'],
     ['Sprzedaż auta', 'Zgłoszenie i OC', 'car-sell', 'car', 'auto'],
@@ -137,10 +145,12 @@ export function Matters(c: Ctx) {
     ['Pismo z urzędu', 'Zrób zdjęcie, wyjaśnimy', 'letter-1', 'letter', 'dom'],
   ];
   const shown = items.filter(x => cat === 'all' || x[4] === cat);
-  type Progress = [string, number, string, string];
+  type Progress = [string, number, string, string, number?];
   const prog: Progress[] = [
     ['Dowód rejestracyjny', 3, 'case-meld', 'Odbiór od 2 grudnia'],
-    ...(c.s.moved ? [['Przeprowadzka', 2, 'move-done', 'Urząd potwierdzi do 27.11'] as Progress] : []),
+    ...(move.total
+      ? [['Przeprowadzka', move.completed, 'move-done', move.label, move.total] as Progress]
+      : []),
     ...(c.s.babyDone ? [['Nowe dziecko', 3, 'baby-done', '800+ w drodze'] as Progress] : []),
   ];
   return (
@@ -154,12 +164,14 @@ export function Matters(c: Ctx) {
           </button>
         ))}
       </div>
-      <Label t="W toku" />
+      <Label t="Moje sprawy" />
       <List>
-        {prog.map(([t, n, r, s2]) => (
+        {prog.map(([t, n, r, s2, total = 4]) => (
           <ListItem key={t} as="button" onClick={() => c.go(r)}>
-            <Ring v={n} max={4} size={40}>
-              <b className="text-[11px]!">{n}/4</b>
+            <Ring v={n} max={total} size={40}>
+              <b className="text-[11px]!">
+                {n}/{total}
+              </b>
             </Ring>
             <ListItemContent>
               <ListItemTitle>{t}</ListItemTitle>

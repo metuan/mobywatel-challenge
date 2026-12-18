@@ -362,8 +362,8 @@ export const TECH: Record<string, TechEntry> = {
   'member-tata': [
     'Pomoc tacie',
     [
-      ['Pełnomocnictwo', 'Tata zatwierdził dostęp na rok. Możesz pomagać, ale nie wysyłasz za niego', 'n'],
-      ['Recepty', 'e-Recepty z IKP taty, za jego zgodą', 'j'],
+      ['Zgoda', 'Tata sam decyduje, czy Anna może zobaczyć jego terminy w urzędach', 'n'],
+      ['Prywatność', 'Cofnięcie zgody usuwa terminy z kalendarza Anny. Historia decyzji zostaje', 'n'],
     ],
   ],
   'member-zosia': [
@@ -622,7 +622,7 @@ export const TECH: Record<string, TechEntry> = {
     'Tryb prosty',
     [
       ['Ten sam mObywatel', 'Inny układ: 4 duże kafle, większy tekst, czytanie na głos', 'n'],
-      ['Pomoc córki', 'Anna widzi to, na co tata się zgodził, i może przygotować sprawy', 'n'],
+      ['Pomoc córki', 'Anna widzi wyłącznie udostępnione terminy', 'n'],
     ],
   ],
   'easy-voice': [

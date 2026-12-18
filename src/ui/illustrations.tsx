@@ -1,18 +1,18 @@
+// Ink linework with a small palette shared by the tiles and flow headers.
 const C_ = {
-  ink: '#0B0D12',
-  navy: '#E4E5E9',
-  sky: '#ffffff',
-  coral: '#E4E5E9',
-  sand: '#ffffff',
-  sand2: '#EDEEF1',
-  mint: '#ffffff',
-  yellow: '#ffffff',
-  yellow2: '#EDEEF1',
-  rose: '#ffffff',
-  cream: '#ffffff',
-  green: '#E4E5E9',
+  ink: '#15263e',
+  navy: '#537dbb',
+  sky: '#c2dcff',
+  coral: '#fc8876',
+  sand: '#f4cc8f',
+  sand2: '#ffe9bd',
+  mint: '#aeebd6',
+  yellow: '#ffcf69',
+  yellow2: '#f3ab53',
+  rose: '#ffd3da',
+  cream: '#fffaeb',
+  green: '#65c5ae',
 };
-
 const ILLS = {
   move: (
     <g>
@@ -229,7 +229,7 @@ export type IllustrationName = keyof typeof ILLS;
 
 export const ILL = (n: IllustrationName, w = 120) => (
   <svg
-    className="block [.spot_&]:-ml-1.5 [&_path[stroke-dasharray]]:opacity-[0.5] [.mtile_&_path[stroke-dasharray]]:hidden [.mt-ill_&]:w-18 [.mt-ill_&]:h-auto [.mt-ill_&_g]:stroke-[1.35] [.spot_&_path[stroke-dasharray]]:hidden"
+    className="block [.spot_&]:-ml-1.5 [&_path[stroke-dasharray]]:opacity-[0.5] [.mtile_&_path[stroke-dasharray]]:hidden [.mt-ill_&]:w-23 [.mt-ill_&]:h-auto [.mt-ill_&_g]:stroke-[1.35] [.spot_&_path[stroke-dasharray]]:hidden"
     width={w}
     height={w * 0.8}
     viewBox="0 0 120 96"
@@ -237,17 +237,18 @@ export const ILL = (n: IllustrationName, w = 120) => (
   >
     <path
       d="M14 88h92"
-      stroke="#0B0D12"
+      stroke={C_.ink}
       strokeWidth="1.25"
       strokeLinecap="round"
       strokeDasharray="0 0 70 6 3 200"
     />
-    <g stroke="#0B0D12" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <g stroke={C_.ink} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="60" cy="86" rx="43" ry="4" fill="#192842" stroke="none" opacity=".09" />
       {ILLS[n]}
     </g>
   </svg>
 );
 
 export const Hero = ({ n }: { n: IllustrationName }) => (
-  <div className="spot [background:none]! rounded-none p-0 m-[4px_0_2px]">{ILL(n, 84)}</div>
+  <div className="spot [background:none]! rounded-none p-0 m-[4px_0_2px]">{ILL(n, 94)}</div>
 );

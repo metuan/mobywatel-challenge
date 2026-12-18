@@ -1,3 +1,5 @@
+import { dadStatus } from '@/data/demo';
+import { DadDecision } from '@/screens/family/Permission';
 import type { CSSProperties } from 'react';
 import { Card } from '@/components/ui/card';
 import { Note, NoteButton } from '@/components/ui/note';
@@ -12,16 +14,14 @@ export function Easy(c: Ctx) {
   return (
     <div className="easy">
       <Display>Dzień dobry, Panie Stanisławie.</Display>
-      {c.s.easyApproved ? (
-        ''
-      ) : (
+      {dadStatus(c.s) !== 'none' && (
         <NoteButton
           icon="bell"
           tone="amber"
-          className="w-full text-[17px]/[1.45] p-4 mb-3.5"
+          className="w-full text-[17px] p-4 mb-3.5"
           onClick={() => c.go('easy-approve')}
         >
-          <b>Anna prosi o dostęp.</b> Dotknij, żeby zdecydować.
+          {dadStatus(c.s) === 'pending' ? 'Anna prosi o dostęp.' : 'Dostęp Anny do terminów'}
         </NoteButton>
       )}
       <div className="grid grid-cols-[1fr] gap-3 motion-safe:[.screen_&_>_*]:animate-[fade-up_0.42s_var(--ease-out)_both] motion-safe:[.screen_&_>_*:nth-child(2)]:[animation-delay:0.04s] motion-safe:[.screen_&_>_*:nth-child(3)]:[animation-delay:0.08s] motion-safe:[.screen_&_>_*:nth-child(n_+_4)]:[animation-delay:0.12s]">
@@ -74,56 +74,14 @@ export function Easy(c: Ctx) {
 }
 
 export function EasyApprove(c: Ctx) {
-  const done = c.s.easyApproved;
   return (
-    <div className="easy">
-      <Title className="text-[38px]">
-        {done ? 'Zgoda zapisana.' : 'Anna chce Panu pomagać w sprawach urzędowych.'}
-      </Title>
-      <Card className="p-4.5 text-[18px] leading-[1.5]">
-        <div className="font-semibold mb-1.5">Anna będzie mogła:</div>
-        <div>✓ widzieć Pana terminy</div>
-        <div>✓ czytać pisma z urzędów</div>
-        <div>✓ przygotowywać wnioski</div>
-        <div className="font-semibold mt-2.5 mr-0 mb-1.5 ml-0">Anna nie będzie mogła:</div>
-        <div>✗ widzieć danych o zdrowiu</div>
-        <div>✗ wysyłać niczego bez Pana zgody</div>
-      </Card>
-      {done ? (
-        <Actions>
-          <Button onClick={() => c.go(c.s.persona === 'tata' ? 'easy' : 'member-tata')}>Wróć</Button>
-        </Actions>
-      ) : (
-        <Actions>
-          <Button
-            variant="success"
-            onClick={() =>
-              c.confirm({
-                t: 'Zgodzić się?',
-                items: [
-                  'Dostęp dla: Anna Nowicka',
-                  'Na rok, do 24.11.2027',
-                  'Może Pan cofnąć w każdej chwili',
-                ],
-                ok: 'Zgadzam się',
-                big: true,
-                done: () => {
-                  c.set({ easyApproved: true });
-                  c.toast('Anna dostała Pana zgodę.');
-                },
-              })
-            }
-          >
-            Zgadzam się
-          </Button>
-          <Button variant="secondary" onClick={() => c.go('easy')}>
-            Nie teraz
-          </Button>
-          <Button variant="secondary">
-            <Icon name="speaker" size={22} /> Przeczytaj mi to
-          </Button>
-        </Actions>
-      )}
+    <div>
+      <DadDecision {...c} />
+      <Actions>
+        <Button variant="secondary" onClick={() => c.go('member-tata', 'anna')}>
+          Telefon Anny
+        </Button>
+      </Actions>
     </div>
   );
 }

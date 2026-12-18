@@ -99,7 +99,7 @@ const INTENTS: (Answer & { k: RegExp })[] = [
   },
   {
     k: /(dow[oó]d|ważn|wazn|\bid\b|expir|valid|посвідч|документ|спливає)/i,
-    a: 'Twój dowód osobisty jest ważny do 12 maja 2031. Tata ma dowód ważny do 26 stycznia 2027, więc warto złożyć wniosek w grudniu.',
+    a: 'Twój dowód osobisty jest ważny do 12 maja 2031. Data ważności dowodu taty jest prywatna.',
     src: ['Rejestr Dowodów Osobistych'],
     act: ['Zobacz terminy taty', 'member-tata'],
   },

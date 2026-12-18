@@ -48,6 +48,7 @@ export function SheetHost({
   close,
   container,
   route,
+  guided,
   chap,
   lastBeat,
   go,
@@ -58,6 +59,7 @@ export function SheetHost({
   close: (then?: unknown) => void;
   container: HTMLElement | null;
   route: Route;
+  guided: boolean;
   chap: number;
   lastBeat: number;
   go: (r: string, p?: Persona) => void;
@@ -100,7 +102,7 @@ export function SheetHost({
         container={container}
         title={sheet.t || 'Jak to działa'}
         onDismiss={sheet.tech || sheet.stage === 0 ? () => close() : undefined}
-        onPointerDown={e => sheetDrag(e, close)}
+        onPointerDown={sheet.tech || sheet.stage === 0 ? e => sheetDrag(e, close) : undefined}
       >
         {sheet.pay && sheet.stage === 0 ? (
           <PaySheet sheet={sheet} setSheet={setSheet} close={() => close()} />
@@ -108,14 +110,16 @@ export function SheetHost({
           <PayDone sheet={sheet} close={() => close(sheet.done)} />
         ) : sheet.tech ? (
           <div>
-            <StoryPanel
-              i={chap}
-              route={route}
-              lastBeat={lastBeat}
-              go={(r: string, p?: Persona) => close(() => go(r, p))}
-              step={(d: number) => close(() => step(d))}
-            />
-            <TechPanel route={route} />
+            {guided && (
+              <StoryPanel
+                i={chap}
+                route={route}
+                lastBeat={lastBeat}
+                go={(r: string, p?: Persona) => close(() => go(r, p))}
+                step={(d: number) => close(() => step(d))}
+              />
+            )}
+            <TechPanel route={route === 'share-city' ? 'share-min' : route} />
             <Actions>
               <Button variant="secondary" onClick={() => close()}>
                 Zamknij

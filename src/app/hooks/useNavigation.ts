@@ -4,7 +4,14 @@ import type { Route } from '@/app/routes';
 import type { AppState, Persona } from '@/types';
 
 const startPersona = (r: string): Persona =>
-  r === 'easy' || r === 'easy-doc' || r === 'easy-rx' || r === 'easy-voice' ? 'tata' : 'anna';
+  r === 'easy' ||
+  r === 'easy-doc' ||
+  r === 'easy-approve' ||
+  r === 'easy-sign' ||
+  r === 'easy-rx' ||
+  r === 'easy-voice'
+    ? 'tata'
+    : 'anna';
 
 export const hashRoute = () => {
   const h = (location.hash || '').slice(1);
@@ -15,7 +22,7 @@ export const hashRoute = () => {
 export function useNavigation() {
   const [route, setRoute] = useState<Route>(() => hashRoute() || 'today');
   /** The back stack. Never rendered, so it lives in a ref. */
-  const histRef = useRef<Route[]>([]);
+  const histRef = useRef<{ route: Route; persona: Persona }[]>([]);
   const [dir, setDir] = useState('tab');
   const [s, setS] = useState<AppState>(() => ({
     persona: startPersona(hashRoute() || 'today'),
@@ -29,7 +36,7 @@ export function useNavigation() {
     if (persona) setS(x => ({ ...x, persona, easy: persona === 'tata' }));
     setDir(kbdRef.current ? 'kbd' : TABS.some(t => t[0] === r) ? 'tab' : '');
     kbdRef.current = false;
-    histRef.current = [...histRef.current.slice(-30), route];
+    histRef.current = [...histRef.current.slice(-30), { route, persona: s.persona }];
     setRoute(r);
     try {
       history.replaceState(null, '', '#' + r);
@@ -38,7 +45,9 @@ export function useNavigation() {
   const back = () => {
     setDir('back');
     const h = histRef.current;
-    const p = h[h.length - 1] || (s.persona === 'tata' ? 'easy' : 'today');
+    const previous = h.at(-1);
+    if (previous) setS(x => ({ ...x, persona: previous.persona, easy: previous.persona === 'tata' }));
+    const p = previous?.route || (s.persona === 'tata' ? 'easy' : 'today');
     histRef.current = h.slice(0, -1);
     setRoute(p);
     try {
@@ -55,8 +64,8 @@ export function useNavigation() {
       const r = hashRoute();
       if (r && r !== route) {
         setRoute(r);
-        if (r === 'easy') setS(x => ({ ...x, persona: 'tata' }));
-        if (TABS.some(t => t[0] === r)) setS(x => ({ ...x, persona: 'anna' }));
+        if (startPersona(r) === 'tata') setS(x => ({ ...x, persona: 'tata' }));
+        if (TABS.some(t => t[0] === r) || r === 'member-tata') setS(x => ({ ...x, persona: 'anna' }));
       }
     };
     window.addEventListener('hashchange', f);

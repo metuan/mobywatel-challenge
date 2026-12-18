@@ -1,0 +1,295 @@
+.wallet-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1px 2px 17px;
+  gap: 6px;
+}
+.wallet h1,
+.wallet h2 {
+  font-weight: 680;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+.wallet h1 {
+  margin: 5px 0 0;
+  font-size: clamp(23px, 7.3vw, 29px);
+  letter-spacing: -0.055em;
+}
+.wallet h2 {
+  margin: 22px 3px 12px;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+.avatar-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 620;
+  font-size: 14px;
+  color: #21324a;
+  background: #e2e7ef;
+  width: 44px;
+  height: 44px;
+}
+.wallet-pass {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-direction: column;
+  background: linear-gradient(145deg, #101827 0%, #172846 55%, #305088 108%);
+  color: white;
+  box-shadow: 0 10px 24px -11px #142c575c;
+  border-radius: 21px;
+  padding: 18px 19px 16px;
+  width: 100%;
+  height: clamp(171px, 47vw, 184px);
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.engraving {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.wallet-pass strong {
+  font-size: 29px;
+  font-weight: 610;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  margin: auto 0 4px;
+}
+.flag {
+  width: 19px;
+  height: 13px;
+  border-radius: 3px;
+  background: linear-gradient(white 50%, #e10e39 50%);
+}
+.wallet-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 13px;
+}
+.wallet-quick button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 77px;
+  border-radius: 18px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 630;
+  letter-spacing: -0.025em;
+  text-align: center;
+  padding: 8px 2px;
+  overflow-wrap: anywhere;
+}
+.age-mark {
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border: 1.7px solid;
+  border-radius: 50%;
+  font-size: 10px;
+  letter-spacing: -0.06em;
+}
+.wallet-list {
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 1px 3px #16254405;
+}
+.wallet-list button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 15px;
+  min-height: 70px;
+  width: 100%;
+  border-radius: 16px;
+}
+.wallet-list button + button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 64px;
+  right: 0;
+  height: 1px;
+  background: var(--hair);
+}
+.wallet-list b {
+  font-weight: 640;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.wallet-list small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+.row-symbol {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 37px;
+  height: 37px;
+  color: #233249;
+  background: var(--bg);
+  border-radius: 50%;
+}
+.wallet-list button > svg {
+  color: var(--ink-3);
+}
+.wallet-list [data-urgent] .row-symbol {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.wallet-list [data-urgent] small {
+  color: var(--red);
+  font-weight: 650;
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wallet button {
+    transition:
+      transform 0.18s ease,
+      background-color 0.18s ease;
+  }
+  .wallet button:active {
+    transform: scale(0.977);
+  }
+  .wallet-pass .engraving {
+    transition: transform 0.65s ease;
+  }
+  .wallet-pass:hover .engraving {
+    transform: scale(1.055);
+  }
+  .receipt-mark,
+  .received {
+    animation: receipt 0.38s var(--out) both;
+  }
+  @keyframes receipt {
+    from {
+      opacity: 0;
+      transform: translateY(7px) scale(0.96);
+    }
+  }
+  .receipt-mark path {
+    stroke-dasharray: 42;
+    animation: draw-tick 0.48s 0.12s ease-out backwards;
+  }
+  @keyframes draw-tick {
+    from {
+      stroke-dashoffset: 42;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+.receipt-mark {
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--green-soft);
+  color: var(--ok);
+  margin: 18px 0 12px;
+}
+.receiver {
+  padding: 20px 15px 25px;
+  background: white;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 6px 21px -15px #101f45a3;
+}
+.receiver .receipt-mark {
+  margin-inline: auto;
+}
+.role-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 17px;
+  background: #dfe4ec;
+  margin-bottom: 18px;
+  padding: 4px;
+}
+.role-switch button {
+  font-size: 15px;
+  min-height: 44px;
+  text-align: center;
+  font-weight: 600;
+  border-radius: 14px;
+}
+.role-switch [aria-pressed='true'] {
+  color: var(--signal-blue);
+  background: white;
+  box-shadow: 0 1px 5px #111f3a14;
+}
+.dad-view [data-slot='button'] {
+  min-height: 56px;
+  font-size: 18px;
+}
+.receiver [data-preview] {
+  color: #173e8e;
+  background: #e8efff;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.app:has(.role-switch button:last-child[aria-pressed='true']) :is(.tabbar, .avatar-btn) {
+  display: none;
+}
+.app:has(.role-switch button:last-child[aria-pressed='true']) .scroll {
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+@media (max-width: 640px) and (max-height: 809px) {
+  .wallet-greeting {
+    margin-bottom: 13px;
+  }
+  .wallet-pass {
+    height: 164px;
+    padding-block: 16px;
+  }
+  .wallet h2 {
+    margin-top: 17px;
+  }
+  .wallet-list button {
+    min-height: 64px;
+    padding-block: 9px;
+  }
+  .wallet-quick button {
+    min-height: 70px;
+  }
+}
+
+[data-family-avatar='A'] {
+  --avatar-bg: #e1ebff;
+  --avatar-fg: #1c468f;
+}
+[data-family-avatar='Z'],
+[data-family-avatar='J'] {
+  --avatar-bg: #fbe2df;
+  --avatar-fg: #8b3840;
+}
+[data-family-avatar='S'] {
+  --avatar-bg: #def2e9;
+  --avatar-fg: #175d43;
+}
+[data-family-avatar='T'] {
+  --avatar-bg: #eee9fc;
+  --avatar-fg: #534080;
+}

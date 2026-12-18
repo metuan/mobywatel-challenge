@@ -14,9 +14,8 @@ for (const route of Object.keys(R)) {
     await page.evaluate(() => document.fonts.ready);
     const phone = page.locator('.phone').first();
     await expect(phone).toBeVisible();
-    // The coach mark and streamed answers arrive on timers, so let it settle and keep its floating label and spotlight out of the shot.
+    // Allow streamed answers and timed screen transitions to settle.
     await page.waitForTimeout(3000);
-    await page.addStyleTag({ content: '.coach-tip, .coach-spot { visibility: hidden !important; }' });
     await expect(phone).toHaveScreenshot(`${route}.png`, {
       animations: 'disabled',
       caret: 'hide',

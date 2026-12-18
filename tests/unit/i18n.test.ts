@@ -1,3 +1,4 @@
+import { wallet } from '@/i18n/strings/wallet';
 import { describe, expect, it } from 'vitest';
 import { app } from '@/i18n/strings/app';
 import { docs } from '@/i18n/strings/docs';
@@ -8,7 +9,7 @@ import { today } from '@/i18n/strings/today';
 import { trust } from '@/i18n/strings/trust';
 import { trChildren, tr } from '@/i18n/translate';
 
-const AREAS = { app, today, docs, family, safety, flows, trust };
+const AREAS = { app, today, docs, family, safety, flows, trust, wallet };
 const marks = (s: string) => [...s.matchAll(/\{[a-z0-9]+\}|<\d+>/g)].map(m => m[0]).sort();
 
 describe('translations', () => {
